@@ -54,7 +54,7 @@ dt[, is_open_text := has_pat(raw_name, "_other$|_text$|other$") | has_pat(label_
 dt[, is_recode := has_pat(label_text, "\\brecode\\b|the percentage of all students|percentage of all students")]
 dt[, is_design := name_lower %in% c(
   "year", "psu", "psu2", "stratum", "stratum2", "v_stratum", "v_stratum2",
-  "wt", "wtd", "wtp", "finwgt", "hsms", "schoolid", "studntid",
+  "wt", "wtd", "wtp", "finwgt", "wt_analysis", "hsms", "schoolid", "studntid",
   "studentloginid", "newid", "artificial_id"
 )]
 dt[, is_demographic := has_pat(label_text, "how old are you|what is your sex|what grade|race or races|hispanic|latino|latina|ethnic|transgender|gender|sexual orientation|schooltype|race_eth|race/eth|agegrp")]

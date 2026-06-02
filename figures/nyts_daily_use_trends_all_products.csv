@@ -1,0 +1,248 @@
+nyts_survey_year,concept_id,product,prevalence_daily,prevalence_daily_pct,n_valid,n_denominator,n_daily,estimation_method,source_raw_name,source_label
+1999,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,,,0,15058,0,source_not_valid_for_daily_trend,,
+2000,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,,,0,35828,0,source_not_valid_for_daily_trend,,
+2002,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,,,0,26149,0,source_not_valid_for_daily_trend,,
+2004,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,,,0,27933,0,source_not_valid_for_daily_trend,,
+2006,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,,,0,27038,0,source_not_valid_for_daily_trend,,
+2009,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,,,0,22679,0,source_not_valid_for_daily_trend,,
+2011,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,,,0,18866,0,source_not_valid_for_daily_trend,,
+2012,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,,,0,24658,0,source_not_valid_for_daily_trend,,
+2013,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,,,0,18406,0,source_not_valid_for_daily_trend,,
+2014,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,,,0,22007,0,source_not_valid_for_daily_trend,,
+2015,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,,,0,17711,0,source_not_valid_for_daily_trend,Qn75,"(numeric) During the past 30 days, on how many days did you breathe the smoke from someone who was smoking an tobacco product in an indoor or outdoor public place?"
+2016,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,0.0216318614860342,2.16318614860342,20139,20675,371,weighted,Qn48,"(numeric) During the past 30 days, on how many days did you use any tobacco product(s)?"
+2017,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,0.0187773563929832,1.87773563929832,17472,17872,301,weighted,Qn48,"(numeric) During the past 30 days, on how many days did you use any tobacco product(s)?"
+2018,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,0.0275915070104959,2.75915070104959,19691,20189,575,weighted,Qn48,"(numeric) During the past 30 days, on how many days did you use any tobacco product(s)?"
+2019,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,0.0332807391204141,3.32807391204141,4164,19018,576,weighted,QN60,"During the past 30 days, on how many days did you use any tobacco product(s)?"
+2020,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,0.0264703805454001,2.64703805454001,1991,14531,351,weighted,QN58,"During the  past 30 days, on how many days did you use any tobacco product(s)?"
+2021,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,0.0135848574844556,1.35848574844556,1364,20413,269,weighted,QN89,"During the past 30 days, on how many days did you use any tobacco product(s)?"
+2022,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,0.0211283725344509,2.11283725344509,2531,28291,543,weighted,QN89,"During the past 30 days, on how many days did you use any tobacco product(s)?"
+2023,any_tobacco__past_30_day_frequency__past_30_day,Any Tobacco,0.0124414761778099,1.24414761778099,1760,22069,286,weighted,QN100,"During the past 30 days, on how many days did you use any tobacco product(s)?"
+1999,bidis__past_30_day_frequency__past_30_day,Bidis,0.00548676308996065,0.548676308996065,14815,15058,89,weighted,QN38,P30D - # days smoke bidis
+2000,bidis__past_30_day_frequency__past_30_day,Bidis,0.00409625005753633,0.409625005753633,35263,35828,167,weighted,qn47,P30D - # days smoke bidis
+2002,bidis__past_30_day_frequency__past_30_day,Bidis,0.00602593838179587,0.602593838179587,25386,26149,169,weighted,q46,P30D - # days smoke bidis
+2004,bidis__past_30_day_frequency__past_30_day,Bidis,0.0042249147131443,0.42249147131443,26949,27933,141,weighted,QN48,P30D - # days smoke bidis
+2006,bidis__past_30_day_frequency__past_30_day,Bidis,0.00381022083532174,0.381022083532174,25605,27038,123,weighted,qn48,P30D: # days smoke bidis
+2009,bidis__past_30_day_frequency__past_30_day,Bidis,0.00448374823479771,0.448374823479771,21996,22679,96,weighted,qn48,P30D: # days smoke bidis
+2011,bidis__past_30_day_frequency__past_30_day,Bidis,0.00436018902603491,0.436018902603491,18504,18866,82,weighted,qn34,P30D: # days smoke bidis
+2012,bidis__past_30_day_frequency__past_30_day,Bidis,,,0,24658,0,source_not_valid_for_daily_trend,,
+2013,bidis__past_30_day_frequency__past_30_day,Bidis,,,0,18406,0,source_not_valid_for_daily_trend,,
+2014,bidis__past_30_day_frequency__past_30_day,Bidis,,,0,22007,0,source_not_valid_for_daily_trend,,
+2015,bidis__past_30_day_frequency__past_30_day,Bidis,,,0,17711,0,source_not_valid_for_daily_trend,,
+2016,bidis__past_30_day_frequency__past_30_day,Bidis,,,0,20675,0,source_not_valid_for_daily_trend,,
+2017,bidis__past_30_day_frequency__past_30_day,Bidis,,,0,17872,0,source_not_valid_for_daily_trend,,
+2018,bidis__past_30_day_frequency__past_30_day,Bidis,,,0,20189,0,source_not_valid_for_daily_trend,,
+2019,bidis__past_30_day_frequency__past_30_day,Bidis,,,0,19018,0,source_not_valid_for_daily_trend,,
+2020,bidis__past_30_day_frequency__past_30_day,Bidis,,,0,14531,0,source_not_valid_for_daily_trend,,
+2021,bidis__past_30_day_frequency__past_30_day,Bidis,0.000437661439388446,0.0437661439388446,158,20413,9,weighted,QN82,"During the past 30 days, on how many days did you smoke bidis?"
+2022,bidis__past_30_day_frequency__past_30_day,Bidis,0.000967936021768723,0.0967936021768723,306,28291,31,weighted,QN82,"During the past 30 days, on how many days did you smoke bidis?"
+2023,bidis__past_30_day_frequency__past_30_day,Bidis,0.000816101205907961,0.0816101205907961,249,22069,25,weighted,QN97,"During the past 30 days, on how many days did you smoke bidis?"
+1999,cigar__past_30_day_frequency__past_30_day,Cigar,0.00725375234838208,0.725375234838208,14772,15058,114,weighted,QN33,"P30D - # days smoke cigars, cigarillos, or little cigars"
+2000,cigar__past_30_day_frequency__past_30_day,Cigar,0.0071949903971869,0.71949903971869,35314,35828,276,weighted,qn43,"P30D - # days smoke cigars, cigarillos, or little cigars"
+2002,cigar__past_30_day_frequency__past_30_day,Cigar,0.00816884348339058,0.816884348339058,25623,26149,227,weighted,q43,"P30D - # days smoke cigars, cigarillos, or little cigars"
+2004,cigar__past_30_day_frequency__past_30_day,Cigar,0.00654320066710294,0.654320066710294,27385,27933,215,weighted,QN44,"P30D - # days smoke cigars, cigarillos, or little cigars"
+2006,cigar__past_30_day_frequency__past_30_day,Cigar,0.00636435975271231,0.636435975271231,26610,27038,219,weighted,qn44,"P30D: # days smoke cigars, cigarillos, or little cigars"
+2009,cigar__past_30_day_frequency__past_30_day,Cigar,0.00669403532687611,0.669403532687611,22195,22679,162,weighted,qn44,"P30D: # days smoke cigars, cigarillos, or little cigars"
+2011,cigar__past_30_day_frequency__past_30_day,Cigar,0.0085254920999314,0.852549209993141,18537,18866,174,weighted,qn23,"P30D: # days smoke cigars, cigarillos, or little cigars"
+2012,cigar__past_30_day_frequency__past_30_day,Cigar,0.007032944530283,0.7032944530283,24244,24658,172,weighted,qn25,"P30D: # days smoke cigars, cigarillos, or little cigars"
+2013,cigar__past_30_day_frequency__past_30_day,Cigar,0.00881876763532447,0.881876763532447,18052,18406,169,weighted,qn25,"P30D: # days smoke cigars, cigarillos, or little cigars"
+2014,cigar__past_30_day_frequency__past_30_day,Cigar,0.00458226374440781,0.458226374440781,21286,22007,120,weighted,qn24,"P30D: # days smoke cigars, cigarillos, or little cigars"
+2015,cigar__past_30_day_frequency__past_30_day,Cigar,0.00532952845810674,0.532952845810675,17168,17711,100,weighted,Qn22,"(numeric) During the past 30 days, on how many days did you smoke cigars, cigarillos, or little cigars?"
+2016,cigar__past_30_day_frequency__past_30_day,Cigar,0.00643831441099565,0.643831441099565,20242,20675,141,weighted,Qn20,"(numeric) During the past 30 days, on how many days did you smoke cigars, cigarillos, or little cigars?"
+2017,cigar__past_30_day_frequency__past_30_day,Cigar,0.00579477310554227,0.579477310554227,17416,17872,122,weighted,Qn21,"(numeric) During the past 30 days, on how many days did you smoke cigars, cigarillos, or little cigars?"
+2018,cigar__past_30_day_frequency__past_30_day,Cigar,0.00586976910395274,0.586976910395274,19662,20189,136,weighted,Qn21,"(numeric) During the past 30 days, on how many days did you smoke cigars, cigarillos, or little cigars?"
+2019,cigar__past_30_day_frequency__past_30_day,Cigar,0.00518324529142016,0.518324529142016,2517,19018,89,weighted,QN20,"During the past 30 days, on how many days did you smoke cigars, cigarillos, or little cigars?"
+2020,cigar__past_30_day_frequency__past_30_day,Cigar,0.00352151447430345,0.352151447430345,980,14531,50,weighted,QN37,"During the past 30 days, on how many days did you smoke cigars, cigarillos, or little cigars?"
+2021,cigar__past_30_day_frequency__past_30_day,Cigar,0.00227046225787762,0.227046225787762,771,20413,47,weighted,QN53,"During the past 30 days, on how many days did you smoke cigars, cigarillos, or little cigars?"
+2022,cigar__past_30_day_frequency__past_30_day,Cigar,0.00401645143826959,0.401645143826959,1288,28291,95,weighted,QN53,"During the past 30 days, on how many days did you smoke cigars, cigarillos, or little cigars?"
+2023,cigar__past_30_day_frequency__past_30_day,Cigar,0.00240659859767213,0.240659859767213,704,22069,75,weighted,QN54,"During the past 30 days, on how many days did you smoke cigars, cigarillos, or little cigars?"
+1999,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.0554065698687368,5.54065698687368,14533,15058,787,weighted,QN10,P30D - # days smoke cigarettes
+2000,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.0622560524741553,6.22560524741553,34670,35828,2019,weighted,qn13,P30D - # days smoke cigarettes
+2002,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.0525602955426456,5.25602955426456,25278,26149,1113,weighted,q12,P30D - # days smoke cigarettes
+2004,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.0432645745248362,4.32645745248362,26870,27933,915,weighted,QN13,P30D - # days smoke cigarettes
+2006,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.0365029105708066,3.65029105708066,26097,27038,841,weighted,qn13,P30D: # days smoke cigarettes
+2009,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.0265980909708035,2.65980909708035,21888,22679,595,weighted,qn13,P30D: # days smoke cigarettes
+2011,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.0249124819913521,2.49124819913521,18273,18866,429,weighted,qn13,P30D: # days smoke cigarettes
+2012,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.020502683472939,2.0502683472939,24178,24658,482,weighted,qn13,P30D: # days smoke cigarettes
+2013,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.0201911004514425,2.01911004514425,17979,18406,390,weighted,qn15,P30D: # days smoke cigarettes
+2014,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.0131998107491399,1.31998107491399,21500,22007,273,weighted,qn13,P30D: # days smoke cigarettes
+2015,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.0120467199085608,1.20467199085608,17347,17711,211,weighted,Qn12,"(numeric) During the past 30 days, on how many days did you smoke cigarettes?"
+2016,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.0117578719146137,1.17578719146137,20192,20675,206,weighted,Qn13,"(numeric) During the past 30 days, on how many days did you smoke cigarettes?"
+2017,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.00732742057892223,0.732742057892223,17434,17872,146,weighted,Qn11,"(numeric) During the past 30 days, on how many days did you smoke cigarettes?"
+2018,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.00833071377791933,0.833071377791933,19677,20189,187,weighted,Qn11,"(numeric) During the past 30 days, on how many days did you smoke cigarettes?"
+2019,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.00803879969178057,0.803879969178057,2914,19018,130,weighted,QN9,"During the past 30 days, on how many days did you smoke cigarettes?"
+2020,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.0041272537047254,0.41272537047254,1343,14531,51,weighted,QN25,"During the past 30 days, on how many days did you smoke cigarettes?"
+2021,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.00196244561412385,0.196244561412385,1332,20413,48,weighted,QN38,"During the past 30 days, on how many days did you smoke cigarettes?"
+2022,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.00312533729040662,0.312533729040662,2137,28291,90,weighted,QN38,"During the past 30 days, on how many days did you smoke cigarettes?"
+2023,cigarette__past_30_day_frequency__past_30_day,Cigarette,0.00307592542860454,0.307592542860454,1203,22069,77,weighted,QN39,"During the past 30 days, on how many days did you smoke cigarettes?"
+1999,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,15058,0,source_not_valid_for_daily_trend,,
+2000,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,35828,0,source_not_valid_for_daily_trend,,
+2002,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,26149,0,source_not_valid_for_daily_trend,,
+2004,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,27933,0,source_not_valid_for_daily_trend,,
+2006,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,27038,0,source_not_valid_for_daily_trend,,
+2009,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,22679,0,source_not_valid_for_daily_trend,,
+2011,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,18866,0,source_not_valid_for_daily_trend,,
+2012,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,24658,0,source_not_valid_for_daily_trend,,
+2013,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,18406,0,source_not_valid_for_daily_trend,,
+2014,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,22007,0,source_not_valid_for_daily_trend,,
+2015,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,17711,0,source_not_valid_for_daily_trend,,
+2016,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,20675,0,source_not_valid_for_daily_trend,,
+2017,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,17872,0,source_not_valid_for_daily_trend,,
+2018,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,20189,0,source_not_valid_for_daily_trend,,
+2019,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,19018,0,source_not_valid_for_daily_trend,,
+2020,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,14531,0,source_not_valid_for_daily_trend,,
+2021,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,0.000315175874076716,0.0315175874076716,98,20413,7,weighted,QN80,"During the past 30 days, on how many days did you use dissolvable tobacco products?"
+2022,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,0.00094306692535407,0.094306692535407,232,28291,23,weighted,QN80,"During the past 30 days, on how many days did you use dissolvable tobacco products?"
+2023,dissolvable__past_30_day_frequency__past_30_day,Dissolvable,,,0,22069,0,source_not_valid_for_daily_trend,,
+1999,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,,,0,15058,0,source_not_valid_for_daily_trend,,
+2000,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,,,0,35828,0,source_not_valid_for_daily_trend,,
+2002,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,,,0,26149,0,source_not_valid_for_daily_trend,,
+2004,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,,,0,27933,0,source_not_valid_for_daily_trend,,
+2006,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,,,0,27038,0,source_not_valid_for_daily_trend,,
+2009,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,,,0,22679,0,source_not_valid_for_daily_trend,,
+2011,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,,,0,18866,0,source_not_valid_for_daily_trend,,
+2012,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,,,0,24658,0,source_not_valid_for_daily_trend,,
+2013,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,,,0,18406,0,source_not_valid_for_daily_trend,,
+2014,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,0.00861142413767646,0.861142413767646,21604,22007,191,weighted,qn35,P30D: # days used electronic cigarettes
+2015,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,0.0107237256401032,1.07237256401032,17441,17711,194,weighted,Qn32,"(numeric) During the past 30 days, on how many days did you use electronic cigarettes or e-cigarettes?"
+2016,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,0.0106941063789712,1.06941063789712,20266,20675,196,weighted,Qn31,"(numeric) During the past 30 days, on how many days did you use e-cigarettes?"
+2017,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,0.010563928136636,1.0563928136636,17570,17872,195,weighted,Qn31,"(numeric) During the past 30 days, on how many days did you use e-cigarettes?"
+2018,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,0.0236709474629684,2.36709474629684,19769,20189,486,weighted,Qn31,"(numeric) During the past 30 days, on how many days did you use e-cigarettes?"
+2019,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,0.0367392594718359,3.67392594718359,6351,19018,647,weighted,QN37,"During the past 30 days, on how many days did you use e-cigarettes?"
+2020,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,0.0265720277508203,2.65720277508203,2863,14531,367,weighted,QN9,"During the past 30 days, on how many days did you use e-cigarettes?"
+2021,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,0.0184194725930901,1.84194725930901,2931,20413,336,weighted,QN9,"During the past 30 days, on how many days did you use e-cigarettes?"
+2022,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,0.0257444415106573,2.57444415106573,4581,28291,731,weighted,QN9,"During the past 30 days, on how many days did you use e-cigarettes?"
+2023,e_cigarette__past_30_day_frequency__past_30_day,E-Cigarette,0.0190163080400673,1.90163080400673,2564,22069,399,weighted,QN9,"During the past 30 days, on how many days did you use e-cigarettes?"
+1999,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,,,0,15058,0,source_not_valid_for_daily_trend,,
+2000,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,,,0,35828,0,source_not_valid_for_daily_trend,,
+2002,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,,,0,26149,0,source_not_valid_for_daily_trend,,
+2004,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,,,0,27933,0,source_not_valid_for_daily_trend,,
+2006,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,,,0,27038,0,source_not_valid_for_daily_trend,,
+2009,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,,,0,22679,0,source_not_valid_for_daily_trend,,
+2011,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,,,0,18866,0,source_not_valid_for_daily_trend,,
+2012,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,,,0,24658,0,source_not_valid_for_daily_trend,,
+2013,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,,,0,18406,0,source_not_valid_for_daily_trend,,
+2014,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,,,0,22007,0,source_not_valid_for_daily_trend,,
+2015,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,,,0,17711,0,source_not_valid_for_daily_trend,,
+2016,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,,,0,20675,0,source_not_valid_for_daily_trend,,
+2017,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,,,0,17872,0,source_not_valid_for_daily_trend,,
+2018,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,,,0,20189,0,source_not_valid_for_daily_trend,,
+2019,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,0.00264033960877902,0.264033960877902,2240,19018,50,weighted,QN59,"During the past 30 days, on how many days did you use a heated tobacco product?"
+2020,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,0.00161904533126127,0.161904533126127,1186,14531,23,weighted,QN57,"During the past 30 days, on how many days did you use a heated tobacco product?"
+2021,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,0.00113688670018255,0.113688670018255,1287,20413,23,weighted,QN85,"During the past 30 days, on how many days did you use a “heated tobacco product”?"
+2022,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,0.00249043096927333,0.249043096927333,1904,28291,56,weighted,QN85,"During the past 30 days, on how many days did you use a “heated tobacco product”?"
+2023,heated_tobacco__past_30_day_frequency__past_30_day,Heated Tobacco,0.00161213629835891,0.161213629835891,1263,22069,44,weighted,QN93,"During the past 30 days, on how many days did you use a heated tobacco product?"
+1999,hookah__past_30_day_frequency__past_30_day,Hookah,,,0,15058,0,source_not_valid_for_daily_trend,,
+2000,hookah__past_30_day_frequency__past_30_day,Hookah,,,0,35828,0,source_not_valid_for_daily_trend,,
+2002,hookah__past_30_day_frequency__past_30_day,Hookah,,,0,26149,0,source_not_valid_for_daily_trend,,
+2004,hookah__past_30_day_frequency__past_30_day,Hookah,,,0,27933,0,source_not_valid_for_daily_trend,,
+2006,hookah__past_30_day_frequency__past_30_day,Hookah,,,0,27038,0,source_not_valid_for_daily_trend,,
+2009,hookah__past_30_day_frequency__past_30_day,Hookah,,,0,22679,0,source_not_valid_for_daily_trend,,
+2011,hookah__past_30_day_frequency__past_30_day,Hookah,,,0,18866,0,source_not_valid_for_daily_trend,,
+2012,hookah__past_30_day_frequency__past_30_day,Hookah,,,0,24658,0,source_not_valid_for_daily_trend,,
+2013,hookah__past_30_day_frequency__past_30_day,Hookah,,,0,18406,0,source_not_valid_for_daily_trend,,
+2014,hookah__past_30_day_frequency__past_30_day,Hookah,,,0,22007,0,source_not_valid_for_daily_trend,,
+2015,hookah__past_30_day_frequency__past_30_day,Hookah,,,0,17711,0,source_not_valid_for_daily_trend,,
+2016,hookah__past_30_day_frequency__past_30_day,Hookah,0.00558041443939304,0.558041443939304,19963,20675,100,weighted,Qn44,"(numeric) During the past 30 days, on how many days did you smoke tobacco in a hookah or waterpipe?"
+2017,hookah__past_30_day_frequency__past_30_day,Hookah,0.00398402367717886,0.398402367717886,17388,17872,82,weighted,Qn41,"(numeric) During the past 30 days, on how many days did you smoke tobacco in a hookah or waterpipe?"
+2018,hookah__past_30_day_frequency__past_30_day,Hookah,0.00376081592082893,0.376081592082893,19556,20189,81,weighted,Qn41,"(numeric) During the past 30 days, on how many days did you smoke tobacco in a hookah or waterpipe?"
+2019,hookah__past_30_day_frequency__past_30_day,Hookah,0.00332144528118625,0.332144528118625,1273,19018,62,weighted,QN49,"During the past 30 days, on how many days did you smoke tobacco in a hookah or waterpipe?"
+2020,hookah__past_30_day_frequency__past_30_day,Hookah,0.00335512035621537,0.335512035621537,564,14531,40,weighted,QN50,"During the past 30 days, on how many days did you smoke tobacco in a hookah or waterpipe?"
+2021,hookah__past_30_day_frequency__past_30_day,Hookah,0.00129078900960409,0.129078900960409,434,20413,26,weighted,QN69,"During the past 30 days, on how many days did you smoke tobacco in a hookah or waterpipe?"
+2022,hookah__past_30_day_frequency__past_30_day,Hookah,0.00225279245854611,0.225279245854611,737,28291,60,weighted,QN69,"During the past 30 days, on how many days did you smoke tobacco in a hookah or waterpipe?"
+2023,hookah__past_30_day_frequency__past_30_day,Hookah,0.0022199030782175,0.22199030782175,403,22069,43,weighted,QN87,"During the past 30 days, on how many days did you smoke tobacco in a hookah or waterpipe?"
+1999,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,,,0,15058,0,source_not_valid_for_daily_trend,,
+2000,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,,,0,35828,0,source_not_valid_for_daily_trend,,
+2002,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,,,0,26149,0,source_not_valid_for_daily_trend,,
+2004,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,,,0,27933,0,source_not_valid_for_daily_trend,,
+2006,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,,,0,27038,0,source_not_valid_for_daily_trend,,
+2009,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,,,0,22679,0,source_not_valid_for_daily_trend,,
+2011,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,,,0,18866,0,source_not_valid_for_daily_trend,,
+2012,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,,,0,24658,0,source_not_valid_for_daily_trend,,
+2013,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,,,0,18406,0,source_not_valid_for_daily_trend,,
+2014,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,,,0,22007,0,source_not_valid_for_daily_trend,,
+2015,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,,,0,17711,0,source_not_valid_for_daily_trend,,
+2016,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,,,0,20675,0,source_not_valid_for_daily_trend,,
+2017,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,,,0,17872,0,source_not_valid_for_daily_trend,,
+2018,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,,,0,20189,0,source_not_valid_for_daily_trend,,
+2019,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,,,0,19018,0,source_not_valid_for_daily_trend,,
+2020,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,,,0,14531,0,source_not_valid_for_daily_trend,,
+2021,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,0.00065891095075627,0.065891095075627,729,20413,15,weighted,QN88,"During the past 30 days, on how many days did you use a “nicotine pouch”?"
+2022,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,0.00222444473108997,0.222444473108997,1330,28291,61,weighted,QN88,"During the past 30 days, on how many days did you use a “nicotine pouch”?"
+2023,nicotine_pouch__past_30_day_frequency__past_30_day,Nicotine Pouch,0.00239746164518227,0.239746164518227,1444,22069,61,weighted,QN78,"During the past 30 days, on how many days did you use a nicotine pouch?"
+1999,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,15058,0,source_not_valid_for_daily_trend,,
+2000,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,35828,0,source_not_valid_for_daily_trend,,
+2002,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,26149,0,source_not_valid_for_daily_trend,,
+2004,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,27933,0,source_not_valid_for_daily_trend,,
+2006,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,27038,0,source_not_valid_for_daily_trend,,
+2009,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,22679,0,source_not_valid_for_daily_trend,,
+2011,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,18866,0,source_not_valid_for_daily_trend,,
+2012,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,24658,0,source_not_valid_for_daily_trend,,
+2013,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,18406,0,source_not_valid_for_daily_trend,,
+2014,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,22007,0,source_not_valid_for_daily_trend,,
+2015,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,17711,0,source_not_valid_for_daily_trend,,
+2016,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,20675,0,source_not_valid_for_daily_trend,,
+2017,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,17872,0,source_not_valid_for_daily_trend,,
+2018,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,20189,0,source_not_valid_for_daily_trend,,
+2019,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,19018,0,source_not_valid_for_daily_trend,,
+2020,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,14531,0,source_not_valid_for_daily_trend,,
+2021,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,20413,0,source_not_valid_for_daily_trend,,
+2022,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,,,0,28291,0,source_not_valid_for_daily_trend,,
+2023,oral_nicotine__past_30_day_frequency__past_30_day,Oral Nicotine,0.0016068854877095,0.16068854877095,657,22069,52,weighted,QN84,"During the past 30 days, on how many days did you use oral nicotine products?"
+1999,pipe__past_30_day_frequency__past_30_day,Pipe,0.00611273276196277,0.611273276196277,14899,15058,97,weighted,QN36,P30D - # days smoke tobacco in a pipe
+2000,pipe__past_30_day_frequency__past_30_day,Pipe,0.00510307046869662,0.510307046869662,35334,35828,206,weighted,qn45,P30D - # days smoke tobacco in a pipe
+2002,pipe__past_30_day_frequency__past_30_day,Pipe,0.00811642882523654,0.811642882523654,25530,26149,209,weighted,q44,P30D - # days smoke tobacco in a pipe
+2004,pipe__past_30_day_frequency__past_30_day,Pipe,0.00497919017488531,0.497919017488531,26848,27933,169,weighted,QN46,P30D - # days smoke tobacco in a pipe
+2006,pipe__past_30_day_frequency__past_30_day,Pipe,0.00514864081063934,0.514864081063934,25670,27038,173,weighted,qn46,P30D: # days smoke tobacco in a pipe
+2009,pipe__past_30_day_frequency__past_30_day,Pipe,0.00567714222405204,0.567714222405205,22077,22679,126,weighted,qn46,P30D: # days smoke tobacco in a pipe
+2011,pipe__past_30_day_frequency__past_30_day,Pipe,0.00560211291399322,0.560211291399322,18509,18866,106,weighted,qn32,P30D: # days smoke tobacco in a pipe
+2012,pipe__past_30_day_frequency__past_30_day,Pipe,0.00558052193325038,0.558052193325038,24315,24658,133,weighted,qn35,P30D: # days smoke tobacco in a pipe
+2013,pipe__past_30_day_frequency__past_30_day,Pipe,0.00566486845248156,0.566486845248156,18090,18406,101,weighted,qn34,P30D: # days smoke tobacco in a pipe
+2014,pipe__past_30_day_frequency__past_30_day,Pipe,,,0,22007,0,source_not_valid_for_daily_trend,,
+2015,pipe__past_30_day_frequency__past_30_day,Pipe,,,0,17711,0,source_not_valid_for_daily_trend,,
+2016,pipe__past_30_day_frequency__past_30_day,Pipe,,,0,20675,0,source_not_valid_for_daily_trend,,
+2017,pipe__past_30_day_frequency__past_30_day,Pipe,,,0,17872,0,source_not_valid_for_daily_trend,,
+2018,pipe__past_30_day_frequency__past_30_day,Pipe,,,0,20189,0,source_not_valid_for_daily_trend,,
+2019,pipe__past_30_day_frequency__past_30_day,Pipe,,,0,19018,0,source_not_valid_for_daily_trend,,
+2020,pipe__past_30_day_frequency__past_30_day,Pipe,,,0,14531,0,source_not_valid_for_daily_trend,,
+2021,pipe__past_30_day_frequency__past_30_day,Pipe,,,0,20413,0,source_not_valid_for_daily_trend,,
+2022,pipe__past_30_day_frequency__past_30_day,Pipe,,,0,28291,0,source_not_valid_for_daily_trend,,
+2023,pipe__past_30_day_frequency__past_30_day,Pipe,,,0,22069,0,source_not_valid_for_daily_trend,,
+1999,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.0131842101224632,1.31842101224632,14744,15058,178,weighted,QN28,"P30D - # days use chew tobacco, snuff, or dip"
+2000,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.0115328380450967,1.15328380450967,35176,35828,381,weighted,qn39,"P30D - # days use chew tobacco, snuff, or dip"
+2002,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.0122159138498451,1.22159138498451,25435,26149,286,weighted,q40,"P30D - # days use chew tobacco, snuff, or dip"
+2004,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.00968228390435618,0.968228390435618,27252,27933,231,weighted,QN40,"P30D - # days use chew tobacco, snuff, or dip"
+2006,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.0116446423178527,1.16446423178527,26522,27038,268,weighted,qn40,"P30D: # days use chew tobacco, snuff, or dip"
+2009,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.0121325639941956,1.21325639941956,22083,22679,259,weighted,qn40,"P30D: # days use chew tobacco, snuff, or dip"
+2011,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.0137153219853118,1.37153219853118,18561,18866,207,weighted,qn28,"P30D: # days use chew tobacco, snuff, or dip"
+2012,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.0103245145354221,1.03245145354221,24322,24658,252,weighted,qn31,"P30D: # days use chew tobacco, snuff, or dip"
+2013,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.0110667534353148,1.10667534353148,18098,18406,187,weighted,qn30,"P30D: # days use chew tobacco, snuff, or dip"
+2014,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.0106882902270206,1.06882902270206,21631,22007,242,weighted,qn29,"P30D: # days use chew tobacco, snuff, or dip"
+2015,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.0106637583221024,1.06637583221024,17383,17711,172,weighted,Qn26,"(numeric) During the past 30 days, on how many days did you use chewing tobacco, snuff, or dip?"
+2016,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.00834667320274525,0.834667320274525,20197,20675,146,weighted,Qn24,"(numeric) During the past 30 days, on how many days did you use chewing tobacco, snuff, or dip?"
+2017,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.0102378468168171,1.02378468168171,17305,17872,153,weighted,Qn26,"(numeric) During the past 30 days, on how many days did you use chewing tobacco, snuff, or dip?"
+2018,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.00865582431562691,0.865582431562691,19435,20189,195,weighted,Qn26,"(numeric) During the past 30 days, on how many days did you use chewing tobacco, snuff, or dip?"
+2019,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.00766912812257314,0.766912812257314,1268,19018,144,weighted,QN29,"During the past 30 days, on how many days did you use chewing tobacco, snuff, or dip?"
+2020,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.00380672487011021,0.380672487011021,777,14531,52,weighted,QN46,"During the past 30 days, on how many days did you use chewing tobacco, snuff, or dip?"
+2021,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.00144875937216088,0.144875937216088,538,20413,37,weighted,QN64,"During the past 30 days, on how many days did you use chewing tobacco, snuff, or dip?"
+2022,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.00316665071222831,0.316665071222831,923,28291,84,weighted,QN64,"During the past 30 days, on how many days did you use chewing tobacco, snuff, or dip?"
+2023,smokeless__past_30_day_frequency__past_30_day,Smokeless,0.00184010846606257,0.184010846606257,454,22069,54,weighted,QN69,"During the past 30 days, on how many days did you use chewing tobacco, snuff, or dip?"
+1999,snus__past_30_day_frequency__past_30_day,Snus,,,0,15058,0,source_not_valid_for_daily_trend,,
+2000,snus__past_30_day_frequency__past_30_day,Snus,,,0,35828,0,source_not_valid_for_daily_trend,,
+2002,snus__past_30_day_frequency__past_30_day,Snus,,,0,26149,0,source_not_valid_for_daily_trend,,
+2004,snus__past_30_day_frequency__past_30_day,Snus,,,0,27933,0,source_not_valid_for_daily_trend,,
+2006,snus__past_30_day_frequency__past_30_day,Snus,,,0,27038,0,source_not_valid_for_daily_trend,,
+2009,snus__past_30_day_frequency__past_30_day,Snus,,,0,22679,0,source_not_valid_for_daily_trend,,
+2011,snus__past_30_day_frequency__past_30_day,Snus,,,0,18866,0,source_not_valid_for_daily_trend,,
+2012,snus__past_30_day_frequency__past_30_day,Snus,,,0,24658,0,source_not_valid_for_daily_trend,,
+2013,snus__past_30_day_frequency__past_30_day,Snus,,,0,18406,0,source_not_valid_for_daily_trend,,
+2014,snus__past_30_day_frequency__past_30_day,Snus,,,0,22007,0,source_not_valid_for_daily_trend,,
+2015,snus__past_30_day_frequency__past_30_day,Snus,,,0,17711,0,source_not_valid_for_daily_trend,,
+2016,snus__past_30_day_frequency__past_30_day,Snus,,,0,20675,0,source_not_valid_for_daily_trend,,
+2017,snus__past_30_day_frequency__past_30_day,Snus,,,0,17872,0,source_not_valid_for_daily_trend,,
+2018,snus__past_30_day_frequency__past_30_day,Snus,,,0,20189,0,source_not_valid_for_daily_trend,,
+2019,snus__past_30_day_frequency__past_30_day,Snus,,,0,19018,0,source_not_valid_for_daily_trend,,
+2020,snus__past_30_day_frequency__past_30_day,Snus,,,0,14531,0,source_not_valid_for_daily_trend,,
+2021,snus__past_30_day_frequency__past_30_day,Snus,0.000626861336451819,0.0626861336451819,242,20413,15,weighted,QN78,"During the past 30 days, on how many days did you use snus?"
+2022,snus__past_30_day_frequency__past_30_day,Snus,0.00122897180211043,0.122897180211043,411,28291,31,weighted,QN78,"During the past 30 days, on how many days did you use snus?"
+2023,snus__past_30_day_frequency__past_30_day,Snus,0.00245216535487218,0.245216535487218,258,22069,37,weighted,QN75,"During the past 30 days, on how many days did you use snus?"

@@ -1,0 +1,248 @@
+# Construction of a Harmonized NYTS Repeated Cross-Section, 1999-2023
+
+## Overview
+
+This document describes the reproducible data-processing workflow used to construct a harmonized repeated cross-sectional dataset from the National Youth Tobacco Survey (NYTS) public-use files for 1999-2023. The source material consists of annual SAS datasets, SAS format catalogues or equivalent format definitions, and accompanying PDF codebooks. The aim of the workflow is to preserve the longitudinal comparability of core tobacco- and nicotine-related measures while allowing the questionnaire content to evolve as new products entered the market and the survey instrument expanded.
+
+The final output is a pooled cross-sectional file containing harmonized respondent demographics, survey design variables, and selected product-use constructs. The workflow is intentionally metadata-driven: each transformation generates audit files that document file provenance, source variables, value labels, concept assignment, crosswalk decisions, selected source variables, and year-specific availability.
+
+## Source Coverage
+
+The workflow inventories all available NYTS year folders in the project directory. The available survey years are 1999, 2000, 2002, 2004, 2006, 2009, and 2011-2023. No public-use data folders were present in the working directory for 2001, 2003, 2005, 2007, 2008, or 2010, and these years are therefore not included in the final pooled dataset.
+
+The final repeated cross-section contains 419,391 respondent records across 19 survey years. Each row is uniquely identified by `nyts_case_id`, which combines the survey year and the within-year row identifier.
+
+## Step 1: File and Variable Inventory
+
+Script: `010-structure.r`
+
+The first stage performs a structural inventory of the raw survey archive. For each year folder, the script identifies SAS data files, SAS catalogues or format files, PDF codebooks, questionnaires, and methodology documentation. It then reads the SAS dataset headers without importing full data, extracting variable names, labels, storage classes, and variable ordering.
+
+The inventory stage produces three core metadata files:
+
+- `metadata/nyts_file_manifest.csv`, documenting discovered source files by year and file type.
+- `metadata/nyts_variable_metadata.csv`, documenting source variables, labels, types, and ordering.
+- `metadata/nyts_value_labels.csv`, initialized as the central value-label table and later populated from SAS catalogues, SAS format programs, and codebook extraction.
+
+This stage also identifies survey design variables, such as weights, primary sampling units, strata, school identifiers, and respondent identifiers. These variables are retained separately from substantive questionnaire constructs because they are required for survey-weighted analysis but should not be treated as tobacco-related concepts.
+
+## Step 2: SAS Data Extraction and Value-Label Recovery
+
+Script: `020-extract-data.r`
+
+The second stage imports the full annual SAS datasets and writes one raw RDS file per survey year to `data/raw/`. Character encoding is handled explicitly, with fallback attempts for Latin-1 and Windows-1252 encodings where required by older or non-standard files.
+
+Where SAS format catalogues are available, the script uses them to recover value labels. For years where labels are supplied in SAS format programs rather than binary catalogues, the relevant format definitions are parsed and added to the central label table. This was necessary, for example, for the 2019 format program.
+
+The extraction stage produces:
+
+- `data/raw/nyts_YEAR_raw.rds`, one raw imported dataset per available survey year.
+- `metadata/nyts_extraction_log.csv`, documenting extraction status, row counts, and file-level diagnostics.
+- an updated `metadata/nyts_value_labels.csv`, containing recovered value labels.
+
+At this point, the annual datasets remain structurally heterogeneous. No harmonization is applied during this stage; the objective is faithful extraction and complete metadata capture.
+
+## Step 3: Codebook-Based Completion of Value Labels
+
+Script: `025-fill-value-labels-from-codebooks.r`
+
+For later survey years, especially 2021-2023, not all value labels were available through SAS catalogues or directly readable format files. To improve label coverage, the workflow extracts text from the PDF codebooks and parses value-label tables for those years. The extracted labels are normalized and merged into the central value-label table.
+
+This stage writes:
+
+- `metadata/codebook_text/nyts_2021_codebook.txt`
+- `metadata/codebook_text/nyts_2022_codebook.txt`
+- `metadata/codebook_text/nyts_2023_codebook.txt`
+- `metadata/nyts_value_labels_2021_2023_codebook.csv`
+- `metadata/nyts_value_label_coverage.csv`
+- an updated `metadata/nyts_value_labels.csv`
+
+The value-label coverage file is used as a quality-control artefact. It distinguishes true missing label definitions from cases where labels are not expected, such as continuous variables or identifiers.
+
+## Step 4: Candidate Concept Identification
+
+Script: `030-candidate-concepts.r`
+
+The third analytical stage classifies source variables into candidate harmonization concepts. Rather than mechanically retaining only variables present in early survey waves, the classification accounts for the evolution of tobacco and nicotine markets. Products that appear only in later years, such as e-cigarettes, heated tobacco products, oral nicotine, or nicotine pouches, are retained as valid harmonization candidates when the questionnaire content supports them.
+
+Each source variable is assigned metadata fields including:
+
+- substantive domain;
+- primary product;
+- measure type;
+- time frame;
+- harmonized concept identifier;
+- candidate priority;
+- recode status.
+
+The main concept identifier follows a structured naming convention:
+
+`product__measure__time_frame`
+
+Examples include:
+
+- `cigarette__past_30_day_frequency__past_30_day`
+- `e_cigarette__ever_use__lifetime`
+- `nicotine_pouch__past_30_day_frequency__past_30_day`
+- `respondent__race_ethnicity`
+
+Brand-related variables are classified but excluded from the harmonized analytical dataset, because brand-specific information was judged outside the scope of the present harmonization objective.
+
+This stage produces:
+
+- `metadata/nyts_candidate_variables.csv`
+- `metadata/nyts_candidate_concept_availability.csv`
+- `metadata/nyts_product_measure_availability.csv`
+
+These files provide the empirical basis for deciding which constructs are sufficiently meaningful and interpretable for harmonization.
+
+## Step 5: Versioned Harmonization Crosswalk
+
+Script: `040-build-harmonization-crosswalk.r`
+
+The harmonization dictionary is stored as a versioned crosswalk under:
+
+`metadata/harmonization/v0.1.0/`
+
+The crosswalk separates variable-level mapping from value-level mapping. This distinction is important because a source variable may correspond to a harmonized concept even when its response categories require separate recoding or manual review.
+
+The versioned harmonization directory contains:
+
+- `concepts.csv`, listing harmonized concepts and their metadata.
+- `variable_crosswalk.csv`, mapping source variables to harmonized concepts.
+- `value_crosswalk.csv`, mapping raw response codes and labels to harmonized values.
+- `concept_year_availability.csv`, documenting concept availability by year.
+- `quality_checks.csv`, summarizing unresolved or review-required cases.
+- `README.md`, documenting the crosswalk version.
+
+The value harmonization rules are intentionally conservative. Standard missing-value codes, yes/no responses, sex, grade, age, and simple ordered frequency categories are harmonized automatically where labels support safe mapping. Ambiguous, product-specific, or non-standard response categories are marked for review rather than forced into potentially misleading common categories.
+
+This design allows the harmonization dictionary to evolve while preserving versioned reproducibility. Future revisions can be stored as new versions without overwriting the assumptions used to build the current dataset.
+
+## Step 6: Annual Harmonization and Source-Variable Downgrade
+
+Script: `050-harmonize-yearly.r`
+
+The fifth processing stage applies the versioned crosswalk to each raw annual dataset and creates one harmonized intermediate file per survey year in `data/intermediate/`.
+
+For each year, the script:
+
+1. reads the raw annual RDS file;
+2. selects source variables included in the harmonization crosswalk;
+3. excludes brand measures and low-priority open-text variables;
+4. applies value-level harmonization where a value crosswalk is available;
+5. writes an annual harmonized RDS file and a variable-level log.
+
+An additional downgrade procedure is applied when several source variables in the same survey year map to the same harmonized concept. This situation frequently occurs because later NYTS instruments expanded a construct into multiple product-specific or module-specific components. To avoid proliferating suffixed columns in the analytical dataset, the script selects a single preferred source variable for each `concept_id × year`.
+
+The downgrade algorithm prioritizes direct questionnaire items that best represent the narrow construct. For example, for past-30-day cigarette use, a direct item asking on how many days the respondent smoked cigarettes is preferred over related items about warning labels, advertising exposure, roll-your-own cigarettes, or school-property use. The algorithm also penalizes context, access, advertising, warning-label, brand, flavor, and other module-specific wording when these are not the target construct.
+
+For demographic variables, the procedure applies special rules. Race and ethnicity preferentially use published single race/ethnicity recodes where available. Age, sex, and grade preferentially use direct questionnaire items rather than broad derived categories.
+
+Survey design variables are assigned stable names such as:
+
+- `design__weight`
+- `design__psu`
+- `design__stratum`
+- `design__school_id`
+- `design__student_id`
+
+The annual harmonization stage writes:
+
+- `data/intermediate/nyts_YEAR_harmonized.rds`
+- `data/intermediate/nyts_YEAR_harmonized_variable_log.csv`
+- `metadata/nyts_harmonized_yearly_log.csv`
+- `metadata/nyts_harmonized_availability.csv`
+- `metadata/nyts_harmonized_concept_year_counts.csv`
+- `metadata/nyts_harmonized_downgrade_log.csv`
+
+The downgrade log is a central audit file. It records source variables that were not selected, the selected alternative, and the rule-based reason for selection. After applying this procedure, no non-empty harmonized concept has more than one output column within any survey year.
+
+## Step 7: Construction of the Final Pooled Cross-Section
+
+Script: `060-build-final-crosssection.r`
+
+The final stage combines the annual harmonized RDS files into a single repeated cross-sectional dataset. The script reads all files in `data/intermediate/`, constructs the union of all harmonized columns, fills year-specific unavailable variables with missing values, and orders columns into analytical groups:
+
+1. technical identifiers;
+2. survey design variables;
+3. respondent demographics;
+4. harmonized tobacco and nicotine product-use concepts.
+
+The final dataset is written to:
+
+- `data/final/nyts_1999_2023_crosssection.rds`
+- `data/final/nyts_1999_2023_crosssection.csv`
+
+The RDS file is the preferred analytical format because it preserves R object structure and is substantially smaller than the CSV export. A gzip-compressed CSV export was attempted, but the local `data.table` installation lacked zlib support for compressed `fwrite()` output; therefore, an uncompressed CSV was written.
+
+The final stage also writes:
+
+- `metadata/nyts_final_year_summary.csv`
+- `metadata/nyts_final_column_dictionary.csv`
+- `metadata/nyts_final_column_year_availability.csv`
+
+These metadata files describe row counts by year, column-level completeness, the number of years in which each variable is available, and year-specific non-missingness.
+
+## Final Dataset Structure
+
+The final pooled dataset contains:
+
+- 419,391 respondent records;
+- 53 columns;
+- 19 survey years;
+- a unique `nyts_case_id` for every row;
+- harmonization version identifier `nyts_harmonization_version`;
+- stable survey design variables;
+- harmonized respondent demographic variables;
+- harmonized product-use variables for cigarettes, cigars, smokeless tobacco, snus, dissolvable tobacco, bidis, pipe tobacco, hookah, e-cigarettes, heated tobacco, oral nicotine, nicotine pouches, and any tobacco use.
+
+The final row counts by survey year are:
+
+| Survey year | Records |
+|---:|---:|
+| 1999 | 15,058 |
+| 2000 | 35,828 |
+| 2002 | 26,149 |
+| 2004 | 27,933 |
+| 2006 | 27,038 |
+| 2009 | 22,679 |
+| 2011 | 18,866 |
+| 2012 | 24,658 |
+| 2013 | 18,406 |
+| 2014 | 22,007 |
+| 2015 | 17,711 |
+| 2016 | 20,675 |
+| 2017 | 17,872 |
+| 2018 | 20,189 |
+| 2019 | 19,018 |
+| 2020 | 14,531 |
+| 2021 | 20,413 |
+| 2022 | 28,291 |
+| 2023 | 22,069 |
+
+## Reproducibility and Auditability
+
+The workflow is designed to be reproducible from the raw annual source folders. Each stage produces explicit intermediate artefacts, and no destructive overwrite of source files is performed. The central methodological principle is that harmonization decisions should be visible in machine-readable metadata rather than embedded only in script logic.
+
+The most important audit artefacts are:
+
+- `metadata/nyts_variable_metadata.csv`, documenting source variables.
+- `metadata/nyts_value_labels.csv`, documenting recovered value labels.
+- `metadata/nyts_candidate_variables.csv`, documenting candidate concept classification.
+- `metadata/harmonization/v0.1.0/variable_crosswalk.csv`, documenting source-to-concept mappings.
+- `metadata/harmonization/v0.1.0/value_crosswalk.csv`, documenting value harmonization.
+- `metadata/nyts_harmonized_downgrade_log.csv`, documenting source-variable selection when a concept had multiple candidate components in a given year.
+- `metadata/nyts_final_column_dictionary.csv`, documenting final column availability and completeness.
+
+This structure supports transparent revision. If a harmonization decision is later revised, a new crosswalk version can be created and the downstream scripts rerun to generate a new final dataset while retaining the previous version for comparison.
+
+## Methodological Limitations
+
+The harmonized dataset should be interpreted as a repeated cross-section, not as a panel. Respondents are not followed over time, and year-to-year changes reflect population-level differences under the NYTS sampling design.
+
+Although the workflow preserves product-specific constructs that appear only in later years, availability varies by product and measure. Later-emerging products should not be treated as absent in earlier years; rather, the corresponding variables are structurally unavailable before their inclusion in the questionnaire.
+
+The downgrade procedure intentionally selects one source variable per concept-year to preserve a rectangular analytical structure. This improves usability but may discard more detailed subcomponents available in later questionnaires. The discarded components are not lost from the audit trail: they are documented in `metadata/nyts_harmonized_downgrade_log.csv` and can be revisited in future extensions.
+
+Finally, automatic value harmonization is conservative. Some response categories remain review-dependent where labels or coding schemes are not sufficiently comparable. Analysts should consult the value crosswalk and column dictionary before estimating trends for constructs with changing response formats.

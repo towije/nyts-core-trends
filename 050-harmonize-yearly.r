@@ -66,7 +66,7 @@ add_design_roles <- function(vmap) {
     domain == "design",
     design_role := fcase(
       grepl("^(studntid|studentid|student_login_id|studentloginid|newid|artificial_id)$", name_lower), "student_id",
-      grepl("^(finwgt|finalwgt|wt|wgt|weight|wtd|wtp)$", name_lower), "weight",
+      grepl("^(finwgt|finalwgt|wt|wgt|weight|wtd|wtp|wt_analysis)$", name_lower), "weight",
       grepl("^(psu|psu2|v_psu)$", name_lower), "psu",
       grepl("^(stratum|stratum2|v_stratum|v_stratum2)$", name_lower), "stratum",
       grepl("^(schoolid|school_id)$", name_lower), "school_id",
@@ -93,7 +93,7 @@ score_downgrade_sources <- function(vmap) {
 
   vmap[
     !is.na(concept_id) & concept_id != "" &
-      grepl("brand|flavou?r|menthol|where|how (do|did|usually)|why|advert|ad |warning|package|coupon|price|refuse|proof of age|internet|store|school property|same room|car w/|live w/|closest friends|marijuana|cannabis|thc", source_text),
+      grepl("brand|flavou?r|menthol|where|how (do|did|usually)|why|advert|ad |warning|package|coupon|price|refuse|proof of age|internet|store|school property|same room|car w/|live w/|closest friends|breathe|from someone|secondhand|exposed|marijuana|cannabis|thc", source_text),
     `:=`(
       downgrade_score = downgrade_score - 250L,
       downgrade_reason = "penalty: module/context wording, not the narrow construct"

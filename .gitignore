@@ -8,9 +8,18 @@
 # Keep R pipeline scripts in the repository root.
 !*.r
 
-# Keep only final RDS outputs from data/.
+# Keep documentation and generated figures/tables.
+!doc/
+!doc/**
+!figures/
+!figures/**
+
+# Keep selected outputs from data/.
 !data/
 data/*
 !data/final/
 data/final/*
 !data/final/*.rds
+!data/intermediate/
+data/intermediate/*
+!data/intermediate/nyts_*_harmonized_variable_log.csv
