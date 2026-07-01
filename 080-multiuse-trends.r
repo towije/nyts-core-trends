@@ -15,12 +15,18 @@ source("~/Dropbox/RFn/tonames.R")
 # ------------------------------------------------------------------------------
 
 root_dir <- getwd()
-final_data_file <- file.path(
-  root_dir,
-  "data",
-  "final",
-  "nyts_1999_2023_crosssection.rds"
+final_data_files <- list.files(
+  file.path(root_dir, "data", "final"),
+  pattern = "^nyts_[0-9]{4}_[0-9]{4}_crosssection\\.rds$",
+  full.names = TRUE
 )
+if (length(final_data_files) == 0L) {
+  stop("No final cross-section RDS file found in data/final.")
+}
+extract_end_year <- function(path) {
+  as.integer(sub("^nyts_[0-9]{4}_([0-9]{4})_crosssection\\.rds$", "\\1", basename(path)))
+}
+final_data_file <- final_data_files[which.max(extract_end_year(final_data_files))]
 metadata_dir <- file.path(root_dir, "metadata")
 output_dir <- file.path(root_dir, "figures")
 dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
@@ -92,6 +98,7 @@ weighted_mean_binary <- function(indicator, weight) {
 }
 
 nyts <- as.data.table(readRDS(final_data_file))
+year_caption <- paste(range(nyts$nyts_survey_year), collapse = "-")
 harmonized_log <- fread(file.path(
   metadata_dir,
   "nyts_harmonized_yearly_log.csv"
@@ -293,7 +300,7 @@ count_plot <- ggplot(
     x = "Survey year",
     y = "Respondents (%)",
     color = "Current use",
-    caption = "Source: harmonized NYTS repeated cross-section, 1999-2023. Product availability varies by year."
+    caption = paste0("Source: harmonized NYTS repeated cross-section, ", year_caption, ". Product availability varies by year.")
   ) +
   theme_minimal(base_size = 11) +
   theme(
@@ -325,7 +332,7 @@ pair_trend_plot <- ggplot(
     x = "Survey year",
     y = "Co-use prevalence (%)",
     color = "Product pair",
-    caption = "Source: harmonized NYTS repeated cross-section, 1999-2023."
+    caption = paste0("Source: harmonized NYTS repeated cross-section, ", year_caption, ".")
   ) +
   theme_minimal(base_size = 11) +
   theme(
@@ -421,29 +428,3 @@ ggsave(
 
 message("Wrote multiuse count trends.")
 message("Wrote pairwise co-use trends and plots.")
-
-
-# ------------------------------------------------------------------------------
-# table
-# ------------------------------------------------------------------------------
-source("markdown_table.R")
-
-t1 <- fread("figures/nyts_multiuse_count_trends.csv")
-nnames(t1)
-t1 <- t1[, c(1, 2, 4:6)]
-t1[, prevalence_pct := round(prevalence_pct, 2)]
-md_table(t1)
-
-t1 <- fread("figures/nyts_pairwise_co_use_2023.csv")
-nnames(t1)
-t1 <- t1[, c(3:7)]
-t1[, co_use_prevalence_pct := round(co_use_prevalence_pct, 2)]
-t1[, pair_user_overlap_pct := round(pair_user_overlap_pct, 2)]
-md_table(t1)
-
-t1 <- fread("figures/nyts_pairwise_co_use_trends.csv")
-nnames(t1)
-t1 <- t1[, c(1, 4, 6, 8:11)]
-t1[, co_use_prevalence_pct := round(co_use_prevalence_pct, 2)]
-t1[, pair_user_overlap_pct := round(pair_user_overlap_pct, 2)]
-md_table(t1)

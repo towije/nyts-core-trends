@@ -48,6 +48,7 @@ if (length(harmonized_files) == 0L) {
 
 harmonized_files <- harmonized_files[order(extract_year(harmonized_files))]
 years <- extract_year(harmonized_files)
+year_span <- sprintf("%s_%s", min(years), max(years))
 
 message("Reading yearly harmonized files: ", paste(years, collapse = ", "))
 
@@ -162,9 +163,9 @@ availability_long <- rbindlist(lapply(setdiff(names(nyts), technical_order), fun
 }))
 setorder(availability_long, column_name, nyts_survey_year)
 
-output_rds <- file.path(final_dir, "nyts_1999_2023_crosssection.rds")
-output_csv_gz <- file.path(final_dir, "nyts_1999_2023_crosssection.csv.gz")
-output_csv <- file.path(final_dir, "nyts_1999_2023_crosssection.csv")
+output_rds <- file.path(final_dir, sprintf("nyts_%s_crosssection.rds", year_span))
+output_csv_gz <- file.path(final_dir, sprintf("nyts_%s_crosssection.csv.gz", year_span))
+output_csv <- file.path(final_dir, sprintf("nyts_%s_crosssection.csv", year_span))
 
 saveRDS(nyts, output_rds, compress = "xz")
 csv_written <- tryCatch(

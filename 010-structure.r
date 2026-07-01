@@ -16,11 +16,11 @@ root_dir <- getwd()
 metadata_dir <- file.path(root_dir, "metadata")
 dir.create(metadata_dir, showWarnings = FALSE, recursive = TRUE)
 
-expected_years <- 1999:2023
 year_dirs <- list.dirs(root_dir, recursive = FALSE, full.names = TRUE)
 year_dirs <- year_dirs[grepl("^[0-9]{4}$", basename(year_dirs))]
 
 years <- sort(as.integer(basename(year_dirs)))
+expected_years <- seq(min(years), max(years))
 missing_years <- setdiff(expected_years, years)
 
 classify_pdf <- function(path) {
@@ -142,7 +142,7 @@ extract_value_labels <- function(x, year, sas_file) {
 
 message("Inventorising NYTS files for years: ", paste(years, collapse = ", "))
 if (length(missing_years) > 0L) {
-  message("Missing year directories in 1999:2023: ", paste(missing_years, collapse = ", "))
+  message("Missing year directories in ", min(expected_years), ":", max(expected_years), ": ", paste(missing_years, collapse = ", "))
 }
 
 file_manifest <- rbindlist(lapply(year_dirs, function(dir) {

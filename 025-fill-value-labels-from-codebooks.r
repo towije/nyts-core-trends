@@ -179,16 +179,18 @@ parse_codebook_value_labels <- function(text_file, year, known_names) {
 metadata <- fread(file.path(metadata_dir, "nyts_variable_metadata.csv"))
 existing_labels <- fread(file.path(metadata_dir, "nyts_value_labels.csv"))
 existing_labels <- existing_labels[
-  !(year %in% 2021:2023 & label_source == "codebook_pdf")
+  !(year %in% 2021:2025 & label_source == "codebook_pdf")
 ]
 
-target_years <- 2021:2023
+target_years <- 2021:2025
 codebooks <- data.table(
   year = target_years,
   pdf_file = c(
     file.path(root_dir, "2021", "2021-NYTS-Codebook.pdf"),
     file.path(root_dir, "2022", "2022-NYTS-Codebook_508.pdf"),
-    file.path(root_dir, "2023", "2023_NYTS Codebook_508.pdf")
+    file.path(root_dir, "2023", "2023_NYTS Codebook_508.pdf"),
+    file.path(root_dir, "2024", "2024_NYTS_Codebook_508_PUF.pdf"),
+    file.path(root_dir, "2025", "2025 National Youth Tobacco Survey Codebook - Version 2-28-26.pdf")
   )
 )
 codebooks[
@@ -263,7 +265,7 @@ setcolorder(
 setorder(combined_labels, year, raw_name, raw_value)
 
 fwrite(combined_labels, file.path(metadata_dir, "nyts_value_labels.csv"))
-fwrite(codebook_labels, file.path(metadata_dir, "nyts_value_labels_2021_2023_codebook.csv"))
+fwrite(codebook_labels, file.path(metadata_dir, "nyts_value_labels_2021_2025_codebook.csv"))
 
 coverage <- combined_labels[
   ,
@@ -274,5 +276,5 @@ coverage <- combined_labels[
 fwrite(coverage, file.path(metadata_dir, "nyts_value_label_coverage.csv"))
 
 message("Wrote: ", file.path(metadata_dir, "nyts_value_labels.csv"))
-message("Wrote: ", file.path(metadata_dir, "nyts_value_labels_2021_2023_codebook.csv"))
+message("Wrote: ", file.path(metadata_dir, "nyts_value_labels_2021_2025_codebook.csv"))
 message("Wrote: ", file.path(metadata_dir, "nyts_value_label_coverage.csv"))

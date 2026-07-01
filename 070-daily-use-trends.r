@@ -15,7 +15,18 @@ source("~/Dropbox/RFn/tonames.R")
 # ------------------------------------------------------------------------------
 
 root_dir <- getwd()
-final_data_file <- file.path(root_dir, "data", "final", "nyts_1999_2023_crosssection.rds")
+final_data_files <- list.files(
+  file.path(root_dir, "data", "final"),
+  pattern = "^nyts_[0-9]{4}_[0-9]{4}_crosssection\\.rds$",
+  full.names = TRUE
+)
+if (length(final_data_files) == 0L) {
+  stop("No final cross-section RDS file found in data/final.")
+}
+extract_end_year <- function(path) {
+  as.integer(sub("^nyts_[0-9]{4}_([0-9]{4})_crosssection\\.rds$", "\\1", basename(path)))
+}
+final_data_file <- final_data_files[which.max(extract_end_year(final_data_files))]
 metadata_dir <- file.path(root_dir, "metadata")
 output_dir <- file.path(root_dir, "figures")
 dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
@@ -92,6 +103,7 @@ weighted_mean_binary <- function(indicator, weight) {
 }
 
 nyts <- as.data.table(readRDS(final_data_file))
+year_caption <- paste(range(nyts$nyts_survey_year), collapse = "-")
 log_file <- file.path(metadata_dir, "nyts_harmonized_yearly_log.csv")
 harmonized_log <- fread(log_file)
 
@@ -178,7 +190,7 @@ facet_plot <- ggplot(
     subtitle = "Weighted percentage of all respondents reporting use on all 30 of the past 30 days; incompatible source items are omitted",
     x = "Survey year",
     y = "Daily use (%)",
-    caption = "Source: harmonized NYTS repeated cross-section, 1999-2023."
+    caption = paste0("Source: harmonized NYTS repeated cross-section, ", year_caption, ".")
   ) +
   theme_minimal(base_size = 11) +
   theme(
@@ -203,7 +215,7 @@ line_plot <- ggplot(
     x = "Survey year",
     y = "Daily use (%)",
     color = "Product",
-    caption = "Source: harmonized NYTS repeated cross-section, 1999-2023."
+    caption = paste0("Source: harmonized NYTS repeated cross-section, ", year_caption, ".")
   ) +
   theme_minimal(base_size = 11) +
   theme(
@@ -222,13 +234,3 @@ ggsave(line_file, line_plot, width = 12, height = 7, dpi = 300)
 message("Wrote trend data: ", trend_file)
 message("Wrote faceted plot: ", facet_file)
 message("Wrote line plot: ", line_file)
-
-# ------------------------------------------------------------------------------
-# table
-# ------------------------------------------------------------------------------
-t1 <- fread(trend_file)
-nnames(t1)
-t1 <- t1[, c(1,3,5:8)]
-t1[, prevalence_daily_pct := round(prevalence_daily_pct,2)]
-source("markdown_table.R")
-md_table(t1)

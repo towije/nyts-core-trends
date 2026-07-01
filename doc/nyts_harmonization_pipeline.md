@@ -1,16 +1,16 @@
-# Construction of a Harmonized NYTS Repeated Cross-Section, 1999-2023
+# Construction of a Harmonized NYTS Repeated Cross-Section, 1999-2025
 
 ## Overview
 
-This document describes the reproducible data-processing workflow used to construct a harmonized repeated cross-sectional dataset from the National Youth Tobacco Survey (NYTS) public-use files for 1999-2023. The source material consists of annual SAS datasets, SAS format catalogues or equivalent format definitions, and accompanying PDF codebooks. The aim of the workflow is to preserve the longitudinal comparability of core tobacco- and nicotine-related measures while allowing the questionnaire content to evolve as new products entered the market and the survey instrument expanded.
+This document describes the reproducible data-processing workflow used to construct a harmonized repeated cross-sectional dataset from the National Youth Tobacco Survey (NYTS) public-use files for 1999-2025. The source material consists of annual SAS datasets, SAS format catalogues or equivalent format definitions, and accompanying PDF codebooks. The aim of the workflow is to preserve the longitudinal comparability of core tobacco- and nicotine-related measures while allowing the questionnaire content to evolve as new products entered the market and the survey instrument expanded.
 
 The final output is a pooled cross-sectional file containing harmonized respondent demographics, survey design variables, and selected product-use constructs. The workflow is intentionally metadata-driven: each transformation generates audit files that document file provenance, source variables, value labels, concept assignment, crosswalk decisions, selected source variables, and year-specific availability.
 
 ## Source Coverage
 
-The workflow inventories all available NYTS year folders in the project directory. The available survey years are 1999, 2000, 2002, 2004, 2006, 2009, and 2011-2023. No public-use data folders were present in the working directory for 2001, 2003, 2005, 2007, 2008, or 2010, and these years are therefore not included in the final pooled dataset.
+The workflow inventories all available NYTS year folders in the project directory. The available survey years are 1999, 2000, 2002, 2004, 2006, 2009, and 2011-2025. No public-use data folders were present in the working directory for 2001, 2003, 2005, 2007, 2008, or 2010, and these years are therefore not included in the final pooled dataset.
 
-The final repeated cross-section contains 419,391 respondent records across 19 survey years. Each row is uniquely identified by `nyts_case_id`, which combines the survey year and the within-year row identifier.
+The final repeated cross-section contains 472,882 respondent records across 21 survey years. Each row is uniquely identified by `nyts_case_id`, which combines the survey year and the within-year row identifier.
 
 ## Step 1: File and Variable Inventory
 
@@ -46,14 +46,16 @@ At this point, the annual datasets remain structurally heterogeneous. No harmoni
 
 Script: `025-fill-value-labels-from-codebooks.r`
 
-For later survey years, especially 2021-2023, not all value labels were available through SAS catalogues or directly readable format files. To improve label coverage, the workflow extracts text from the PDF codebooks and parses value-label tables for those years. The extracted labels are normalized and merged into the central value-label table.
+For later survey years, especially 2021-2025, not all value labels were available through SAS catalogues or directly readable format files. To improve label coverage, the workflow extracts text from the PDF codebooks and parses value-label tables for those years. The extracted labels are normalized and merged into the central value-label table.
 
 This stage writes:
 
 - `metadata/codebook_text/nyts_2021_codebook.txt`
 - `metadata/codebook_text/nyts_2022_codebook.txt`
 - `metadata/codebook_text/nyts_2023_codebook.txt`
-- `metadata/nyts_value_labels_2021_2023_codebook.csv`
+- `metadata/codebook_text/nyts_2024_codebook.txt`
+- `metadata/codebook_text/nyts_2025_codebook.txt`
+- `metadata/nyts_value_labels_2021_2025_codebook.csv`
 - `metadata/nyts_value_label_coverage.csv`
 - an updated `metadata/nyts_value_labels.csv`
 
@@ -171,8 +173,8 @@ The final stage combines the annual harmonized RDS files into a single repeated 
 
 The final dataset is written to:
 
-- `data/final/nyts_1999_2023_crosssection.rds`
-- `data/final/nyts_1999_2023_crosssection.csv`
+- `data/final/nyts_1999_2025_crosssection.rds`
+- `data/final/nyts_1999_2025_crosssection.csv`
 
 The RDS file is the preferred analytical format because it preserves R object structure and is substantially smaller than the CSV export. A gzip-compressed CSV export was attempted, but the local `data.table` installation lacked zlib support for compressed `fwrite()` output; therefore, an uncompressed CSV was written.
 
@@ -188,9 +190,9 @@ These metadata files describe row counts by year, column-level completeness, the
 
 The final pooled dataset contains:
 
-- 419,391 respondent records;
+- 472,882 respondent records;
 - 53 columns;
-- 19 survey years;
+- 21 survey years;
 - a unique `nyts_case_id` for every row;
 - harmonization version identifier `nyts_harmonization_version`;
 - stable survey design variables;
@@ -220,6 +222,8 @@ The final row counts by survey year are:
 | 2021 | 20,413 |
 | 2022 | 28,291 |
 | 2023 | 22,069 |
+| 2024 | 29,861 |
+| 2025 | 23,630 |
 
 ## Reproducibility and Auditability
 
