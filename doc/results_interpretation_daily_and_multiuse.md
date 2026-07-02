@@ -26,6 +26,17 @@ The share using two or more products in 2025 was 1.71%, obtained by summing the 
 
 ![Multi product use][multi]
 
+## Academic Product-Family Indicators
+
+The mutually cautious academic classification reduces the risk of mechanically inflating multi-product use by counting overlapping oral-product constructs as a single oral product family. Under this classification, the estimated 2025 product-family distribution was 95.28% using no product family, 3.23% using one product family, 0.94% using two product families, and 0.55% using three or more product families. The corresponding questionnaire-defined product count estimated 3.01% using one product, 0.92% using two products, and 0.79% using three or more products in 2025. Thus, the main qualitative conclusion is unchanged, but the academic classification shifts some apparent high-count use into lower-count categories by avoiding double-counting within the oral-product family.
+
+The derived current-use indicators also clarify the recent product mix. In 2025, current use of any non-tobacco nicotine product was 4.21%, compared with 1.76% for any measured tobacco product. The oral product family was used by 2.14% of respondents, while the residual `other_oral_nicotine` construct was only 0.27%. This suggests that broad oral nicotine use is largely captured by the named oral product forms already measured in the survey, although a small residual group remains.
+
+Across 2023-2025, the derived indicators declined modestly. Any non-tobacco nicotine use decreased from 5.41% in 2023 to 4.21% in 2025, and any tobacco product use decreased from 2.48% to 1.76%. Oral product-family use declined from 2.45% to 2.14%. These results support the interpretation that contemporary youth nicotine use is concentrated more in non-tobacco nicotine products than in traditional tobacco products, while oral products form a distinct but relatively small component of current use.
+
+![Academic product-family count][academic-count]
+![Academic current-use indicators][academic-current]
+
 ## Pairwise Product Co-Use in 2025
 
 Pairwise co-use in 2025 was concentrated around e-cigarettes and newer oral nicotine products. The highest population-level co-use estimate was observed for e-cigarettes and nicotine pouches (0.58%). Other leading pairs included nicotine pouches and snus (0.41%), heated tobacco and nicotine pouches (0.32%), cigarettes and e-cigarettes (0.32%), nicotine pouches and oral nicotine (0.29%), e-cigarettes and snus (0.25%), and e-cigarettes with heated tobacco (0.24%).
@@ -61,3 +72,5 @@ Finally, years in which the source item did not represent product-use frequency 
 [pair25]: ../figures/nyts_pairwise_co_use_heatmap_2025.png
 [multi]: ../figures/nyts_multiuse_count_trends.png
 [daily]: ../figures/nyts_daily_use_trends_all_products_lines.png
+[academic-count]: ../figures/nyts_academic_product_family_count_trends.png
+[academic-current]: ../figures/nyts_academic_current_use_indicator_trends.png
