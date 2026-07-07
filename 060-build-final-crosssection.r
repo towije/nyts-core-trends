@@ -28,12 +28,157 @@ classify_column <- function(x) {
     grepl("^nyts_", x), "technical",
     grepl("^design__", x), "design",
     grepl("^respondent__", x), "respondent",
+    grepl("^academic__", x), "academic_synthetic",
+    grepl("^synthetic__", x), "synthetic_index",
     default = "harmonized_concept"
   )
 }
 
 safe_pct <- function(num, den) {
   ifelse(den == 0, NA_real_, 100 * num / den)
+}
+
+current_values <- c(
+  as.character(1:30),
+  "1_or_2_days",
+  "3_5_days",
+  "3_to_5_days",
+  "3_to_9_days",
+  "6_9_days",
+  "6_to_9_days",
+  "10_19_days",
+  "10_to_19_days",
+  "20_29_days",
+  "20_to_29_days",
+  "all_30_days"
+)
+
+valid_frequency_values <- c("0", "0_days", current_values)
+
+product_current_cols <- c(
+  cigarette = "cigarette__past_30_day_frequency__past_30_day",
+  cigar = "cigar__past_30_day_frequency__past_30_day",
+  e_cigarette = "e_cigarette__past_30_day_frequency__past_30_day",
+  smokeless = "smokeless__past_30_day_frequency__past_30_day",
+  snus = "snus__past_30_day_frequency__past_30_day",
+  dissolvable = "dissolvable__past_30_day_frequency__past_30_day",
+  nicotine_pouch = "nicotine_pouch__past_30_day_frequency__past_30_day",
+  oral_nicotine = "oral_nicotine__past_30_day_frequency__past_30_day",
+  heated_tobacco = "heated_tobacco__past_30_day_frequency__past_30_day",
+  hookah = "hookah__past_30_day_frequency__past_30_day",
+  pipe = "pipe__past_30_day_frequency__past_30_day",
+  bidis = "bidis__past_30_day_frequency__past_30_day"
+)
+
+product_binary_current_cols <- c(
+  pipe = "pipe__current_use__past_30_day"
+)
+
+current_flag <- function(x) {
+  unknown <- !is.na(x) & !(x %in% valid_frequency_values)
+  if (any(unknown)) {
+    stop(
+      "Unexpected nonmissing past-30-day frequency value(s): ",
+      paste(sort(unique(x[unknown])), collapse = ", ")
+    )
+  }
+
+  as.integer(x %in% current_values)
+}
+
+binary_current_flag <- function(x) {
+  valid <- c("yes", "no", "missing", "not_answered", "skipped", "not_displayed", "edit_missing")
+  unknown <- !is.na(x) & !(x %in% valid)
+  if (any(unknown)) {
+    stop(
+      "Unexpected nonmissing binary current-use value(s): ",
+      paste(sort(unique(x[unknown])), collapse = ", ")
+    )
+  }
+
+  as.integer(x == "yes")
+}
+
+frequency_days <- function(x) {
+  out <- rep(0, length(x))
+
+  unknown <- !is.na(x) & !(x %in% valid_frequency_values)
+  if (any(unknown)) {
+    stop(
+      "Unexpected nonmissing past-30-day frequency value(s): ",
+      paste(sort(unique(x[unknown])), collapse = ", ")
+    )
+  }
+
+  exact_day <- x %in% as.character(0:30)
+  out[exact_day] <- as.numeric(x[exact_day])
+
+  out[x == "0_days"] <- 0
+  out[x == "1_or_2_days"] <- 1.5
+  out[x %in% c("3_5_days", "3_to_5_days")] <- 4
+  out[x == "3_to_9_days"] <- 6
+  out[x %in% c("6_9_days", "6_to_9_days")] <- 7.5
+  out[x %in% c("10_19_days", "10_to_19_days")] <- 14.5
+  out[x %in% c("20_29_days", "20_to_29_days")] <- 24.5
+  out[x == "all_30_days"] <- 30
+
+  out
+}
+
+yes_no <- function(x) {
+  fifelse(x == 1L, "yes", "no")
+}
+
+build_any_current <- function(dt, component_cols, concept_years) {
+  out <- rep(NA_character_, nrow(dt))
+
+  for (year_i in sort(unique(dt$nyts_survey_year))) {
+    available_cols <- component_cols[vapply(
+      names(component_cols),
+      function(nm) !is.null(concept_years[[nm]]) && year_i %in% concept_years[[nm]],
+      logical(1L)
+    )]
+
+    if (length(available_cols) == 0L) {
+      next
+    }
+
+    rows <- dt$nyts_survey_year == year_i
+    current_mat <- dt[
+      rows,
+      lapply(.SD, current_flag),
+      .SDcols = unname(available_cols)
+    ]
+    out[rows] <- yes_no(as.integer(rowSums(current_mat) > 0L))
+  }
+
+  out
+}
+
+build_any_current_from_flags <- function(dt, component_cols) {
+  out <- rep(NA_character_, nrow(dt))
+
+  for (year_i in sort(unique(dt$nyts_survey_year))) {
+    rows <- dt$nyts_survey_year == year_i
+    available_cols <- component_cols[vapply(
+      component_cols,
+      function(col) col %in% names(dt) && any(!is.na(dt[[col]][rows])),
+      logical(1L)
+    )]
+
+    if (length(available_cols) == 0L) {
+      next
+    }
+
+    current_mat <- dt[
+      rows,
+      lapply(.SD, function(x) as.integer(x == "yes")),
+      .SDcols = available_cols
+    ]
+    out[rows] <- yes_no(as.integer(rowSums(current_mat) > 0L))
+  }
+
+  out
 }
 
 harmonized_files <- list.files(
@@ -122,6 +267,207 @@ setorder(nyts, nyts_survey_year, nyts_row_id)
 
 if (anyDuplicated(nyts$nyts_case_id)) {
   stop("nyts_case_id is not unique in final pooled cross-section.")
+}
+
+missing_product_cols <- setdiff(product_current_cols, names(nyts))
+if (length(missing_product_cols) > 0L) {
+  stop("Missing expected product current-use columns: ", paste(missing_product_cols, collapse = ", "))
+}
+
+harmonized_log_file <- file.path(metadata_dir, "nyts_harmonized_yearly_log.csv")
+if (!file.exists(harmonized_log_file)) {
+  stop("Missing harmonized yearly log: ", harmonized_log_file)
+}
+
+harmonized_log <- fread(harmonized_log_file)
+concept_years_dt <- harmonized_log[
+  concept_id %in% product_current_cols,
+  .(available_years = list(sort(unique(year)))),
+  by = concept_id
+]
+concept_years <- setNames(
+  concept_years_dt$available_years,
+  names(product_current_cols)[match(concept_years_dt$concept_id, product_current_cols)]
+)
+
+binary_current_cols_present <- product_binary_current_cols[
+  product_binary_current_cols %in% names(nyts)
+]
+binary_concept_years_dt <- harmonized_log[
+  concept_id %in% binary_current_cols_present,
+  .(available_years = list(sort(unique(year)))),
+  by = concept_id
+]
+binary_concept_years <- setNames(
+  binary_concept_years_dt$available_years,
+  names(binary_current_cols_present)[match(binary_concept_years_dt$concept_id, binary_current_cols_present)]
+)
+
+for (product_i in names(product_current_cols)) {
+  source_col <- product_current_cols[[product_i]]
+  output_col <- paste0("synthetic__", product_i, "_use_frequency_days__past_30_day")
+  out <- rep(NA_real_, nrow(nyts))
+
+  for (year_i in concept_years[[product_i]]) {
+    rows <- nyts$nyts_survey_year == year_i
+    out[rows] <- frequency_days(nyts[[source_col]][rows])
+  }
+
+  nyts[, (output_col) := out]
+}
+
+all_product_names <- union(names(product_current_cols), names(binary_current_cols_present))
+for (product_i in all_product_names) {
+  output_col <- paste0("synthetic__", product_i, "_current_use__past_30_day")
+  out <- rep(NA_character_, nrow(nyts))
+
+  for (year_i in sort(unique(nyts$nyts_survey_year))) {
+    rows <- nyts$nyts_survey_year == year_i
+    flag <- rep(NA_integer_, sum(rows))
+
+    if (!is.null(concept_years[[product_i]]) && year_i %in% concept_years[[product_i]]) {
+      source_col <- product_current_cols[[product_i]]
+      flag <- current_flag(nyts[[source_col]][rows])
+    } else if (!is.null(binary_concept_years[[product_i]]) && year_i %in% binary_concept_years[[product_i]]) {
+      source_col <- binary_current_cols_present[[product_i]]
+      flag <- binary_current_flag(nyts[[source_col]][rows])
+    }
+
+    if (!all(is.na(flag))) {
+      out[rows] <- yes_no(flag)
+    }
+  }
+
+  nyts[, (output_col) := out]
+}
+
+oral_product_cols <- product_current_cols[
+  c("smokeless", "snus", "dissolvable", "nicotine_pouch", "oral_nicotine")
+]
+tobacco_product_cols <- product_current_cols[
+  c("cigarette", "cigar", "smokeless", "snus", "dissolvable", "heated_tobacco", "hookah", "pipe", "bidis")
+]
+non_tobacco_nicotine_cols <- product_current_cols[
+  c("e_cigarette", "nicotine_pouch", "oral_nicotine")
+]
+product_current_flag_cols <- setNames(
+  paste0("synthetic__", all_product_names, "_current_use__past_30_day"),
+  all_product_names
+)
+fda_cdc_tobacco_product_cols <- product_current_flag_cols[
+  intersect(
+    c(
+      "e_cigarette",
+      "nicotine_pouch",
+      "cigarette",
+      "cigar",
+      "smokeless",
+      "snus",
+      "dissolvable",
+      "heated_tobacco",
+      "hookah",
+      "oral_nicotine",
+      "pipe",
+      "bidis"
+    ),
+    names(product_current_flag_cols)
+  )
+]
+
+nyts[
+  ,
+  academic__oral_family_current_use__past_30_day :=
+    build_any_current_from_flags(.SD, product_current_flag_cols[names(product_current_flag_cols) %in% names(oral_product_cols)])
+]
+
+nyts[
+  ,
+  synthetic__any_tobacco_product_current_use__past_30_day :=
+    build_any_current_from_flags(.SD, product_current_flag_cols[names(product_current_flag_cols) %in% names(tobacco_product_cols)])
+]
+
+nyts[
+  ,
+  synthetic__any_non_tobacco_nicotine_product_current_use__past_30_day :=
+    build_any_current_from_flags(.SD, product_current_flag_cols[names(product_current_flag_cols) %in% names(non_tobacco_nicotine_cols)])
+]
+
+nyts[
+  ,
+  synthetic__any_fda_cdc_tobacco_product_current_use__past_30_day :=
+    build_any_current_from_flags(.SD, fda_cdc_tobacco_product_cols)
+]
+
+nyts[, academic__other_oral_nicotine_current_use__past_30_day := NA_character_]
+for (year_i in sort(unique(nyts$nyts_survey_year))) {
+  if (!year_i %in% concept_years[["oral_nicotine"]]) {
+    next
+  }
+
+  rows <- nyts$nyts_survey_year == year_i
+  oral_nicotine_current <- as.integer(
+    nyts[[product_current_flag_cols[["oral_nicotine"]]]][rows] == "yes"
+  )
+  other_oral_current <- nyts[
+    rows,
+    lapply(.SD, function(x) as.integer(x == "yes")),
+    .SDcols = unname(product_current_flag_cols[
+      names(product_current_flag_cols) %in% names(oral_product_cols) &
+        names(product_current_flag_cols) != "oral_nicotine"
+    ])
+  ]
+
+  nyts[
+    rows,
+    academic__other_oral_nicotine_current_use__past_30_day :=
+      yes_no(as.integer(oral_nicotine_current == 1L & rowSums(other_oral_current) == 0L))
+  ]
+}
+
+academic_family_cols <- c(
+  cigarette = product_current_flag_cols[["cigarette"]],
+  cigar = product_current_flag_cols[["cigar"]],
+  e_cigarette = product_current_flag_cols[["e_cigarette"]],
+  heated_tobacco = product_current_flag_cols[["heated_tobacco"]],
+  hookah = product_current_flag_cols[["hookah"]],
+  pipe = product_current_flag_cols[["pipe"]],
+  bidis = product_current_flag_cols[["bidis"]],
+  oral_family = "academic__oral_family_current_use__past_30_day"
+)
+academic_family_cols <- academic_family_cols[!is.na(academic_family_cols)]
+
+nyts[, academic__mutually_cautious_product_count__past_30_day := NA_integer_]
+nyts[, academic__mutually_cautious_product_families_available__past_30_day := NA_integer_]
+for (year_i in sort(unique(nyts$nyts_survey_year))) {
+  available_families <- names(academic_family_cols)[vapply(
+    names(academic_family_cols),
+    function(nm) {
+      if (nm == "oral_family") {
+        return(any(vapply(names(oral_product_cols), function(x) year_i %in% concept_years[[x]], logical(1L))))
+      }
+
+      col <- academic_family_cols[[nm]]
+      any(!is.na(nyts[[col]][nyts$nyts_survey_year == year_i]))
+    },
+    logical(1L)
+  )]
+
+  if (length(available_families) == 0L) {
+    next
+  }
+
+  rows <- nyts$nyts_survey_year == year_i
+  family_mat <- as.data.table(lapply(available_families, function(nm) {
+    col <- academic_family_cols[[nm]]
+    as.integer(nyts[[col]][rows] == "yes")
+  }))
+
+  nyts[rows, academic__mutually_cautious_product_count__past_30_day := rowSums(family_mat)]
+  nyts[
+    rows,
+    academic__mutually_cautious_product_families_available__past_30_day :=
+      length(available_families)
+  ]
 }
 
 year_summary <- nyts[

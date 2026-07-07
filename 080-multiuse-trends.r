@@ -73,6 +73,8 @@ source_exclusion_pattern <- paste(
 )
 
 pretty_product <- function(x) {
+  x <- sub("^synthetic__", "", x)
+  x <- sub("_current_use__past_30_day$", "", x)
   x <- sub("__past_30_day_frequency__past_30_day$", "", x)
   x <- gsub("_", " ", x)
   x <- tools::toTitleCase(x)
@@ -105,28 +107,14 @@ harmonized_log <- fread(file.path(
 ))
 
 product_cols <- grep(
-  "__past_30_day_frequency__past_30_day$",
+  "^synthetic__.*_current_use__past_30_day$",
   names(nyts),
   value = TRUE
 )
 product_cols <- setdiff(
   product_cols,
-  "any_tobacco__past_30_day_frequency__past_30_day"
+  grep("^synthetic__any_", product_cols, value = TRUE)
 )
-
-source_quality <- harmonized_log[
-  concept_id %in% product_cols,
-  .(
-    nyts_survey_year = year,
-    concept_id,
-    source_raw_name = raw_name,
-    source_label,
-    source_valid_for_current_use = !grepl(
-      source_exclusion_pattern,
-      tolower(source_label)
-    )
-  )
-]
 
 use_cols <- paste0("use__", seq_along(product_cols))
 product_lookup <- data.table(
@@ -146,21 +134,17 @@ use_dt <- nyts[,
 for (i in seq_along(product_cols)) {
   col <- product_cols[i]
   use_col <- use_cols[i]
-  src <- source_quality[concept_id == col]
   out <- rep(NA_real_, nrow(nyts))
 
   for (year_i in sort(unique(nyts$nyts_survey_year))) {
     year_rows <- nyts$nyts_survey_year == year_i
-    src_year <- src[nyts_survey_year == year_i]
 
-    if (
-      nrow(src_year) == 0L || !isTRUE(src_year$source_valid_for_current_use[1L])
-    ) {
+    value <- nyts[[col]][year_rows]
+    if (all(is.na(value))) {
       next
     }
 
-    value <- nyts[[col]][year_rows]
-    out[year_rows] <- fifelse(value %in% current_values, 1, 0)
+    out[year_rows] <- fifelse(value == "yes", 1, 0)
   }
 
   use_dt[, (use_col) := out]
@@ -213,6 +197,107 @@ count_trends[,
     levels = c("0 products", "1 product", "2 products", "3+ products")
   )
 ]
+
+academic_count_col <- "academic__mutually_cautious_product_count__past_30_day"
+academic_available_col <- "academic__mutually_cautious_product_families_available__past_30_day"
+if (all(c(academic_count_col, academic_available_col) %in% names(nyts))) {
+  academic_count_trends <- rbindlist(lapply(
+    sort(unique(nyts$nyts_survey_year)),
+    function(year_i) {
+      dt <- nyts[nyts_survey_year == year_i]
+      use_count <- suppressWarnings(as.integer(dt[[academic_count_col]]))
+
+      if (all(is.na(use_count))) {
+        return(NULL)
+      }
+
+      category <- fcase(
+        use_count == 0L, "0 product families",
+        use_count == 1L, "1 product family",
+        use_count == 2L, "2 product families",
+        use_count >= 3L, "3+ product families"
+      )
+
+      rbindlist(lapply(
+        c("0 product families", "1 product family", "2 product families", "3+ product families"),
+        function(cat_i) {
+          indicator <- as.numeric(category == cat_i)
+          data.table(
+            nyts_survey_year = year_i,
+            academic_count_category = cat_i,
+            prevalence = weighted_mean_binary(indicator, dt$design__weight),
+            prevalence_pct = 100 *
+              weighted_mean_binary(indicator, dt$design__weight),
+            n_product_families_available = unique(dt[[academic_available_col]])[1L],
+            n_respondents = nrow(dt)
+          )
+        }
+      ))
+    }
+  ))
+
+  setorder(academic_count_trends, nyts_survey_year, academic_count_category)
+  academic_count_trends[
+    ,
+    academic_count_category := factor(
+      academic_count_category,
+      levels = c(
+        "0 product families",
+        "1 product family",
+        "2 product families",
+        "3+ product families"
+      )
+    )
+  ]
+} else {
+  academic_count_trends <- data.table()
+}
+
+derived_indicator_lookup <- data.table(
+  column_name = c(
+    "academic__oral_family_current_use__past_30_day",
+    "academic__other_oral_nicotine_current_use__past_30_day",
+    "synthetic__any_tobacco_product_current_use__past_30_day",
+    "synthetic__any_non_tobacco_nicotine_product_current_use__past_30_day",
+    "synthetic__any_fda_cdc_tobacco_product_current_use__past_30_day"
+  ),
+  indicator = c(
+    "Oral product family",
+    "Other oral nicotine residual",
+    "Any tobacco product",
+    "Any non-tobacco nicotine product",
+    "Any FDA/CDC tobacco product"
+  )
+)
+derived_indicator_lookup <- derived_indicator_lookup[column_name %in% names(nyts)]
+
+derived_current_trends <- rbindlist(lapply(
+  seq_len(nrow(derived_indicator_lookup)),
+  function(i) {
+    col <- derived_indicator_lookup$column_name[i]
+    label <- derived_indicator_lookup$indicator[i]
+
+    rbindlist(lapply(sort(unique(nyts$nyts_survey_year)), function(year_i) {
+      dt <- nyts[nyts_survey_year == year_i]
+      value <- dt[[col]]
+
+      if (all(is.na(value))) {
+        return(NULL)
+      }
+
+      indicator <- as.numeric(value == "yes")
+      data.table(
+        nyts_survey_year = year_i,
+        column_name = col,
+        indicator = label,
+        prevalence = weighted_mean_binary(indicator, dt$design__weight),
+        prevalence_pct = 100 *
+          weighted_mean_binary(indicator, dt$design__weight),
+        n_respondents = nrow(dt)
+      )
+    }))
+  }
+))
 
 pair_index <- combn(seq_along(use_cols), 2, simplify = FALSE)
 pair_trends <- rbindlist(lapply(pair_index, function(idx) {
@@ -275,6 +360,18 @@ top_pairs <- latest_pairs[co_use_prevalence_pct > 0][1:min(.N, 12), pair]
 top_pair_trends <- pair_trends[pair %in% top_pairs]
 
 fwrite(count_trends, file.path(output_dir, "nyts_multiuse_count_trends.csv"))
+if (nrow(academic_count_trends) > 0L) {
+  fwrite(
+    academic_count_trends,
+    file.path(output_dir, "nyts_academic_product_family_count_trends.csv")
+  )
+}
+if (nrow(derived_current_trends) > 0L) {
+  fwrite(
+    derived_current_trends,
+    file.path(output_dir, "nyts_academic_current_use_indicator_trends.csv")
+  )
+}
 fwrite(pair_trends, file.path(output_dir, "nyts_pairwise_co_use_trends.csv"))
 fwrite(
   latest_pairs,
@@ -308,6 +405,69 @@ count_plot <- ggplot(
     axis.text.x = element_text(angle = 45, hjust = 1),
     plot.title = element_text(face = "bold")
   )
+
+academic_count_plot <- NULL
+if (nrow(academic_count_trends) > 0L) {
+  academic_count_plot <- ggplot(
+    academic_count_trends,
+    aes(
+      x = nyts_survey_year,
+      y = prevalence_pct,
+      color = academic_count_category,
+      group = academic_count_category
+    )
+  ) +
+    geom_line(linewidth = 0.9) +
+    geom_point(size = 1.5) +
+    scale_x_continuous(breaks = sort(unique(academic_count_trends$nyts_survey_year))) +
+    scale_y_continuous(labels = label_percent(scale = 1, accuracy = 0.1)) +
+    labs(
+      title = "Academic Product-Family Count in the Past 30 Days",
+      subtitle = "Weighted percentage of respondents using 0, 1, 2, or 3+ mutually cautious product families",
+      x = "Survey year",
+      y = "Respondents (%)",
+      color = "Current use",
+      caption = paste0("Source: harmonized NYTS repeated cross-section, ", year_caption, ". Oral products contribute at most one product-family count.")
+    ) +
+    theme_minimal(base_size = 11) +
+    theme(
+      panel.grid.minor = element_blank(),
+      axis.text.x = element_text(angle = 45, hjust = 1),
+      plot.title = element_text(face = "bold")
+    )
+}
+
+derived_current_plot <- NULL
+if (nrow(derived_current_trends) > 0L) {
+  derived_current_plot <- ggplot(
+    derived_current_trends,
+    aes(
+      x = nyts_survey_year,
+      y = prevalence_pct,
+      color = indicator,
+      group = indicator
+    )
+  ) +
+    geom_line(linewidth = 0.9) +
+    geom_point(size = 1.5) +
+    scale_x_continuous(breaks = sort(unique(derived_current_trends$nyts_survey_year))) +
+    scale_y_continuous(labels = label_percent(scale = 1, accuracy = 0.1)) +
+    labs(
+      title = "Academic and Synthetic Current-Use Indicators",
+      subtitle = "Weighted percentage of respondents with current use in derived product classes",
+      x = "Survey year",
+      y = "Respondents (%)",
+      color = "Indicator",
+      caption = paste0("Source: harmonized NYTS repeated cross-section, ", year_caption, ". Indicator availability varies by survey year.")
+    ) +
+    theme_minimal(base_size = 11) +
+    theme(
+      panel.grid.minor = element_blank(),
+      axis.text.x = element_text(angle = 45, hjust = 1),
+      legend.position = "right",
+      plot.title = element_text(face = "bold")
+    )
+}
 
 pair_trend_plot <- ggplot(
   top_pair_trends,
@@ -408,6 +568,24 @@ ggsave(
   height = 6.5,
   dpi = 300
 )
+if (!is.null(academic_count_plot)) {
+  ggsave(
+    file.path(output_dir, "nyts_academic_product_family_count_trends.png"),
+    academic_count_plot,
+    width = 11,
+    height = 6.5,
+    dpi = 300
+  )
+}
+if (!is.null(derived_current_plot)) {
+  ggsave(
+    file.path(output_dir, "nyts_academic_current_use_indicator_trends.png"),
+    derived_current_plot,
+    width = 11,
+    height = 6.5,
+    dpi = 300
+  )
+}
 ggsave(
   file.path(output_dir, "nyts_pairwise_co_use_top_pairs_trends.png"),
   pair_trend_plot,

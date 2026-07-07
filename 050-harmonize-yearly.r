@@ -329,16 +329,18 @@ for (year in years) {
   )
 
   for (i in seq_len(nrow(vmap))) {
-    raw_name <- vmap$raw_name[i]
+    year_i <- vmap$year[i]
+    raw_name_i <- vmap$raw_name[i]
+    concept_id_i <- vmap$concept_id[i]
     output_name <- vmap$output_name[i]
 
     value_map <- value_crosswalk[
-      year == vmap$year[i] &
-        raw_name == raw_name &
-        concept_id == vmap$concept_id[i]
+      year == year_i &
+        raw_name == raw_name_i &
+        concept_id == concept_id_i
     ]
 
-    out[, (output_name) := map_values(raw_dt[[raw_name]], value_map)]
+    out[, (output_name) := map_values(raw_dt[[raw_name_i]], value_map)]
   }
 
   availability <- vmap[

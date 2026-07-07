@@ -66,8 +66,8 @@ dt[, product_heated_tobacco := has_pat(label_text, "heated tobacco|heat-not-burn
 dt[, product_cigarette := has_pat(label_text, "cigarette|cigt|cigt smk|smkg cigarette|smoked cigarette") & !product_e_cigarette]
 dt[, product_cigar := has_pat(label_text, "cigar|cigarillo|little cigar")]
 dt[, product_smokeless := has_pat(label_text, "smokeless|chew tobacco|chewing tobacco|snuff|\\bdip\\b")]
-dt[, product_hookah := has_pat(label_text, "hookah|waterpipe|water pipe")]
-dt[, product_pipe := has_pat(label_text, "pipe tobacco|tobacco in a pipe|smoked tobacco from a pipe")]
+dt[, product_pipe := has_pat(label_text, "pipe tobacco|tobacco in a pipe|smoked tobacco from a pipe|pipes filled with tobacco|smoke pipes filled with tobacco")]
+dt[, product_hookah := has_pat(label_text, "hookah|waterpipe|water pipe") & !product_pipe]
 dt[, product_roll_your_own := has_pat(label_text, "roll-your-own|roll your own")]
 dt[, product_snus := has_pat(label_text, "\\bsnus\\b")]
 dt[, product_dissolvable := has_pat(label_text, "dissolvable")]
@@ -126,10 +126,12 @@ dt[, measure := fifelse(
           has_pat(label_text, "how old.*first|\\bage\\b.*first|\\bage\\b.*smk|\\bage\\b.*smoke|first time|first tried|first used|first smoked"), "age_first_use",
           fifelse(
             has_pat(label_text, "ever used|ever tried|ever smoked|tried .* even|have you ever"), "ever_use",
-            fifelse(
-              has_pat(label_text, "on the days .*#|cigarettes .* per day|smoke per day|smoked per day"), "quantity_per_use_day",
               fifelse(
-                has_pat(label_text, "on how many days|# days|number of days|how often|frequency|freq|days did you use|days smoke|days smoked"), "frequency",
+                has_pat(label_text, "on the days .*#|cigarettes .* per day|smoke per day|smoked per day"), "quantity_per_use_day",
+                fifelse(
+                  is_recode & has_pat(label_text, ">=\\s*1 of the past 30 days|at least (one|1).*past 30 days|current use"), "current_use",
+                  fifelse(
+                    has_pat(label_text, "on how many days|# days|number of days|how often|frequency|freq|days did you use|days smoke|days smoked"), "frequency",
                 fifelse(
                   has_pat(label_text, "last time|how soon do you"), "recency",
                   fifelse(
@@ -154,6 +156,7 @@ dt[, measure := fifelse(
                       )
                     )
                   )
+                  )
                 )
               )
             )
@@ -171,7 +174,7 @@ dt[, domain := fcase(
   is_design, "design",
   is_demographic, "respondent_demographics",
   is_open_text, "open_text",
-  !is.na(product_primary) & measure %in% c("ever_use", "age_first_use", "lifetime_frequency", "past_30_day_frequency", "recency", "quantity_per_use_day"), "product_use",
+  !is.na(product_primary) & measure %in% c("ever_use", "current_use", "age_first_use", "lifetime_frequency", "past_30_day_frequency", "recency", "quantity_per_use_day"), "product_use",
   !is.na(product_primary) & measure %in% c("brand", "flavor", "access_purchase", "cessation", "dependence_nicotine", "use_reason"), "product_module",
   measure %in% c("media_marketing_exposure", "social_environment_exposure", "belief_perception", "susceptibility"), "exposure_attitudes",
   measure == "context_covariate", "context_covariate",
@@ -198,7 +201,7 @@ dt[is_demographic & has_pat(label_text, "race|hispanic|latino|latina|ethnic"), c
 
 dt[, candidate_priority := fcase(
   domain %in% c("design", "respondent_demographics"), "core_keep",
-  domain == "product_use" & measure %in% c("ever_use", "past_30_day_frequency", "lifetime_frequency", "age_first_use", "quantity_per_use_day"), "core_product_candidate",
+  domain == "product_use" & measure %in% c("ever_use", "current_use", "past_30_day_frequency", "lifetime_frequency", "age_first_use", "quantity_per_use_day"), "core_product_candidate",
   domain == "product_module", "module_candidate",
   domain == "exposure_attitudes", "context_candidate",
   domain == "open_text", "low_open_text",

@@ -84,11 +84,14 @@ The main concept identifier follows a structured naming convention:
 Examples include:
 
 - `cigarette__past_30_day_frequency__past_30_day`
+- `pipe__current_use__past_30_day`
 - `e_cigarette__ever_use__lifetime`
 - `nicotine_pouch__past_30_day_frequency__past_30_day`
 - `respondent__race_ethnicity`
 
 Brand-related variables are classified but excluded from the harmonized analytical dataset, because brand-specific information was judged outside the scope of the present harmonization objective.
+
+Published current-use recodes are retained when they are a defensible source for a product-year. For pipe tobacco, the derived `CPIPE` variable records whether a student smoked pipe tobacco on one or more of the past 30 days in several recent public-use files. The pipeline maps this source to `pipe__current_use__past_30_day` and uses it for current-use and multi-product estimates. Where a direct day-frequency item is also available, such as `QN87` in 2025, frequency and daily-use analyses continue to use the true day-frequency source.
 
 This stage produces:
 
@@ -160,6 +163,8 @@ The annual harmonization stage writes:
 
 The downgrade log is a central audit file. It records source variables that were not selected, the selected alternative, and the rule-based reason for selection. After applying this procedure, no non-empty harmonized concept has more than one output column within any survey year.
 
+A 2025 benchmark audit identified one important implementation risk in this stage: value-level mappings must be subset by the selected `year`, `raw_name`, and `concept_id`. If the raw-name filter is accidentally evaluated as a column-to-itself comparison, value labels from context modules, such as packaging warning-label frequency items, can leak into product-use frequency variables. The current script uses explicit local variables for this lookup, and the final-build stage now fails loudly if a past-30-day frequency field contains non-frequency values such as `never`, `rarely`, `sometimes`, or `always`.
+
 ## Step 7: Construction of the Final Pooled Cross-Section
 
 Script: `060-build-final-crosssection.r`
@@ -169,7 +174,20 @@ The final stage combines the annual harmonized RDS files into a single repeated 
 1. technical identifiers;
 2. survey design variables;
 3. respondent demographics;
-4. harmonized tobacco and nicotine product-use concepts.
+4. harmonized tobacco and nicotine product-use concepts;
+5. academic and synthetic current-use indicators.
+
+The final-build script also creates product-specific synthetic current-use flags named `synthetic__PRODUCT_current_use__past_30_day`. For products with day-frequency items, current use is defined as use on at least one of the past 30 days. For products with a defensible binary current-use recode, the binary source can contribute to current-use indicators and product counts. Numeric frequency indices named `synthetic__PRODUCT_use_frequency_days__past_30_day` preserve exact day responses where available and convert categorical ranges to midpoint day values.
+
+In addition, the final stage constructs aggregate indicators used in downstream surveillance analyses:
+
+- `academic__oral_family_current_use__past_30_day`
+- `academic__other_oral_nicotine_current_use__past_30_day`
+- `academic__mutually_cautious_product_count__past_30_day`
+- `academic__mutually_cautious_product_families_available__past_30_day`
+- `synthetic__any_tobacco_product_current_use__past_30_day`
+- `synthetic__any_non_tobacco_nicotine_product_current_use__past_30_day`
+- `synthetic__any_fda_cdc_tobacco_product_current_use__past_30_day`
 
 The final dataset is written to:
 
@@ -186,18 +204,32 @@ The final stage also writes:
 
 These metadata files describe row counts by year, column-level completeness, the number of years in which each variable is available, and year-specific non-missingness.
 
+## Step 8: FDA 2025 Benchmark Check
+
+Script: `095-fda-2025-benchmark.r`
+
+The benchmark script compares selected 2025 estimates from the harmonized file with official FDA/CDC NYTS results. It estimates e-cigarette, nicotine pouch, cigarette, combusted tobacco, any FDA/CDC tobacco-product use, multiple-product use, and daily use among current e-cigarette and nicotine pouch users. This check is intended as a regression test for current-use recoding, product inclusion, weighting, and 2025 numeric frequency handling.
+
+The benchmark output is written to:
+
+- `figures/nyts_2025_fda_benchmark.csv`
+
+The current benchmark confirms that the harmonized file reproduces the official 2025 estimates to rounding precision for the headline measures. The local estimates are 5.18% for current e-cigarette use, 1.65% for current nicotine pouch use, 1.41% for current cigarette use, 2.58% for any combusted tobacco use, 7.19% for any FDA/CDC tobacco-product use, 2.68% for multiple-product use, 27.53% daily use among current e-cigarette users, and 17.63% daily use among current nicotine pouch users.
+
 ## Final Dataset Structure
 
 The final pooled dataset contains:
 
 - 472,882 respondent records;
-- 53 columns;
+- 96 columns;
 - 21 survey years;
 - a unique `nyts_case_id` for every row;
 - harmonization version identifier `nyts_harmonization_version`;
 - stable survey design variables;
 - harmonized respondent demographic variables;
-- harmonized product-use variables for cigarettes, cigars, smokeless tobacco, snus, dissolvable tobacco, bidis, pipe tobacco, hookah, e-cigarettes, heated tobacco, oral nicotine, nicotine pouches, and any tobacco use.
+- harmonized product-use variables for cigarettes, cigars, smokeless tobacco, snus, dissolvable tobacco, bidis, pipe tobacco, hookah, e-cigarettes, heated tobacco, oral nicotine, nicotine pouches, and any tobacco use;
+- product-specific synthetic current-use flags and numeric frequency-day indices;
+- aggregate academic and FDA/CDC-style current-use indicators used in multi-product and benchmark analyses.
 
 The final row counts by survey year are:
 

@@ -1,0 +1,4 @@
+pandoc nyts_harmonization_pipeline.md --output=nyts_harmonization_pipeline.docx
+pandoc nyts_product_definitions.md --output=nyts_product_definitions.docx
+pandoc results_interpretation_daily_and_multiuse.md --output=results_interpretation_daily_and_multiuse.docx
+pandoc results_interpretation_frequency_intensity.md --output=results_interpretation_frequency_intensity.docx

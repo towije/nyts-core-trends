@@ -6,13 +6,14 @@ This document describes the tobacco and nicotine product categories represented 
 
 The harmonized file treats each product as a questionnaire-defined construct rather than as a fixed regulatory or commercial category. This distinction is important because NYTS wording changed over time as the tobacco and nicotine product market changed. Some products were measured continuously across the series, whereas others appeared only after they became relevant to youth surveillance.
 
-The principal harmonized measures are lifetime ever use, age at first use, past-30-day frequency, lifetime frequency, and quantity used per use day. Not every measure is available for every product or year.
+The principal harmonized measures are lifetime ever use, binary current use, age at first use, past-30-day frequency, lifetime frequency, and quantity used per use day. Not every measure is available for every product or year.
 
 ## General Harmonization Rules
 
 Product definitions were inferred from the wording of source variables selected into the harmonized analytical file. Most source items asked about one of three behaviors:
 
 - ever use, usually phrased as ever having tried or used a product;
+- current use, either as a direct binary recode or as use on one or more days in the past 30 days;
 - past-30-day use frequency, usually phrased as the number of days used during the past 30 days;
 - age at first use or intensity among users, where available.
 
@@ -34,7 +35,7 @@ When item wording changed in a way that could affect interpretation, the change 
 | Hookah or waterpipe tobacco | `hookah` | 2011-2014, 2016-2025 | ever use, age at first use, past-30-day frequency |
 | Nicotine pouches | `nicotine_pouch` | 2021-2025 | ever use, past-30-day frequency |
 | Oral nicotine products | `oral_nicotine` | 2023-2025 | ever use, past-30-day frequency |
-| Pipe tobacco | `pipe` | 1999-2013 | ever use, past-30-day frequency |
+| Pipe tobacco | `pipe` | 1999-2013, 2015-2018, 2020-2025 | ever use, binary current use, past-30-day frequency |
 | Smokeless tobacco | `smokeless` | 1999-2025 | ever use, age at first use, past-30-day frequency |
 | Snus | `snus` | 2011-2014, 2020-2025 | ever use, past-30-day frequency |
 
@@ -62,9 +63,9 @@ This category is relatively stable as a traditional smokeless tobacco construct.
 
 ### Pipe Tobacco
 
-The pipe category refers to smoking tobacco in a pipe. It appears in the harmonized file through 2013. Ever-use items ask whether respondents ever tried smoking tobacco in a pipe, and past-30-day items ask on how many days they smoked tobacco in a pipe.
+The pipe category refers to smoking tobacco in a pipe, explicitly excluding hookah or waterpipe wording in later questionnaires. Ever-use items ask whether respondents ever tried or smoked pipes filled with tobacco, and past-30-day frequency items ask on how many days they smoked pipes filled with tobacco.
 
-The wording is narrow and combustible-specific. It should not be interpreted as including hookah, waterpipe, e-cigarette, or other vaporized products. Because the category ends after 2013 in the harmonized final file, later absence should be interpreted as structural non-availability rather than zero prevalence.
+The wording is narrow and combustible-specific. It should not be interpreted as including hookah, waterpipe, e-cigarette, or other vaporized products. The harmonized file also retains a derived current-use recode, `pipe__current_use__past_30_day`, in years where the public-use file provides a binary indicator for smoking pipe tobacco on one or more of the past 30 days. Current-use and multi-product analyses can use this binary source when available, while frequency and daily-use analyses should rely only on true day-frequency items.
 
 ### Bidis
 
@@ -163,8 +164,13 @@ The final analytic file includes the following derived current-use fields:
 - `academic__mutually_cautious_product_families_available__past_30_day`: number of product families available for the mutually cautious count in that survey year.
 - `synthetic__any_tobacco_product_current_use__past_30_day`: any current use of measured tobacco-product categories, excluding e-cigarettes, nicotine pouches, and broad oral nicotine products.
 - `synthetic__any_non_tobacco_nicotine_product_current_use__past_30_day`: any current use of measured non-tobacco nicotine categories, operationalized as e-cigarettes, nicotine pouches, or broad oral nicotine products.
+- `synthetic__any_fda_cdc_tobacco_product_current_use__past_30_day`: any current use across the FDA/CDC benchmark product universe, including e-cigarettes, nicotine pouches, cigarettes, cigars, smokeless tobacco, snus, dissolvables where available, heated tobacco, hookah, oral nicotine, pipe tobacco, and bidis.
 
-The final analytic file also includes product-specific frequency indices named `synthetic__PRODUCT_use_frequency_days__past_30_day`, where `PRODUCT` is one of `cigarette`, `cigar`, `e_cigarette`, `smokeless`, `snus`, `dissolvable`, `nicotine_pouch`, `oral_nicotine`, `heated_tobacco`, `hookah`, `pipe`, or `bidis`. These numeric fields express past-30-day frequency as estimated days of use. Exact day responses are retained as their numeric value; categorical ranges are converted to midpoints: `1_or_2_days` = 1.5, `3_5_days` or `3_to_5_days` = 4, `3_to_9_days` = 6, `6_9_days` or `6_to_9_days` = 7.5, `10_19_days` or `10_to_19_days` = 14.5, `20_29_days` or `20_to_29_days` = 24.5, and `all_30_days` = 30. In years where a product-specific past-30-day frequency construct is available, missing or non-current source values are coded as 0 to match the current-use logic used in the multi-product analyses. In years where the product construct is not available, the frequency index is structurally missing.
+The final analytic file includes product-specific current-use fields named `synthetic__PRODUCT_current_use__past_30_day`, where `PRODUCT` is one of `cigarette`, `cigar`, `e_cigarette`, `smokeless`, `snus`, `dissolvable`, `nicotine_pouch`, `oral_nicotine`, `heated_tobacco`, `hookah`, `pipe`, or `bidis`. Where a day-frequency item is available, current use is defined as 1-30 days of use in the past 30 days. Where only a binary current-use recode is available, such as some pipe tobacco years, the binary source contributes to current-use and product-count indicators.
+
+The final analytic file also includes product-specific frequency indices named `synthetic__PRODUCT_use_frequency_days__past_30_day` for the same product set. These numeric fields express past-30-day frequency as estimated days of use. Exact day responses are retained as their numeric value; categorical ranges are converted to midpoints: `1_or_2_days` = 1.5, `3_5_days` or `3_to_5_days` = 4, `3_to_9_days` = 6, `6_9_days` or `6_to_9_days` = 7.5, `10_19_days` or `10_to_19_days` = 14.5, `20_29_days` or `20_to_29_days` = 24.5, and `all_30_days` = 30. In years where a product-specific past-30-day frequency construct is available, missing or non-current source values are coded as 0 to match the current-use logic used in the multi-product analyses. In years where the product frequency construct is not available, the frequency index is structurally missing.
+
+The harmonized current-use recoding rule for exact numeric frequency variables is intentionally simple: values from 1 through 30 are current use, value 30 is daily use, and value 0 is non-current use. A 2025 FDA benchmark check confirmed that this rule reproduces official estimates for current e-cigarette use, nicotine pouch use, cigarette use, combusted tobacco use, any FDA/CDC tobacco-product use, multiple-product use, and daily use among current e-cigarette and nicotine pouch users to rounding precision.
 
 ## Source Artefacts Used
 
