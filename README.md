@@ -21,6 +21,11 @@ Run the scripts in numerical order:
 5. `040-build-harmonization-crosswalk.r` builds the versioned harmonization crosswalk.
 6. `050-harmonize-yearly.r` creates annual harmonized files.
 7. `060-build-final-crosssection.r` builds the final pooled repeated cross-section.
+8. `100-ipums-nyts-comparison.r` generates an article-ready comparison with IPUMS NYTS.
+9. `110-originality-claim-matrix.r` generates an article-ready originality claim matrix.
+10. `120-user-type-decomposition.r` generates an article-ready user-type decomposition chapter.
+11. `130-parallel-product-system-report.r` generates an article-ready chapter reporting prevalence, daily use, 20+ day use, use-days, user intensity, and product-family co-use in parallel.
+12. `140-product-count-definition-sensitivity.r` generates an article-ready sensitivity-analysis chapter comparing the official FDA/CDC product count with a mutually cautious product-family count.
 
 ## Final Dataset
 

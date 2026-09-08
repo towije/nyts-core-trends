@@ -1,0 +1,10 @@
+Metric,Value
+IPUMS reference waves,10
+Present-file waves,21
+Additional post-2014 waves,11
+Records in IPUMS-period years within present file,"238,622"
+Records in post-IPUMS years within present file,"234,260"
+Final columns,96
+Selected source-variable-year mappings,"10,338"
+Value-level crosswalk rows,"56,963"
+Candidate core product concepts,48
