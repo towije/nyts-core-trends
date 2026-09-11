@@ -12,6 +12,7 @@ library(data.table)
 # ------------------------------------------------------------------------------
 
 root_dir <- getwd()
+source(file.path(root_dir, "survey-design-utils.r"))
 script_name <- "140-product-count-definition-sensitivity.r"
 final_dir <- file.path(root_dir, "data", "final")
 output_dir <- file.path(root_dir, "figures")
@@ -34,30 +35,12 @@ extract_end_year <- function(path) {
 
 final_data_file <- final_data_files[which.max(extract_end_year(final_data_files))]
 
-weighted_mean_numeric <- function(x, weight) {
-  ok <- !is.na(x)
-  if (!any(ok)) {
-    return(list(estimate = NA_real_, method = NA_character_))
-  }
-
-  w <- suppressWarnings(as.numeric(weight))
-  weighted_ok <- ok & !is.na(w) & w > 0
-
-  if (sum(weighted_ok) / sum(ok) >= 0.90) {
-    return(list(
-      estimate = sum(w[weighted_ok] * x[weighted_ok]) / sum(w[weighted_ok]),
-      method = "weighted"
-    ))
-  }
-
-  list(
-    estimate = mean(x[ok]),
-    method = "unweighted_weight_unavailable"
-  )
+survey_mean_value <- function(dt, x) {
+  survey_mean_result(dt, x)$estimate
 }
 
-weighted_pct <- function(x, weight) {
-  100 * weighted_mean_numeric(as.numeric(x), weight)$estimate
+survey_pct <- function(dt, x) {
+  100 * survey_mean_result(dt, as.numeric(x), binary = TRUE)$estimate
 }
 
 fmt_int <- function(x) {
@@ -67,7 +50,7 @@ fmt_int <- function(x) {
 fmt_num <- function(x, digits = 2L) {
   ifelse(
     is.na(x),
-    NA_character_,
+    "Suppressed",
     format(round(x, digits), nsmall = digits, trim = TRUE)
   )
 }
@@ -75,7 +58,7 @@ fmt_num <- function(x, digits = 2L) {
 fmt_pct <- function(x, digits = 2L) {
   ifelse(
     is.na(x),
-    NA_character_,
+    "Suppressed",
     paste0(format(round(x, digits), nsmall = digits, trim = TRUE), "%")
   )
 }
@@ -83,7 +66,7 @@ fmt_pct <- function(x, digits = 2L) {
 fmt_pp <- function(x, digits = 2L) {
   ifelse(
     is.na(x),
-    NA_character_,
+    "Suppressed",
     paste0(format(round(x, digits), nsmall = digits, trim = TRUE), " pp")
   )
 }
@@ -129,39 +112,47 @@ nyts <- as.data.table(readRDS(final_data_file))
 year_caption <- paste(range(nyts$nyts_survey_year), collapse = "-")
 latest_year <- max(nyts$nyts_survey_year, na.rm = TRUE)
 
-fda_cdc_products <- c(
-  "e_cigarette",
-  "nicotine_pouch",
-  "cigarette",
-  "cigar",
-  "smokeless",
-  "snus",
-  "dissolvable",
-  "heated_tobacco",
-  "hookah",
-  "oral_nicotine",
-  "pipe",
-  "bidis"
-)
-
 fda_product_labels <- c(
   e_cigarette = "E-cigarettes",
   nicotine_pouch = "Nicotine pouches",
   cigarette = "Cigarettes",
   cigar = "Cigars",
-  smokeless = "Smokeless tobacco",
-  snus = "Snus",
-  dissolvable = "Dissolvable tobacco",
+  smokeless_tobacco = "Smokeless tobacco (chewing tobacco, snuff, dip, or snus)",
+  other_oral_nicotine = "Other oral nicotine products, including dissolvable tobacco products",
   heated_tobacco = "Heated tobacco",
   hookah = "Hookah",
-  oral_nicotine = "Other oral nicotine products",
   pipe = "Pipe tobacco",
   bidis = "Bidis"
 )
 
-fda_product_cols <- paste0("synthetic__", fda_cdc_products, "_current_use__past_30_day")
-names(fda_product_cols) <- fda_cdc_products
-fda_product_cols <- fda_product_cols[fda_product_cols %in% names(nyts)]
+fda_category_cols <- c(
+  e_cigarette = "synthetic__e_cigarette_current_use__past_30_day",
+  nicotine_pouch = "synthetic__nicotine_pouch_current_use__past_30_day",
+  cigarette = "synthetic__cigarette_current_use__past_30_day",
+  cigar = "synthetic__cigar_current_use__past_30_day",
+  smokeless_tobacco = "synthetic__fda_cdc_smokeless_tobacco_current_use__past_30_day",
+  other_oral_nicotine = "synthetic__fda_cdc_other_oral_nicotine_current_use__past_30_day",
+  heated_tobacco = "synthetic__heated_tobacco_current_use__past_30_day",
+  hookah = "synthetic__hookah_current_use__past_30_day",
+  pipe = "synthetic__pipe_current_use__past_30_day",
+  bidis = "synthetic__bidis_current_use__past_30_day"
+)
+fda_category_cols <- fda_category_cols[fda_category_cols %in% names(nyts)]
+
+available_fda_category_cols <- function(dt) {
+  fda_category_cols[vapply(
+    fda_category_cols,
+    function(col) any(!is.na(dt[[col]])),
+    logical(1L)
+  )]
+}
+
+fda_cdc_count <- function(dt, cols) {
+  category_mat <- as.data.table(lapply(cols, function(col) {
+    current_flag(dt, col)
+  }))
+  rowSums(category_mat, na.rm = TRUE)
+}
 
 cautious_count_col <- "academic__mutually_cautious_product_count__past_30_day"
 cautious_available_col <- "academic__mutually_cautious_product_families_available__past_30_day"
@@ -180,7 +171,7 @@ definition_table <- data.table(
     "Product families, with overlapping oral tobacco/nicotine items collapsed"
   ),
   `Components in 2025 endpoint` = c(
-    paste(unname(fda_product_labels[names(fda_product_cols)]), collapse = "; "),
+    paste(unname(fda_product_labels[names(fda_category_cols)]), collapse = "; "),
     paste(
       c(
         "Cigarettes",
@@ -203,20 +194,13 @@ definition_table <- data.table(
 
 yearly_summary <- rbindlist(lapply(sort(unique(nyts$nyts_survey_year)), function(year_i) {
   dt <- nyts[nyts_survey_year == year_i]
-  available_product_cols <- fda_product_cols[vapply(
-    fda_product_cols,
-    function(col) any(!is.na(dt[[col]])),
-    logical(1L)
-  )]
+  available_product_cols <- available_fda_category_cols(dt)
 
   if (length(available_product_cols) == 0L || all(is.na(dt[[cautious_count_col]]))) {
     return(NULL)
   }
 
-  product_mat <- as.data.table(lapply(available_product_cols, function(col) {
-    current_flag(dt, col)
-  }))
-  official_count <- rowSums(product_mat, na.rm = TRUE)
+  official_count <- fda_cdc_count(dt, available_product_cols)
   cautious_count <- suppressWarnings(as.integer(dt[[cautious_count_col]]))
 
   if (any(official_count < cautious_count, na.rm = TRUE)) {
@@ -224,10 +208,9 @@ yearly_summary <- rbindlist(lapply(sort(unique(nyts$nyts_survey_year)), function
   }
 
   valid <- !is.na(official_count) & !is.na(cautious_count)
-  weight <- dt$design__weight
+  dt_valid <- dt[valid]
   official_count_valid <- official_count[valid]
   cautious_count_valid <- cautious_count[valid]
-  weight_valid <- weight[valid]
 
   official_multi <- official_count_valid >= 2L
   cautious_multi <- cautious_count_valid >= 2L
@@ -239,8 +222,8 @@ yearly_summary <- rbindlist(lapply(sort(unique(nyts$nyts_survey_year)), function
     na.rm = TRUE
   )
 
-  official_mean <- weighted_mean_numeric(official_count_valid, weight_valid)
-  cautious_mean <- weighted_mean_numeric(cautious_count_valid, weight_valid)
+  official_mean <- survey_mean_result(dt_valid, official_count_valid)
+  cautious_mean <- survey_mean_result(dt_valid, cautious_count_valid)
   count_delta <- official_count_valid - cautious_count_valid
 
   multi_den <- official_multi
@@ -251,32 +234,33 @@ yearly_summary <- rbindlist(lapply(sort(unique(nyts$nyts_survey_year)), function
     n_valid_count = sum(valid),
     n_official_products_available = length(available_product_cols),
     n_cautious_families_available = suppressWarnings(max(as.integer(dt[[cautious_available_col]]), na.rm = TRUE)),
-    official_any_current_pct = weighted_pct(official_count_valid >= 1L, weight_valid),
-    cautious_any_current_pct = weighted_pct(cautious_count_valid >= 1L, weight_valid),
+    official_any_current_pct = survey_pct(dt_valid, official_count_valid >= 1L),
+    cautious_any_current_pct = survey_pct(dt_valid, cautious_count_valid >= 1L),
     any_current_mismatch = any_count_mismatch,
-    official_multi_product_pct = weighted_pct(official_multi, weight_valid),
-    cautious_multi_family_pct = weighted_pct(cautious_multi, weight_valid),
-    multi_definition_delta_pct_point = weighted_pct(official_multi, weight_valid) -
-      weighted_pct(cautious_multi, weight_valid),
-    official_threeplus_product_pct = weighted_pct(official_threeplus, weight_valid),
-    cautious_threeplus_family_pct = weighted_pct(cautious_threeplus, weight_valid),
-    threeplus_definition_delta_pct_point = weighted_pct(official_threeplus, weight_valid) -
-      weighted_pct(cautious_threeplus, weight_valid),
+    official_multi_product_pct = survey_pct(dt_valid, official_multi),
+    cautious_multi_family_pct = survey_pct(dt_valid, cautious_multi),
+    multi_definition_delta_pct_point = survey_pct(dt_valid, official_multi) -
+      survey_pct(dt_valid, cautious_multi),
+    official_threeplus_product_pct = survey_pct(dt_valid, official_threeplus),
+    cautious_threeplus_family_pct = survey_pct(dt_valid, cautious_threeplus),
+    threeplus_definition_delta_pct_point = survey_pct(dt_valid, official_threeplus) -
+      survey_pct(dt_valid, cautious_threeplus),
     official_mean_count = official_mean$estimate,
     cautious_mean_count = cautious_mean$estimate,
     mean_count_delta = official_mean$estimate - cautious_mean$estimate,
-    any_downgraded_pct = weighted_pct(count_delta > 0L, weight_valid),
-    mean_count_delta_among_current_users = weighted_mean_numeric(
-      count_delta[current_den],
-      weight_valid[current_den]
-    )$estimate,
+    any_downgraded_pct = survey_pct(dt_valid, count_delta > 0L),
+    mean_count_delta_among_current_users = survey_mean_value(
+      dt_valid[current_den],
+      count_delta[current_den]
+    ),
     pct_official_multi_reclassified_to_single_family = if (any(multi_den)) {
-      weighted_pct(cautious_count_valid[multi_den] == 1L, weight_valid[multi_den])
+      survey_pct(dt_valid[multi_den], cautious_count_valid[multi_den] == 1L)
     } else {
       NA_real_
     },
-    max_count_delta = max(count_delta[valid], na.rm = TRUE),
-    estimation_method = official_mean$method
+    max_count_delta = max(count_delta, na.rm = TRUE),
+    estimation_method = official_mean$estimation_method,
+    reliability_status = official_mean$reliability_status
   )
 }))
 
@@ -284,24 +268,17 @@ setorder(yearly_summary, nyts_survey_year)
 
 category_shares <- rbindlist(lapply(sort(unique(nyts$nyts_survey_year)), function(year_i) {
   dt <- nyts[nyts_survey_year == year_i]
-  available_product_cols <- fda_product_cols[vapply(
-    fda_product_cols,
-    function(col) any(!is.na(dt[[col]])),
-    logical(1L)
-  )]
+  available_product_cols <- available_fda_category_cols(dt)
 
   if (length(available_product_cols) == 0L || all(is.na(dt[[cautious_count_col]]))) {
     return(NULL)
   }
 
-  product_mat <- as.data.table(lapply(available_product_cols, function(col) {
-    current_flag(dt, col)
-  }))
-  official_count <- rowSums(product_mat, na.rm = TRUE)
+  official_count <- fda_cdc_count(dt, available_product_cols)
   cautious_count <- suppressWarnings(as.integer(dt[[cautious_count_col]]))
   weight <- dt$design__weight
   valid <- !is.na(official_count) & !is.na(cautious_count)
-  weight_valid <- weight[valid]
+  dt_valid <- dt[valid]
   official_category <- as.character(count_category(official_count[valid]))
   cautious_category <- as.character(count_category(cautious_count[valid]))
   category_levels <- c("0", "1", "2", "3+")
@@ -312,7 +289,7 @@ category_shares <- rbindlist(lapply(sort(unique(nyts$nyts_survey_year)), functio
         nyts_survey_year = year_i,
         definition = "Official FDA/CDC product count",
         category = category_i,
-        prevalence_pct = weighted_pct(official_category == category_i, weight_valid),
+        prevalence_pct = survey_pct(dt_valid, official_category == category_i),
         n_respondents = nrow(dt),
         n_valid_count = sum(valid)
       ),
@@ -320,7 +297,7 @@ category_shares <- rbindlist(lapply(sort(unique(nyts$nyts_survey_year)), functio
         nyts_survey_year = year_i,
         definition = "Mutually cautious product-family count",
         category = category_i,
-        prevalence_pct = weighted_pct(cautious_category == category_i, weight_valid),
+        prevalence_pct = survey_pct(dt_valid, cautious_category == category_i),
         n_respondents = nrow(dt),
         n_valid_count = sum(valid)
       )
@@ -329,21 +306,13 @@ category_shares <- rbindlist(lapply(sort(unique(nyts$nyts_survey_year)), functio
 }))
 
 latest_dt <- nyts[nyts_survey_year == latest_year]
-latest_available_product_cols <- fda_product_cols[vapply(
-  fda_product_cols,
-  function(col) any(!is.na(latest_dt[[col]])),
-  logical(1L)
-)]
-latest_product_mat <- as.data.table(lapply(latest_available_product_cols, function(col) {
-  current_flag(latest_dt, col)
-}))
-latest_official_count <- rowSums(latest_product_mat, na.rm = TRUE)
+latest_available_product_cols <- available_fda_category_cols(latest_dt)
+latest_official_count <- fda_cdc_count(latest_dt, latest_available_product_cols)
 latest_cautious_count <- suppressWarnings(as.integer(latest_dt[[cautious_count_col]]))
-latest_weight <- latest_dt$design__weight
 latest_valid <- !is.na(latest_official_count) & !is.na(latest_cautious_count)
+latest_dt_valid <- latest_dt[latest_valid]
 latest_official_category <- as.character(count_category(latest_official_count[latest_valid]))
 latest_cautious_category <- as.character(count_category(latest_cautious_count[latest_valid]))
-latest_weight_valid <- latest_weight[latest_valid]
 category_levels <- c("0", "1", "2", "3+")
 latest_crosstab <- rbindlist(lapply(category_levels, function(official_i) {
   rbindlist(lapply(category_levels, function(cautious_i) {
@@ -351,7 +320,7 @@ latest_crosstab <- rbindlist(lapply(category_levels, function(official_i) {
     data.table(
       official_category = official_i,
       cautious_category = cautious_i,
-      weighted_pct_all_respondents = weighted_pct(in_cell, latest_weight_valid),
+      weighted_pct_all_respondents = survey_pct(latest_dt_valid, in_cell),
       unweighted_n = sum(in_cell, na.rm = TRUE)
     )
   }))
@@ -360,20 +329,13 @@ latest_crosstab <- latest_crosstab[unweighted_n > 0]
 
 reclassification_trends <- rbindlist(lapply(sort(unique(nyts$nyts_survey_year)), function(year_i) {
   dt <- nyts[nyts_survey_year == year_i]
-  available_product_cols <- fda_product_cols[vapply(
-    fda_product_cols,
-    function(col) any(!is.na(dt[[col]])),
-    logical(1L)
-  )]
+  available_product_cols <- available_fda_category_cols(dt)
 
   if (length(available_product_cols) == 0L || all(is.na(dt[[cautious_count_col]]))) {
     return(NULL)
   }
 
-  product_mat <- as.data.table(lapply(available_product_cols, function(col) {
-    current_flag(dt, col)
-  }))
-  official_count <- rowSums(product_mat, na.rm = TRUE)
+  official_count <- fda_cdc_count(dt, available_product_cols)
   cautious_count <- suppressWarnings(as.integer(dt[[cautious_count_col]]))
   valid <- !is.na(official_count) & !is.na(cautious_count)
   delta <- official_count[valid] - cautious_count[valid]
@@ -383,7 +345,7 @@ reclassification_trends <- rbindlist(lapply(sort(unique(nyts$nyts_survey_year)),
     delta >= 2L, "Lower by 2+ under cautious definition",
     default = NA_character_
   )
-  weight_valid <- dt$design__weight[valid]
+  dt_valid <- dt[valid]
   reclassification_levels <- c(
     "Same count",
     "Lower by 1 under cautious definition",
@@ -394,12 +356,19 @@ reclassification_trends <- rbindlist(lapply(sort(unique(nyts$nyts_survey_year)),
     data.table(
       nyts_survey_year = year_i,
       reclassification = reclassification_i,
-      prevalence_pct = weighted_pct(delta_category == reclassification_i, weight_valid),
+      prevalence_pct = survey_pct(dt_valid, delta_category == reclassification_i),
       n_respondents = nrow(dt),
       n_valid_count = sum(valid)
     )
   }))
 }))
+
+yearly_summary[, methodological_era := nyts_methodological_era(nyts_survey_year)]
+category_shares[, methodological_era := nyts_methodological_era(nyts_survey_year)]
+reclassification_trends[
+  ,
+  methodological_era := nyts_methodological_era(nyts_survey_year)
+]
 
 selected_years <- intersect(
   c(1999, 2014, 2019, 2021, 2023, 2024, latest_year),
@@ -423,6 +392,7 @@ fwrite(
   reclassification_trends,
   file.path(output_dir, "nyts_product_count_definition_reclassification_trends.csv")
 )
+assert_no_unweighted_estimation(yearly_summary)
 
 selected_table <- selected_summary[
   ,
@@ -487,11 +457,15 @@ chapter_lines <- c(
   "",
   "## Definitions",
   "",
+  "This counting-unit comparison does not hold measurement scope constant across waves. The complementary [fixed-product/common-universe sensitivity](09_fixed_product_sensitivity.md), generated by `160-fixed-product-sensitivity.r`, freezes the underlying indicators within each comparison period and reports which breadth and co-use changes remain. Robustness to oral-product grouping should not be interpreted as robustness to questionnaire expansion.",
+  "",
   markdown_table(definition_table),
   "",
-  "For each survey year, the script reconstructs the official FDA/CDC-style count from available product-level current-use indicators and compares it with the precomputed mutually cautious product-family count in the harmonized file. Both measures use the same respondent records and survey weights. The analysis reports any use, multiple use, use of three or more products or families, mean count, and reclassification between definitions. Estimates are weighted when valid survey weights are available for at least 90% of the analytic denominator.",
+  "For each survey year, the script reconstructs the official FDA/CDC-style count from available surveillance-category current-use indicators and compares it with the precomputed mutually cautious product-family count in the harmonized file. Both measures use the same respondent records and the NYTS complex survey design with analysis weights, strata, and PSUs. The analysis reports any use, multiple use, use of three or more products or families, mean count, and reclassification between definitions. Reported estimates are suppressed when the unweighted denominator is below 50 or the relative standard error exceeds 30%.",
   "",
   sprintf("The analytical file contains %s respondents from %s NYTS survey years (%s). The endpoint is %s.", fmt_int(nrow(nyts)), fmt_int(length(unique(nyts$nyts_survey_year))), year_caption, latest_year),
+  "",
+  "Trend interpretation should also account for NYTS administration breaks. The 2019 wave introduced electronic in-school administration, and the 2021 wave used online administration during emergency COVID-19 protocols. These breaks do not change the definition of the sensitivity comparison within a given wave, but they do limit direct adjacent-wave comparisons across 2018-2019 and 2020-2021.",
   "",
   "## Main Sensitivity Results",
   "",
@@ -548,7 +522,7 @@ chapter_lines <- c(
   "",
   "The sensitivity analysis supports two conclusions. First, the broad finding that youth tobacco and nicotine use has become a multi-product system is robust to the counting definition. The cautious family specification leaves the overall any-use pattern unchanged and produces only modest changes in multiple-use and mean-count estimates. Second, the definition is not irrelevant. In the contemporary waves, a small share of respondents moves from a higher official product count to a lower cautious family count because several oral tobacco and nicotine items are measured separately. This confirms that official product counts are appropriate for surveillance comparability, but product-family counts are preferable when the inferential target is breadth across distinct product families.",
   "",
-  "The cautious definition is therefore a sensitivity specification with a clear role in the manuscript. It demonstrates that multi-product conclusions are not merely an artefact of counting smokeless tobacco, snus, dissolvable tobacco, nicotine pouches, and other oral nicotine as separate units. At the same time, the official definition should remain visible because it aligns with FDA/CDC reporting and preserves comparability with annual NYTS surveillance summaries.",
+  "The cautious definition is therefore a sensitivity specification with a clear role in the manuscript. It demonstrates that multi-product conclusions are not merely an artefact of counting several oral tobacco and nicotine surveillance categories separately. At the same time, the official definition should remain visible because it aligns with FDA/CDC reporting and preserves comparability with annual NYTS surveillance summaries within the limits of documented method breaks.",
   "",
   "## Manuscript-Ready Conclusion",
   "",
@@ -571,7 +545,7 @@ chapter_lines <- c(
   sprintf("Generated by `%s` from `%s`.", script_name, basename(final_data_file))
 )
 
-chapter_file <- file.path(doc_dir, "product_count_definition_sensitivity.md")
+chapter_file <- file.path(doc_dir, "08_product_count_definition_sensitivity.md")
 writeLines(chapter_lines, chapter_file)
 
 message("Wrote sensitivity trends and reclassification tables.")

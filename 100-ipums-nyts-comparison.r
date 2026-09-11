@@ -12,6 +12,7 @@ library(data.table)
 # ------------------------------------------------------------------------------
 
 root_dir <- getwd()
+source(file.path(root_dir, "survey-design-utils.r"))
 script_name <- "100-ipums-nyts-comparison.r"
 metadata_dir <- file.path(root_dir, "metadata")
 final_dir <- file.path(root_dir, "data", "final")
@@ -245,8 +246,8 @@ scope_comparison <- data.table(
     )
   ),
   `Original contribution` = c(
-    "The project covers the IPUMS period and adds the contemporary NYTS period.",
-    "The post-IPUMS period is large enough to support direct contemporary trend analyses rather than a short appendix.",
+    "The project covers the IPUMS period and adds the contemporary NYTS period, with documented method breaks flagged separately.",
+    "The post-IPUMS period is large enough to support contemporary trend analyses, interpreted within methodological eras rather than as an uninterrupted adjacent-wave series.",
     "The extension covers the main period in which e-cigarettes, heated tobacco, nicotine pouches, and other oral nicotine became central surveillance categories.",
     "The endpoint aligns the harmonized file with the latest local public-use data available in this project.",
     "The file is optimized for article-ready surveillance analyses rather than only data dissemination.",
@@ -257,7 +258,8 @@ scope_comparison <- data.table(
 
 current_product_cols <- column_dictionary[
   grepl("^synthetic__.*_current_use__past_30_day$", column_name) &
-    !grepl("^synthetic__any_", column_name)
+    !grepl("^synthetic__any_", column_name) &
+    !grepl("^synthetic__fda_cdc_", column_name)
 ]
 current_product_cols[, product_id := sub("^synthetic__", "", column_name)]
 current_product_cols[, product_id := sub("_current_use__past_30_day$", "", product_id)]
@@ -343,6 +345,17 @@ coverage_summary <- data.table(
   )
 )
 
+method_break_table <- nyts_methodological_breaks()[
+  ,
+  .(
+    `Break year` = nyts_survey_year,
+    `Break` = method_break,
+    `Interpretive implication` = comparability_note,
+    Source = source,
+    DOI = doi
+  )
+]
+
 fwrite(scope_comparison, file.path(output_dir, "nyts_ipums_scope_comparison.csv"))
 fwrite(contemporary_summary, file.path(output_dir, "nyts_post_ipums_contemporary_constructs.csv"))
 fwrite(product_endpoint_comparison, file.path(output_dir, "nyts_2014_2025_product_indicator_comparison.csv"))
@@ -357,6 +370,8 @@ chapter_lines <- c(
   "",
   "The comparison below treats IPUMS NYTS as a documented external reference rather than as a reprocessed input dataset. This is appropriate because the aim is to define the incremental contribution of the present harmonization pipeline: temporal coverage, product coverage, analytical constructs, and auditability.",
   "",
+  "Comparability is a separate interpretive constraint. Extending the file through 2025 does not mean that every adjacent survey wave should be interpreted as perfectly comparable. In particular, CDC documented a 2019 shift to electronic administration and cautioned that 2021 COVID-era online administration prevents direct comparison with previous NYTS years.",
+  "",
   "## Direct Scope Comparison",
   "",
   markdown_table(scope_comparison),
@@ -364,7 +379,7 @@ chapter_lines <- c(
   paste0(
     "The key difference is temporal. IPUMS NYTS stops at 2014, whereas the present repeated cross-section runs from ",
     sprintf(
-    "%s through %s and includes %s additional public-use NYTS waves after the IPUMS endpoint. These post-2014 waves contribute %s records, or %s of the present analytical file. The extension is not a marginal update: it adds the period in which youth nicotine surveillance shifted from a cigarette-centered product landscape toward e-cigarettes, heated tobacco products, nicotine pouches, and other oral nicotine products.",
+    "%s through %s and includes %s additional public-use NYTS waves after the IPUMS endpoint. These post-2014 waves contribute %s records, or %s of the present analytical file. The extension is not a marginal update: it adds the period in which youth nicotine surveillance shifted from a cigarette-centered product landscape toward e-cigarettes, heated tobacco products, nicotine pouches, and other oral nicotine products. The added years should be interpreted with explicit attention to documented administration breaks.",
     min(local_years),
     max(local_years),
     fmt_int(length(post_ipums_years)),
@@ -372,6 +387,12 @@ chapter_lines <- c(
     fmt_pct(100 * post_ipums_records / total_records)
     )
   ),
+  "",
+  "## Methodological Era Breaks",
+  "",
+  "The long-run series is therefore best used as a harmonized repeated cross-section with marked eras, not as a single uninterrupted trend line. The two most important administration breaks for manuscript interpretation are:",
+  "",
+  markdown_table(method_break_table),
   "",
   "## Product-System Extension",
   "",
@@ -385,7 +406,7 @@ chapter_lines <- c(
   "",
   markdown_table(contemporary_summary),
   "",
-  "E-cigarettes illustrate the value of the extension most clearly. IPUMS includes only the earliest NYTS e-cigarette years available by 2014, before the full rise and later decline of youth e-cigarette use could be observed. The present file carries e-cigarette constructs through 2025 and adds frequency-days and current-use indicators that support prevalence, daily-use, intensity, and multi-product analyses. Heated tobacco products, nicotine pouches, and other oral nicotine products are necessarily absent from a 1999-2014 harmonized endpoint because their NYTS measurement occurs later; in the present file they become explicit harmonized constructs rather than residual or unclassified categories.",
+  "E-cigarettes illustrate the value of the extension most clearly. IPUMS includes only the earliest NYTS e-cigarette years available by 2014, before later high-prevalence electronic-administration-era waves could be observed. The present file carries e-cigarette constructs through 2025 and adds frequency-days and current-use indicators that support prevalence, daily-use, intensity, and multi-product analyses. Heated tobacco products, nicotine pouches, and other oral nicotine products are necessarily absent from a 1999-2014 harmonized endpoint because their NYTS measurement occurs later; in the present file they become explicit harmonized constructs rather than residual or unclassified categories.",
   "",
   "## Auditability and Reproducibility",
   "",
@@ -415,7 +436,7 @@ chapter_lines <- c(
   "",
   "## Interpretation for the Present Study",
   "",
-  "The comparison with IPUMS clarifies the originality claim. IPUMS NYTS should be cited as the foundational harmonized NYTS resource for 1999-2014. The present project builds on that methodological precedent but contributes a different analytical object: a reproducible harmonized repeated cross-section through 2025, designed to study contemporary youth tobacco and nicotine product use. The added years are precisely the years in which the substantive research question changed. A file ending in 2014 can describe long-run cigarette, cigar, smokeless, hookah, and early e-cigarette patterns; it cannot evaluate the later e-cigarette peak, the 2020s decline, or the entry of nicotine pouches and other oral nicotine products into youth surveillance.",
+  "The comparison with IPUMS clarifies the originality claim. IPUMS NYTS should be cited as the foundational harmonized NYTS resource for 1999-2014. The present project builds on that methodological precedent but contributes a different analytical object: a reproducible harmonized repeated cross-section through 2025, designed to study contemporary youth tobacco and nicotine product use across marked methodological eras. The added years are precisely the years in which the substantive research question changed. A file ending in 2014 can describe long-run cigarette, cigar, smokeless, hookah, and early e-cigarette patterns; it cannot evaluate the later e-cigarette peak, the 2020s decline, or the entry of nicotine pouches and other oral nicotine products into youth surveillance.",
   "",
   "The appropriate originality statement is therefore: IPUMS NYTS harmonized the available 1999-2014 public-use microdata; the present project extends harmonization through 2025, adds contemporary nicotine product constructs, and documents the harmonization process with machine-readable audit trails. This makes the present file suitable for analyses of the post-2014 nicotine product system while remaining anchored to the earlier NYTS repeated cross-section.",
   "",
@@ -424,6 +445,8 @@ chapter_lines <- c(
   "- IPUMS NYTS project page, accessed 2026-08-28: https://www.ipums.org/projects/ipums-nyts",
   "- CDC historical NYTS data and documentation page, accessed 2026-08-28: https://www.cdc.gov/tobacco/about-data/surveys/historical-nyts-data-and-documentation.html",
   "- FDA annual NYTS results page, accessed 2026-08-28: https://www.fda.gov/tobacco-products/youth-and-tobacco/results-annual-national-youth-tobacco-survey-nyts",
+  "- CDC 2019 NYTS MMWR Surveillance Summary: https://doi.org/10.15585/mmwr.ss6812a1",
+  "- CDC 2021 NYTS MMWR Surveillance Summary: https://doi.org/10.15585/mmwr.ss7105a1",
   "",
   sprintf(
     "Generated by `%s` from `%s` and local metadata.",
@@ -432,7 +455,7 @@ chapter_lines <- c(
   )
 )
 
-chapter_file <- file.path(doc_dir, "ipums_nyts_comparison.md")
+chapter_file <- file.path(doc_dir, "12_ipums_nyts_comparison.md")
 writeLines(chapter_lines, chapter_file, useBytes = TRUE)
 message("Wrote comparison chapter: ", chapter_file)
 message("Wrote comparison tables to: ", output_dir)

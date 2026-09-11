@@ -118,7 +118,8 @@ post_ipums_records <- year_summary[nyts_survey_year %in% post_ipums_years, sum(n
 
 current_product_cols <- column_dictionary[
   grepl("^synthetic__.*_current_use__past_30_day$", column_name) &
-    !grepl("^synthetic__any_", column_name)
+    !grepl("^synthetic__any_", column_name) &
+    !grepl("^synthetic__fda_cdc_", column_name)
 ]
 current_product_cols[, product_id := sub("^synthetic__", "", column_name)]
 current_product_cols[, product_id := sub("_current_use__past_30_day$", "", product_id)]
@@ -189,7 +190,7 @@ claim_matrix <- data.table(
     "Country dashboard situates smoking, vaping, heated tobacco, snus, pouches, and NRT within a tobacco harm reduction frame.",
     "Foundational harmonized NYTS dataset combines public-use NYTS microdata available as of September 2016 into a consistent 1999-2014 file.",
     sprintf(
-      "This project creates a reproducible, article-oriented harmonized NYTS repeated cross-section covering %s-%s.",
+      "This project creates a reproducible, article-oriented harmonized NYTS repeated cross-section covering %s-%s, with documented administration breaks flagged for interpretation.",
       min(local_years),
       max(local_years)
     )
@@ -218,16 +219,16 @@ claim_matrix <- data.table(
     "Turns separate public-use files into a rerunnable analytical dataset designed for contemporary product-system analyses."
   ),
   `Residual gap before this project` = c(
-    "Official releases are authoritative benchmarks but do not provide a single harmonized 1999-2025 analytical file with transparent concept-level construction decisions.",
+    "Official releases are authoritative benchmarks and document year-specific methods, but do not provide a single harmonized 1999-2025 analytical file with transparent concept-level construction decisions.",
     "UTUS is not NYTS, begins in 2020, uses a different sampling frame, and annual data access is restricted through a request process.",
     "The article is important but based on UTUS rather than a full historical NYTS harmonization; it does not solve 1999-2025 comparability.",
     "Published articles answer specific research questions; they generally do not release a complete reusable harmonization pipeline with source-variable downgrade logs.",
     "The dashboard is designed for country-level THR surveillance rather than youth microdata harmonization or NYTS questionnaire comparability.",
     "The harmonized endpoint stops at 2014, before the full e-cigarette peak and before NYTS measurement of nicotine pouches, other oral nicotine, and several newer product modules.",
-    "The remaining limitation is substantive interpretation: product availability differs by wave, so trend analyses must distinguish absence of measurement from absence of use."
+    "The remaining limitation is substantive interpretation: product availability and survey administration differ by wave, so trend analyses must distinguish absence of measurement from absence of use and avoid treating all adjacent waves as perfectly comparable."
   ),
   `Incremental originality of the present project` = c(
-    "Reproduces key official 2025 benchmarks to rounding precision while extending the same analytical frame backward across the historical NYTS series.",
+    "Reproduces the 2025 any-product, combusted-product, multiple-product, and daily-use benchmarks to published precision, with local product-specific current-use estimates falling inside the official 95% confidence intervals, while flagging documented method breaks in the historical NYTS series.",
     "Uses the nationally representative school-based NYTS public-use series rather than a restricted industry survey and extends far earlier than 2020.",
     "Complements the UTUS evidence by placing newer products within a 1999-2025 school-based youth trend file.",
     "Provides the reusable data infrastructure needed to connect long-run trends, daily-use intensity, multi-product use, and newer oral/noncombustible categories in one file.",
@@ -250,7 +251,8 @@ originality_claims <- data.table(
     "Product-system extension",
     "Analytical extension",
     "Reproducibility extension",
-    "Interpretive extension"
+    "Interpretive extension",
+    "Methodological-era interpretation"
   ),
   `Supported statement` = c(
     sprintf(
@@ -271,14 +273,16 @@ originality_claims <- data.table(
       fmt_int(nrow(source_variable_years)),
       fmt_int(nrow(value_crosswalk))
     ),
-    "The analysis frames youth nicotine use as a changing product system rather than as a sequence of isolated product-specific prevalence estimates."
+    "The analysis frames youth nicotine use as a changing product system rather than as a sequence of isolated product-specific prevalence estimates.",
+    "Trend figures and text mark the 2019 electronic-administration break and the 2021 COVID-era online-administration break."
   ),
   `Why it is defensible` = c(
     "It is based on public-use NYTS years present in the local final file and directly contrasts with the documented IPUMS 1999-2014 endpoint.",
     "The product list is generated from the local final column dictionary rather than hand-counted from the manuscript text.",
     "These outputs are already generated by the existing trend, frequency-intensity, multi-use, and FDA benchmark scripts.",
     "The counts come from local metadata files generated by the pipeline.",
-    "This is the substantive synthesis enabled by the preceding four claims."
+    "This is the substantive synthesis enabled by the preceding four claims.",
+    "CDC documented that 2019 survey changes could affect estimates and that 2021 results cannot be compared directly with previous NYTS survey years."
   )
 )
 
@@ -291,6 +295,8 @@ references <- data.table(
     "BMC-UTUS",
     "NTR-2025",
     "NTR-1999-2014",
+    "CDC-2019-METHOD",
+    "CDC-2021-METHOD",
     "GSTHR-USA",
     "IPUMS-NYTS"
   ),
@@ -302,6 +308,8 @@ references <- data.table(
     "Cheng HG, Vansickel AR, Largo EG. Awareness and use of tobacco products among underage individuals: findings from the Altria Client Services Underage Tobacco Use Survey 2020-2022. BMC Public Health. 2023;23:662.",
     "Park-Lee E, Dutra LM, Cowan H, et al. Tobacco product use among middle and high school students in the United States: National Youth Tobacco Survey, 2025. Nicotine & Tobacco Research. 2026.",
     "Choi K. Trends in tobacco product use patterns among U.S. youth, 1999-2014. Nicotine & Tobacco Research. 2018;20(6):690-697.",
+    "Centers for Disease Control and Prevention. Tobacco product use and associated factors among middle and high school students - United States, 2019. MMWR Surveillance Summaries. 2019;68(12).",
+    "Gentzke AS, Wang TW, Cornelius M, et al. Tobacco product use and associated factors among middle and high school students - National Youth Tobacco Survey, United States, 2021. MMWR Surveillance Summaries. 2022;71(5):1-29.",
     "Global State of Tobacco Harm Reduction. Smoking, vaping, HTP, NRT and snus in United States.",
     "Sobek M, Williams KCW. IPUMS National Youth Tobacco Survey: Version 1.0. Minneapolis, MN: IPUMS; 2017."
   ),
@@ -313,6 +321,8 @@ references <- data.table(
     "https://doi.org/10.1186/s12889-023-15610-1",
     "https://doi.org/10.1093/ntr/ntag116",
     "https://doi.org/10.1093/ntr/ntx128",
+    "https://doi.org/10.15585/mmwr.ss6812a1",
+    "https://doi.org/10.15585/mmwr.ss7105a1",
     "https://gsthr.org/countries/profile/usa/",
     "https://doi.org/10.18128/D110.V1.0"
   )
@@ -328,6 +338,8 @@ chapter_lines <- c(
   "## Purpose",
   "",
   "This section defines the original contribution of the present harmonized NYTS project in relation to the main existing evidence and data resources. The aim is not to claim that the project is the first analysis of NYTS, youth tobacco use, e-cigarettes, nicotine pouches, or tobacco harm reduction. Instead, the claim is narrower and more defensible: the project creates a reproducible, article-oriented harmonized repeated cross-section that extends public-use NYTS microdata through the contemporary nicotine-product period and documents the construction of analytical variables.",
+  "",
+  "The long-run series should be interpreted across marked methodological eras rather than as a set of perfectly comparable adjacent waves. CDC documented a 2019 shift to electronic administration and cautioned that the 2021 COVID-era administration prevents direct comparison with previous NYTS years.",
   "",
   "The comparison is organized as a claim matrix. Each row identifies what an existing resource already contributes, what gap remains for the present research question, and what incremental contribution is made by the present project.",
   "",
@@ -355,7 +367,7 @@ chapter_lines <- c(
   "",
   "A concise manuscript-ready statement is:",
   "",
-  "> Building on the IPUMS NYTS harmonization of public-use data through 2014, this study constructs a reproducible harmonized NYTS repeated cross-section through 2025. The resulting file adds eleven post-2014 survey waves, incorporates contemporary nicotine-product constructs, and documents variable construction through machine-readable audit artifacts. This enables long-run analyses of youth tobacco and nicotine use as a changing product system, including prevalence, daily use, frequency-days, and multi-product use.",
+  "> Building on the IPUMS NYTS harmonization of public-use data through 2014, this study constructs a reproducible harmonized NYTS repeated cross-section through 2025. The resulting file adds eleven post-2014 survey waves, incorporates contemporary nicotine-product constructs, documents variable construction through machine-readable audit artifacts, and marks documented administration breaks in 2019 and 2021. This enables long-run analyses of youth tobacco and nicotine use as a changing product system, interpreted across methodological eras rather than as one uninterrupted adjacent-wave series.",
   "",
   "## Source Notes",
   "",
@@ -368,7 +380,7 @@ chapter_lines <- c(
   )
 )
 
-chapter_file <- file.path(doc_dir, "originality_claim_matrix.md")
+chapter_file <- file.path(doc_dir, "13_originality_claim_matrix.md")
 writeLines(chapter_lines, chapter_file, useBytes = TRUE)
 message("Wrote claim matrix: ", file.path(output_dir, "nyts_originality_claim_matrix.csv"))
 message("Wrote originality claims: ", file.path(output_dir, "nyts_originality_claims.csv"))

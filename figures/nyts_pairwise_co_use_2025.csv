@@ -6,19 +6,19 @@ Cigarette,Cigar,Cigarette + Cigar,0.42419603968439,21.0293654911752,124,558
 Snus,Nicotine Pouch,Snus + Nicotine Pouch,0.41374111708454,22.9230490305958,127,501
 Cigarette,Nicotine Pouch,Cigarette + Nicotine Pouch,0.399580504386385,15.0371484702787,120,730
 Smokeless,Nicotine Pouch,Smokeless + Nicotine Pouch,0.398159402009718,20.8394461660264,131,559
-E-Cigarette,Smokeless,E-Cigarette + Smokeless,0.390370893804228,7.1683598307895,123,1509
+E-Cigarette,Smokeless,E-Cigarette + Smokeless,0.390370893804228,7.16835983078951,123,1509
 E-Cigarette,Heated Tobacco,E-Cigarette + Heated Tobacco,0.337081471911302,6.1615439597127,104,1484
 E-Cigarette,Oral Nicotine,E-Cigarette + Oral Nicotine,0.335944978502604,6.14925816406373,99,1478
 E-Cigarette,Hookah,E-Cigarette + Hookah,0.335410901066835,6.09562604174773,98,1483
 Cigar,Nicotine Pouch,Cigar + Nicotine Pouch,0.328225652819346,13.9469218861589,98,640
 Nicotine Pouch,Heated Tobacco,Nicotine Pouch + Heated Tobacco,0.324913000216644,16.6149761275306,100,546
-E-Cigarette,Snus,E-Cigarette + Snus,0.321239989383166,5.92172514585964,99,1471
+E-Cigarette,Snus,E-Cigarette + Snus,0.321239989383167,5.92172514585964,99,1471
 Smokeless,Snus,Smokeless + Snus,0.311858670932779,33.9556508662249,98,314
 Cigarette,Smokeless,Cigarette + Smokeless,0.308700660920036,17.5417763500143,107,527
 Nicotine Pouch,Oral Nicotine,Nicotine Pouch + Oral Nicotine,0.292094180888618,14.7546632042969,88,547
 Cigar,Smokeless,Cigar + Smokeless,0.287619950030958,20.4619830902596,85,437
 Cigarette,Snus,Cigarette + Snus,0.261200716613075,15.2109121924111,86,486
-Cigar,Hookah,Cigar + Hookah,0.25662154083763,17.8407011564036,76,395
+Cigar,Hookah,Cigar + Hookah,0.25662154083763,17.8407011564035,76,395
 E-Cigarette,Bidis,E-Cigarette + Bidis,0.255160738537656,4.76004275139985,72,1454
 Cigarette,Hookah,Cigarette + Hookah,0.250284277570652,13.7519221617337,70,513
 E-Cigarette,Pipe,E-Cigarette + Pipe,0.233072940077955,4.39581095413467,77,1441
@@ -34,7 +34,7 @@ Heated Tobacco,Bidis,Heated Tobacco + Bidis,0.202870911052448,23.3525535149519,6
 Oral Nicotine,Hookah,Oral Nicotine + Hookah,0.189835733580901,17.3311889301447,62,306
 Nicotine Pouch,Pipe,Nicotine Pouch + Pipe,0.186307616901924,10.2278624192277,63,513
 Cigarette,Heated Tobacco,Cigarette + Heated Tobacco,0.184685138127977,9.9533339274779,64,526
-Hookah,Pipe,Hookah + Pipe,0.183974555181821,21.9720414954138,56,253
+Hookah,Pipe,Hookah + Pipe,0.183974555181822,21.9720414954138,56,253
 Cigar,Bidis,Cigar + Bidis,0.182652870850171,14.1579275660293,60,356
 Cigar,Oral Nicotine,Cigar + Oral Nicotine,0.18242370909133,12.3775186615337,56,411
 Smokeless,Oral Nicotine,Smokeless + Oral Nicotine,0.18195171235345,16.519290183962,59,360

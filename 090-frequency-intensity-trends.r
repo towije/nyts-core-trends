@@ -14,6 +14,7 @@ library(scales)
 # ------------------------------------------------------------------------------
 
 root_dir <- getwd()
+source(file.path(root_dir, "survey-design-utils.r"))
 final_data_files <- list.files(
   file.path(root_dir, "data", "final"),
   pattern = "^nyts_[0-9]{4}_[0-9]{4}_crosssection\\.rds$",
@@ -37,50 +38,6 @@ pretty_product <- function(x) {
   x <- gsub("^[eE] Cigarette$", "E-Cigarette", x)
   x <- gsub("^Nicotine Pouch$", "Nicotine Pouch", x)
   x
-}
-
-weighted_mean_numeric <- function(x, weight) {
-  ok <- !is.na(x)
-  if (!any(ok)) {
-    return(list(estimate = NA_real_, method = NA_character_))
-  }
-
-  w <- suppressWarnings(as.numeric(weight))
-  weighted_ok <- ok & !is.na(w) & w > 0
-
-  if (sum(weighted_ok) / sum(ok) >= 0.90) {
-    return(list(
-      estimate = sum(w[weighted_ok] * x[weighted_ok]) / sum(w[weighted_ok]),
-      method = "weighted"
-    ))
-  }
-
-  list(
-    estimate = mean(x[ok]),
-    method = "unweighted_weight_unavailable"
-  )
-}
-
-weighted_quantile <- function(x, weight, probs = 0.5) {
-  ok <- !is.na(x)
-  if (!any(ok)) {
-    return(NA_real_)
-  }
-
-  w <- suppressWarnings(as.numeric(weight))
-  weighted_ok <- ok & !is.na(w) & w > 0
-
-  if (sum(weighted_ok) / sum(ok) < 0.90) {
-    return(as.numeric(quantile(x[ok], probs = probs, names = FALSE, type = 1)))
-  }
-
-  x <- x[weighted_ok]
-  w <- w[weighted_ok]
-  ord <- order(x)
-  x <- x[ord]
-  w <- w[ord]
-  cum_w <- cumsum(w) / sum(w)
-  x[which(cum_w >= probs)[1L]]
 }
 
 nyts <- as.data.table(readRDS(final_data_file))
@@ -116,71 +73,71 @@ trend <- rbindlist(lapply(seq_len(nrow(frequency_lookup)), function(i) {
     available <- !is.na(days)
 
     if (!any(available)) {
-      return(data.table(
-        nyts_survey_year = year_i,
-        product_id = product_id_i,
-        product = product_i,
-        n_available = 0L,
-        n_current_users = 0L,
-        prevalence_current = NA_real_,
-        prevalence_current_pct = NA_real_,
-        mean_days_all = NA_real_,
-        mean_days_users = NA_real_,
-        median_days_users = NA_real_,
-        daily_share_users = NA_real_,
-        daily_share_users_pct = NA_real_,
-        high_frequency_share_users = NA_real_,
-        high_frequency_share_users_pct = NA_real_,
-        estimation_method_all = NA_character_,
-        estimation_method_users = NA_character_
-      ))
+      empty <- empty_survey_result()
+      return(as.data.table(c(
+        list(
+          nyts_survey_year = year_i,
+          product_id = product_id_i,
+          product = product_i,
+          n_available = 0L,
+          n_current_users = 0L
+        ),
+        survey_result_columns(empty, "prevalence_current", pct = TRUE),
+        survey_result_columns(empty, "mean_days_all"),
+        survey_result_columns(empty, "mean_days_users"),
+        survey_result_columns(empty, "median_days_users"),
+        survey_result_columns(empty, "daily_share_users", pct = TRUE),
+        survey_result_columns(empty, "high_frequency_share_users", pct = TRUE)
+      )))
     }
 
+    dt_available <- dt[available]
     days_available <- days[available]
-    weight_available <- dt$design__weight[available]
     current <- as.numeric(days_available > 0)
     current_users <- days_available > 0
 
-    prevalence <- weighted_mean_numeric(current, weight_available)
-    mean_all <- weighted_mean_numeric(days_available, weight_available)
+    prevalence <- survey_mean_result(dt_available, current, binary = TRUE)
+    mean_all <- survey_mean_result(dt_available, days_available)
 
     if (any(current_users)) {
+      dt_users <- dt_available[current_users]
       days_users <- days_available[current_users]
-      weight_users <- weight_available[current_users]
-      mean_users <- weighted_mean_numeric(days_users, weight_users)
-      median_users <- weighted_quantile(days_users, weight_users, probs = 0.5)
-      daily_users <- weighted_mean_numeric(as.numeric(days_users == 30), weight_users)
-      high_frequency_users <- weighted_mean_numeric(as.numeric(days_users >= 20), weight_users)
+      mean_users <- survey_mean_result(dt_users, days_users)
+      median_users <- survey_quantile_result(dt_users, days_users, probs = 0.5)
+      daily_users <- survey_mean_result(dt_users, as.numeric(days_users == 30), binary = TRUE)
+      high_frequency_users <- survey_mean_result(dt_users, as.numeric(days_users >= 20), binary = TRUE)
     } else {
-      mean_users <- list(estimate = NA_real_, method = NA_character_)
-      median_users <- NA_real_
-      daily_users <- list(estimate = NA_real_, method = NA_character_)
-      high_frequency_users <- list(estimate = NA_real_, method = NA_character_)
+      mean_users <- empty_survey_result()
+      median_users <- empty_survey_result()
+      daily_users <- empty_survey_result()
+      high_frequency_users <- empty_survey_result()
     }
 
-    data.table(
-      nyts_survey_year = year_i,
-      product_id = product_id_i,
-      product = product_i,
-      n_available = sum(available),
-      n_current_users = sum(current_users),
-      prevalence_current = prevalence$estimate,
-      prevalence_current_pct = 100 * prevalence$estimate,
-      mean_days_all = mean_all$estimate,
-      mean_days_users = mean_users$estimate,
-      median_days_users = median_users,
-      daily_share_users = daily_users$estimate,
-      daily_share_users_pct = 100 * daily_users$estimate,
-      high_frequency_share_users = high_frequency_users$estimate,
-      high_frequency_share_users_pct = 100 * high_frequency_users$estimate,
-      estimation_method_all = mean_all$method,
-      estimation_method_users = mean_users$method
-    )
-  }))
-}))
+    as.data.table(c(
+      list(
+        nyts_survey_year = year_i,
+        product_id = product_id_i,
+        product = product_i,
+        n_available = sum(available),
+        n_current_users = sum(current_users)
+      ),
+      survey_result_columns(prevalence, "prevalence_current", pct = TRUE),
+      survey_result_columns(mean_all, "mean_days_all"),
+      survey_result_columns(mean_users, "mean_days_users"),
+      survey_result_columns(median_users, "median_days_users"),
+      survey_result_columns(daily_users, "daily_share_users", pct = TRUE),
+      survey_result_columns(high_frequency_users, "high_frequency_share_users", pct = TRUE),
+      list(
+        estimation_method_all = mean_all$estimation_method,
+        estimation_method_users = mean_users$estimation_method
+      )
+    ))
+  }), fill = TRUE)
+}), fill = TRUE)
 
 setorder(trend, product, nyts_survey_year)
 trend[, product := factor(product, levels = unique(product[order(product_id)]))]
+trend[, methodological_era := nyts_methodological_era(nyts_survey_year)]
 
 plot_dt <- trend[n_available > 0]
 latest_year <- max(plot_dt$nyts_survey_year, na.rm = TRUE)
@@ -188,24 +145,31 @@ latest_dt <- plot_dt[nyts_survey_year == latest_year]
 
 trend_file <- file.path(output_dir, "nyts_frequency_intensity_trends.csv")
 latest_file <- file.path(output_dir, sprintf("nyts_frequency_intensity_%s.csv", latest_year))
+assert_no_unweighted_estimation(trend)
 fwrite(trend, trend_file)
 fwrite(latest_dt[order(-mean_days_all)], latest_file)
 
-burden_plot <- ggplot(
+use_days_plot <- ggplot(
   plot_dt,
   aes(x = nyts_survey_year, y = mean_days_all, group = product)
 ) +
   geom_line(linewidth = 0.7, color = "#2C6E7F") +
   geom_point(size = 1.5, color = "#2C6E7F") +
+  nyts_method_break_layers(plot_dt$nyts_survey_year) +
   facet_wrap(~ product, scales = "free_y", ncol = 3) +
   scale_x_continuous(breaks = sort(unique(plot_dt$nyts_survey_year))) +
   expand_limits(y = 0) +
   labs(
-    title = "Population-Level Product Use Burden",
+    title = "Mean Product Use-Days per Respondent",
     subtitle = "Mean estimated days of use in the past 30 days among all respondents",
     x = "Survey year",
     y = "Mean days, all respondents",
-    caption = paste0("Source: harmonized NYTS repeated cross-section, ", year_caption, ".")
+    caption = paste0(
+      "Source: harmonized NYTS repeated cross-section, ",
+      year_caption,
+      ".\n",
+      nyts_method_break_caption()
+    )
   ) +
   theme_minimal(base_size = 11) +
   theme(
@@ -223,6 +187,7 @@ intensity_plot <- ggplot(
   geom_point(aes(y = mean_days_users, color = "Mean"), size = 1.4) +
   geom_line(aes(y = median_days_users, color = "Median"), linewidth = 0.7) +
   geom_point(aes(y = median_days_users, color = "Median"), size = 1.4) +
+  nyts_method_break_layers(plot_dt$nyts_survey_year) +
   facet_wrap(~ product, scales = "free_y", ncol = 3) +
   scale_x_continuous(breaks = sort(unique(plot_dt$nyts_survey_year))) +
   scale_color_manual(values = c("Mean" = "#2C6E7F", "Median" = "#9C5A2E")) +
@@ -233,7 +198,12 @@ intensity_plot <- ggplot(
     x = "Survey year",
     y = "Days among current users",
     color = "Statistic",
-    caption = paste0("Source: harmonized NYTS repeated cross-section, ", year_caption, ".")
+    caption = paste0(
+      "Source: harmonized NYTS repeated cross-section, ",
+      year_caption,
+      ".\n",
+      nyts_method_break_caption()
+    )
   ) +
   theme_minimal(base_size = 11) +
   theme(
@@ -265,6 +235,7 @@ share_plot <- ggplot(
 ) +
   geom_line(linewidth = 0.7) +
   geom_point(size = 1.4) +
+  nyts_method_break_layers(share_dt$nyts_survey_year) +
   facet_wrap(~ product, scales = "free_y", ncol = 3) +
   scale_x_continuous(breaks = sort(unique(share_dt$nyts_survey_year))) +
   scale_y_continuous(labels = label_percent(scale = 1, accuracy = 1)) +
@@ -276,7 +247,12 @@ share_plot <- ggplot(
     x = "Survey year",
     y = "Current users (%)",
     color = "Frequency",
-    caption = paste0("Source: harmonized NYTS repeated cross-section, ", year_caption, ".")
+    caption = paste0(
+      "Source: harmonized NYTS repeated cross-section, ",
+      year_caption,
+      ".\n",
+      nyts_method_break_caption()
+    )
   ) +
   theme_minimal(base_size = 11) +
   theme(
@@ -316,11 +292,17 @@ scatter_plot <- ggplot(
   )
 
 ggsave(
-  file.path(output_dir, "nyts_frequency_burden_mean_days_all_faceted.png"),
-  burden_plot,
+  file.path(output_dir, "nyts_frequency_use_days_all_faceted.png"),
+  use_days_plot,
   width = 12,
   height = 10,
   dpi = 300
+)
+# Keep the former filename usable for previously exported documents, with the
+# corrected use-days title. New documentation links to the use-days filename.
+ggsave(
+  file.path(output_dir, "nyts_frequency_burden_mean_days_all_faceted.png"),
+  use_days_plot, width = 12, height = 10, dpi = 300
 )
 ggsave(
   file.path(output_dir, "nyts_frequency_intensity_users_mean_median_faceted.png"),

@@ -15,6 +15,7 @@ source("~/Dropbox/RFn/tonames.R")
 # ------------------------------------------------------------------------------
 
 root_dir <- getwd()
+source(file.path(root_dir, "survey-design-utils.r"))
 final_data_files <- list.files(
   file.path(root_dir, "data", "final"),
   pattern = "^nyts_[0-9]{4}_[0-9]{4}_crosssection\\.rds$",
@@ -83,22 +84,6 @@ pretty_product <- function(x) {
   x
 }
 
-weighted_mean_binary <- function(indicator, weight) {
-  ok <- !is.na(indicator)
-  if (!any(ok)) {
-    return(NA_real_)
-  }
-
-  w <- suppressWarnings(as.numeric(weight))
-  weighted_ok <- ok & !is.na(w) & w > 0
-
-  if (sum(weighted_ok) / sum(ok) >= 0.90) {
-    return(sum(w[weighted_ok] * indicator[weighted_ok]) / sum(w[weighted_ok]))
-  }
-
-  mean(indicator[ok])
-}
-
 nyts <- as.data.table(readRDS(final_data_file))
 year_caption <- paste(range(nyts$nyts_survey_year), collapse = "-")
 harmonized_log <- fread(file.path(
@@ -115,6 +100,10 @@ product_cols <- setdiff(
   product_cols,
   grep("^synthetic__any_", product_cols, value = TRUE)
 )
+product_cols <- setdiff(
+  product_cols,
+  grep("^synthetic__fda_cdc_", product_cols, value = TRUE)
+)
 
 use_cols <- paste0("use__", seq_along(product_cols))
 product_lookup <- data.table(
@@ -127,7 +116,9 @@ use_dt <- nyts[,
   .(
     nyts_case_id,
     nyts_survey_year,
-    design__weight
+    design__weight,
+    design__psu,
+    design__stratum
   )
 ]
 
@@ -176,19 +167,22 @@ count_trends <- rbindlist(lapply(
       c("0 products", "1 product", "2 products", "3+ products"),
       function(cat_i) {
         indicator <- as.numeric(category == cat_i)
-        data.table(
-          nyts_survey_year = year_i,
-          multiuse_category = cat_i,
-          prevalence = weighted_mean_binary(indicator, dt$design__weight),
-          prevalence_pct = 100 *
-            weighted_mean_binary(indicator, dt$design__weight),
-          n_products_available = length(available_cols),
-          n_respondents = nrow(dt)
-        )
+        result <- survey_mean_result(dt, indicator, binary = TRUE)
+        as.data.table(c(
+          list(
+            nyts_survey_year = year_i,
+            multiuse_category = cat_i
+          ),
+          survey_result_columns(result, "prevalence", pct = TRUE),
+          list(
+            n_products_available = length(available_cols),
+            n_respondents = nrow(dt)
+          )
+        ))
       }
-    ))
+    ), fill = TRUE)
   }
-))
+), fill = TRUE)
 
 setorder(count_trends, nyts_survey_year, multiuse_category)
 count_trends[,
@@ -197,6 +191,7 @@ count_trends[,
     levels = c("0 products", "1 product", "2 products", "3+ products")
   )
 ]
+count_trends[, methodological_era := nyts_methodological_era(nyts_survey_year)]
 
 academic_count_col <- "academic__mutually_cautious_product_count__past_30_day"
 academic_available_col <- "academic__mutually_cautious_product_families_available__past_30_day"
@@ -222,19 +217,22 @@ if (all(c(academic_count_col, academic_available_col) %in% names(nyts))) {
         c("0 product families", "1 product family", "2 product families", "3+ product families"),
         function(cat_i) {
           indicator <- as.numeric(category == cat_i)
-          data.table(
-            nyts_survey_year = year_i,
-            academic_count_category = cat_i,
-            prevalence = weighted_mean_binary(indicator, dt$design__weight),
-            prevalence_pct = 100 *
-              weighted_mean_binary(indicator, dt$design__weight),
-            n_product_families_available = unique(dt[[academic_available_col]])[1L],
-            n_respondents = nrow(dt)
-          )
+          result <- survey_mean_result(dt, indicator, binary = TRUE)
+          as.data.table(c(
+            list(
+              nyts_survey_year = year_i,
+              academic_count_category = cat_i
+            ),
+            survey_result_columns(result, "prevalence", pct = TRUE),
+            list(
+              n_product_families_available = unique(dt[[academic_available_col]])[1L],
+              n_respondents = nrow(dt)
+            )
+          ))
         }
-      ))
+      ), fill = TRUE)
     }
-  ))
+  ), fill = TRUE)
 
   setorder(academic_count_trends, nyts_survey_year, academic_count_category)
   academic_count_trends[
@@ -249,6 +247,10 @@ if (all(c(academic_count_col, academic_available_col) %in% names(nyts))) {
       )
     )
   ]
+  academic_count_trends[
+    ,
+    methodological_era := nyts_methodological_era(nyts_survey_year)
+  ]
 } else {
   academic_count_trends <- data.table()
 }
@@ -257,16 +259,34 @@ derived_indicator_lookup <- data.table(
   column_name = c(
     "academic__oral_family_current_use__past_30_day",
     "academic__other_oral_nicotine_current_use__past_30_day",
+    "academic__any_tobacco_containing_product_current_use__past_30_day",
+    "academic__any_combusted_tobacco_product_current_use__past_30_day",
+    "academic__any_noncombusted_tobacco_product_current_use__past_30_day",
+    "academic__any_non_tobacco_confirmed_nicotine_product_current_use__past_30_day",
+    "academic__any_non_tobacco_product_current_use__past_30_day",
+    "academic__any_content_indeterminate_oral_nicotine_product_current_use__past_30_day",
+    "academic__any_oral_product_current_use__past_30_day",
+    "academic__any_inhaled_noncombusted_aerosol_product_current_use__past_30_day",
     "synthetic__any_tobacco_product_current_use__past_30_day",
     "synthetic__any_non_tobacco_nicotine_product_current_use__past_30_day",
-    "synthetic__any_fda_cdc_tobacco_product_current_use__past_30_day"
+    "synthetic__any_fda_cdc_tobacco_product_current_use__past_30_day",
+    "synthetic__fda_cdc_multiple_product_current_use__past_30_day"
   ),
   indicator = c(
     "Oral product family",
     "Other oral nicotine residual",
-    "Any tobacco product",
-    "Any non-tobacco nicotine product",
-    "Any FDA/CDC tobacco product"
+    "Any tobacco-containing product",
+    "Any combusted tobacco product",
+    "Any noncombusted tobacco product",
+    "Any confirmed non-tobacco nicotine product",
+    "Any non-tobacco product",
+    "Any content-indeterminate oral nicotine product",
+    "Any oral product",
+    "Any inhaled noncombusted aerosol product",
+    "Any tobacco-containing product (legacy alias)",
+    "Any non-tobacco nicotine or indeterminate oral nicotine product",
+    "Any FDA/CDC tobacco product",
+    "Multiple FDA/CDC tobacco products"
   )
 )
 derived_indicator_lookup <- derived_indicator_lookup[column_name %in% names(nyts)]
@@ -286,18 +306,25 @@ derived_current_trends <- rbindlist(lapply(
       }
 
       indicator <- as.numeric(value == "yes")
-      data.table(
-        nyts_survey_year = year_i,
-        column_name = col,
-        indicator = label,
-        prevalence = weighted_mean_binary(indicator, dt$design__weight),
-        prevalence_pct = 100 *
-          weighted_mean_binary(indicator, dt$design__weight),
-        n_respondents = nrow(dt)
-      )
-    }))
+      result <- survey_mean_result(dt, indicator, binary = TRUE)
+      as.data.table(c(
+        list(
+          nyts_survey_year = year_i,
+          column_name = col,
+          indicator = label
+        ),
+        survey_result_columns(result, "prevalence", pct = TRUE),
+        list(n_respondents = nrow(dt))
+      ))
+    }), fill = TRUE)
   }
-))
+), fill = TRUE)
+if (nrow(derived_current_trends) > 0L) {
+  derived_current_trends[
+    ,
+    methodological_era := nyts_methodological_era(nyts_survey_year)
+  ]
+}
 
 pair_index <- combn(seq_along(use_cols), 2, simplify = FALSE)
 pair_trends <- rbindlist(lapply(pair_index, function(idx) {
@@ -318,29 +345,34 @@ pair_trends <- rbindlist(lapply(pair_index, function(idx) {
     both <- fifelse(dt[[col_a]] == 1 & dt[[col_b]] == 1, 1, 0)
     any_pair <- fifelse(dt[[col_a]] == 1 | dt[[col_b]] == 1, 1, 0)
     pair_users <- any_pair == 1
+    pair_users[is.na(pair_users)] <- FALSE
+    both_result <- survey_mean_result(dt, both, binary = TRUE)
+    overlap_result <- if (any(pair_users, na.rm = TRUE)) {
+      survey_mean_result(dt[pair_users], both[pair_users], binary = TRUE)
+    } else {
+      empty_survey_result()
+    }
 
-    data.table(
-      nyts_survey_year = year_i,
-      product_a = prod_a,
-      product_b = prod_b,
-      pair = pair_name,
-      co_use_prevalence = weighted_mean_binary(both, dt$design__weight),
-      co_use_prevalence_pct = 100 *
-        weighted_mean_binary(both, dt$design__weight),
-      pair_user_overlap = weighted_mean_binary(
-        both[pair_users],
-        dt$design__weight[pair_users]
+    as.data.table(c(
+      list(
+        nyts_survey_year = year_i,
+        product_a = prod_a,
+        product_b = prod_b,
+        pair = pair_name
       ),
-      pair_user_overlap_pct = 100 *
-        weighted_mean_binary(both[pair_users], dt$design__weight[pair_users]),
-      n_both = sum(both == 1, na.rm = TRUE),
-      n_any_pair = sum(any_pair == 1, na.rm = TRUE),
-      n_respondents = nrow(dt)
-    )
-  }))
-}))
+      survey_result_columns(both_result, "co_use_prevalence", pct = TRUE),
+      survey_result_columns(overlap_result, "pair_user_overlap", pct = TRUE),
+      list(
+        n_both = sum(both == 1, na.rm = TRUE),
+        n_any_pair = sum(any_pair == 1, na.rm = TRUE),
+        n_respondents = nrow(dt)
+      )
+    ))
+  }), fill = TRUE)
+}), fill = TRUE)
 
 setorder(pair_trends, pair, nyts_survey_year)
+pair_trends[, methodological_era := nyts_methodological_era(nyts_survey_year)]
 
 latest_year <- max(pair_trends$nyts_survey_year, na.rm = TRUE)
 latest_pairs <- pair_trends[
@@ -358,6 +390,11 @@ latest_pairs <- pair_trends[
 
 top_pairs <- latest_pairs[co_use_prevalence_pct > 0][1:min(.N, 12), pair]
 top_pair_trends <- pair_trends[pair %in% top_pairs]
+
+assert_no_unweighted_estimation(count_trends)
+assert_no_unweighted_estimation(academic_count_trends)
+assert_no_unweighted_estimation(derived_current_trends)
+assert_no_unweighted_estimation(pair_trends)
 
 fwrite(count_trends, file.path(output_dir, "nyts_multiuse_count_trends.csv"))
 if (nrow(academic_count_trends) > 0L) {
@@ -389,6 +426,7 @@ count_plot <- ggplot(
 ) +
   geom_line(linewidth = 0.9) +
   geom_point(size = 1.5) +
+  nyts_method_break_layers(count_trends$nyts_survey_year) +
   scale_x_continuous(breaks = sort(unique(count_trends$nyts_survey_year))) +
   scale_y_continuous(labels = label_percent(scale = 1, accuracy = 0.1)) +
   labs(
@@ -397,7 +435,12 @@ count_plot <- ggplot(
     x = "Survey year",
     y = "Respondents (%)",
     color = "Current use",
-    caption = paste0("Source: harmonized NYTS repeated cross-section, ", year_caption, ". Product availability varies by year.")
+    caption = paste0(
+      "Source: harmonized NYTS repeated cross-section, ",
+      year_caption,
+      ". Product availability varies by year.\n",
+      nyts_method_break_caption()
+    )
   ) +
   theme_minimal(base_size = 11) +
   theme(
@@ -419,6 +462,7 @@ if (nrow(academic_count_trends) > 0L) {
   ) +
     geom_line(linewidth = 0.9) +
     geom_point(size = 1.5) +
+    nyts_method_break_layers(academic_count_trends$nyts_survey_year) +
     scale_x_continuous(breaks = sort(unique(academic_count_trends$nyts_survey_year))) +
     scale_y_continuous(labels = label_percent(scale = 1, accuracy = 0.1)) +
     labs(
@@ -427,7 +471,12 @@ if (nrow(academic_count_trends) > 0L) {
       x = "Survey year",
       y = "Respondents (%)",
       color = "Current use",
-      caption = paste0("Source: harmonized NYTS repeated cross-section, ", year_caption, ". Oral products contribute at most one product-family count.")
+      caption = paste0(
+        "Source: harmonized NYTS repeated cross-section, ",
+        year_caption,
+        ". Oral products contribute at most one product-family count.\n",
+        nyts_method_break_caption()
+      )
     ) +
     theme_minimal(base_size = 11) +
     theme(
@@ -450,6 +499,7 @@ if (nrow(derived_current_trends) > 0L) {
   ) +
     geom_line(linewidth = 0.9) +
     geom_point(size = 1.5) +
+    nyts_method_break_layers(derived_current_trends$nyts_survey_year) +
     scale_x_continuous(breaks = sort(unique(derived_current_trends$nyts_survey_year))) +
     scale_y_continuous(labels = label_percent(scale = 1, accuracy = 0.1)) +
     labs(
@@ -458,7 +508,12 @@ if (nrow(derived_current_trends) > 0L) {
       x = "Survey year",
       y = "Respondents (%)",
       color = "Indicator",
-      caption = paste0("Source: harmonized NYTS repeated cross-section, ", year_caption, ". Indicator availability varies by survey year.")
+      caption = paste0(
+        "Source: harmonized NYTS repeated cross-section, ",
+        year_caption,
+        ". Indicator availability varies by survey year.\n",
+        nyts_method_break_caption()
+      )
     ) +
     theme_minimal(base_size = 11) +
     theme(
@@ -480,6 +535,7 @@ pair_trend_plot <- ggplot(
 ) +
   geom_line(linewidth = 0.8) +
   geom_point(size = 1.4) +
+  nyts_method_break_layers(top_pair_trends$nyts_survey_year) +
   scale_x_continuous(breaks = sort(unique(top_pair_trends$nyts_survey_year))) +
   scale_y_continuous(labels = label_percent(scale = 1, accuracy = 0.1)) +
   labs(
@@ -492,7 +548,12 @@ pair_trend_plot <- ggplot(
     x = "Survey year",
     y = "Co-use prevalence (%)",
     color = "Product pair",
-    caption = paste0("Source: harmonized NYTS repeated cross-section, ", year_caption, ".")
+    caption = paste0(
+      "Source: harmonized NYTS repeated cross-section, ",
+      year_caption,
+      ".\n",
+      nyts_method_break_caption()
+    )
   ) +
   theme_minimal(base_size = 11) +
   theme(

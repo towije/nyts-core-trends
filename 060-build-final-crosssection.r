@@ -15,7 +15,9 @@ root_dir <- getwd()
 metadata_dir <- file.path(root_dir, "metadata")
 intermediate_dir <- file.path(root_dir, "data", "intermediate")
 final_dir <- file.path(root_dir, "data", "final")
+output_dir <- file.path(root_dir, "figures")
 dir.create(final_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
 
 crosswalk_version <- "v0.1.0"
 
@@ -179,6 +181,15 @@ build_any_current_from_flags <- function(dt, component_cols) {
   }
 
   out
+}
+
+build_category_current_from_flags <- function(dt, component_cols) {
+  cols <- component_cols[component_cols %in% names(dt)]
+  if (length(cols) == 0L) {
+    return(rep(NA_character_, nrow(dt)))
+  }
+
+  build_any_current_from_flags(dt, cols)
 }
 
 harmonized_files <- list.files(
@@ -354,25 +365,184 @@ product_current_flag_cols <- setNames(
   paste0("synthetic__", all_product_names, "_current_use__past_30_day"),
   all_product_names
 )
-fda_cdc_tobacco_product_cols <- product_current_flag_cols[
-  intersect(
-    c(
-      "e_cigarette",
-      "nicotine_pouch",
-      "cigarette",
-      "cigar",
-      "smokeless",
-      "snus",
-      "dissolvable",
-      "heated_tobacco",
-      "hookah",
-      "oral_nicotine",
-      "pipe",
-      "bidis"
-    ),
-    names(product_current_flag_cols)
+
+scientific_product_taxonomy <- data.table(
+  product_id = c(
+    "cigarette",
+    "cigar",
+    "smokeless",
+    "snus",
+    "dissolvable",
+    "heated_tobacco",
+    "hookah",
+    "pipe",
+    "bidis",
+    "nicotine_pouch",
+    "e_cigarette",
+    "oral_nicotine"
+  ),
+  product_label = c(
+    "Cigarettes",
+    "Cigars",
+    "Smokeless tobacco",
+    "Snus",
+    "Dissolvable tobacco products",
+    "Heated tobacco products",
+    "Hookah or waterpipe tobacco",
+    "Pipe tobacco",
+    "Bidis",
+    "Nicotine pouches",
+    "E-cigarettes",
+    "Other oral nicotine products"
+  ),
+  tobacco_content = c(
+    rep("tobacco_containing", 9L),
+    "non_tobacco",
+    "non_tobacco",
+    "indeterminate_or_mixed"
+  ),
+  nicotine_content = c(
+    rep("tobacco_nicotine_expected", 9L),
+    "questionnaire_confirmed_nicotine",
+    "not_confirmed_by_product_current_use_item",
+    "questionnaire_nicotine_wording_but_content_heterogeneous"
+  ),
+  delivery_route = c(
+    "inhaled",
+    "inhaled",
+    "oral",
+    "oral",
+    "oral",
+    "inhaled_aerosol",
+    "inhaled",
+    "inhaled",
+    "inhaled",
+    "oral",
+    "inhaled_aerosol",
+    "oral"
+  ),
+  combustion_status = c(
+    "combusted",
+    "combusted",
+    "noncombusted",
+    "noncombusted",
+    "noncombusted",
+    "heated_noncombusted",
+    "combusted",
+    "combusted",
+    "combusted",
+    "noncombusted",
+    "electronic_aerosol_noncombusted",
+    "noncombusted_content_indeterminate"
+  ),
+  scientific_product_family = c(
+    "combusted_tobacco",
+    "combusted_tobacco",
+    "oral_tobacco",
+    "oral_tobacco",
+    "oral_tobacco",
+    "heated_tobacco",
+    "combusted_tobacco",
+    "combusted_tobacco",
+    "combusted_tobacco",
+    "non_tobacco_oral_nicotine",
+    "non_tobacco_electronic_aerosol",
+    "oral_nicotine_indeterminate"
+  ),
+  fda_cdc_surveillance_category = c(
+    "cigarette",
+    "cigar",
+    "smokeless_tobacco",
+    "smokeless_tobacco",
+    "other_oral_nicotine",
+    "heated_tobacco",
+    "hookah",
+    "pipe",
+    "bidis",
+    "nicotine_pouch",
+    "e_cigarette",
+    "other_oral_nicotine"
+  ),
+  scientific_note = c(
+    "Tobacco-containing combusted inhaled product.",
+    "Tobacco-containing combusted inhaled product.",
+    "Tobacco-containing noncombusted oral product.",
+    "Tobacco-containing noncombusted oral product, retained separately but grouped with smokeless tobacco in FDA/CDC surveillance counts.",
+    "Tobacco-containing noncombusted oral product; grouped with other oral nicotine products only for FDA/CDC surveillance replication.",
+    "Tobacco-containing heated aerosol product; not classified as combusted in the scientific taxonomy.",
+    "Tobacco-containing combusted inhaled product as worded in NYTS.",
+    "Tobacco-containing combusted inhaled product as worded in NYTS.",
+    "Tobacco-containing combusted inhaled product.",
+    "Non-tobacco oral nicotine product by questionnaire wording.",
+    "Non-tobacco electronic aerosol product; current-use item does not by itself confirm nicotine-containing e-liquid.",
+    "Questionnaire-defined oral nicotine construct; content/examples can be heterogeneous, so tobacco content is treated as indeterminate."
   )
+)
+scientific_product_taxonomy <- scientific_product_taxonomy[
+  product_id %in% names(product_current_flag_cols)
 ]
+
+taxonomy_cols <- function(predicate) {
+  ids <- scientific_product_taxonomy[eval(predicate), product_id]
+  product_current_flag_cols[ids]
+}
+
+scientific_tobacco_cols <- taxonomy_cols(
+  quote(tobacco_content == "tobacco_containing")
+)
+scientific_non_tobacco_confirmed_nicotine_cols <- taxonomy_cols(
+  quote(
+    tobacco_content == "non_tobacco" &
+      nicotine_content == "questionnaire_confirmed_nicotine"
+  )
+)
+scientific_non_tobacco_product_cols <- taxonomy_cols(
+  quote(tobacco_content == "non_tobacco")
+)
+scientific_content_indeterminate_cols <- taxonomy_cols(
+  quote(tobacco_content == "indeterminate_or_mixed")
+)
+scientific_combusted_tobacco_cols <- taxonomy_cols(
+  quote(
+    tobacco_content == "tobacco_containing" &
+      combustion_status == "combusted"
+  )
+)
+scientific_noncombusted_tobacco_cols <- taxonomy_cols(
+  quote(
+    tobacco_content == "tobacco_containing" &
+      combustion_status != "combusted"
+  )
+)
+scientific_oral_product_cols <- taxonomy_cols(
+  quote(delivery_route == "oral")
+)
+scientific_inhaled_aerosol_noncombusted_cols <- taxonomy_cols(
+  quote(delivery_route == "inhaled_aerosol" & combustion_status != "combusted")
+)
+
+fda_cdc_category_component_products <- list(
+  e_cigarette = "e_cigarette",
+  nicotine_pouch = "nicotine_pouch",
+  cigarette = "cigarette",
+  cigar = "cigar",
+  smokeless_tobacco = c("smokeless", "snus"),
+  other_oral_nicotine = c("oral_nicotine", "dissolvable"),
+  heated_tobacco = "heated_tobacco",
+  hookah = "hookah",
+  pipe = "pipe",
+  bidis = "bidis"
+)
+fda_cdc_category_cols <- c(
+  e_cigarette = product_current_flag_cols[["e_cigarette"]],
+  nicotine_pouch = product_current_flag_cols[["nicotine_pouch"]],
+  cigarette = product_current_flag_cols[["cigarette"]],
+  cigar = product_current_flag_cols[["cigar"]],
+  heated_tobacco = product_current_flag_cols[["heated_tobacco"]],
+  hookah = product_current_flag_cols[["hookah"]],
+  pipe = product_current_flag_cols[["pipe"]],
+  bidis = product_current_flag_cols[["bidis"]]
+)
 
 nyts[
   ,
@@ -382,20 +552,159 @@ nyts[
 
 nyts[
   ,
+  academic__any_tobacco_containing_product_current_use__past_30_day :=
+    build_any_current_from_flags(.SD, scientific_tobacco_cols)
+]
+
+nyts[
+  ,
+  academic__any_combusted_tobacco_product_current_use__past_30_day :=
+    build_any_current_from_flags(.SD, scientific_combusted_tobacco_cols)
+]
+
+nyts[
+  ,
+  academic__any_noncombusted_tobacco_product_current_use__past_30_day :=
+    build_any_current_from_flags(.SD, scientific_noncombusted_tobacco_cols)
+]
+
+nyts[
+  ,
+  academic__any_non_tobacco_confirmed_nicotine_product_current_use__past_30_day :=
+    build_any_current_from_flags(.SD, scientific_non_tobacco_confirmed_nicotine_cols)
+]
+
+nyts[
+  ,
+  academic__any_non_tobacco_product_current_use__past_30_day :=
+    build_any_current_from_flags(.SD, scientific_non_tobacco_product_cols)
+]
+
+nyts[
+  ,
+  academic__any_content_indeterminate_oral_nicotine_product_current_use__past_30_day :=
+    build_any_current_from_flags(.SD, scientific_content_indeterminate_cols)
+]
+
+nyts[
+  ,
+  academic__any_oral_product_current_use__past_30_day :=
+    build_any_current_from_flags(.SD, scientific_oral_product_cols)
+]
+
+nyts[
+  ,
+  academic__any_inhaled_noncombusted_aerosol_product_current_use__past_30_day :=
+    build_any_current_from_flags(.SD, scientific_inhaled_aerosol_noncombusted_cols)
+]
+
+nyts[
+  ,
   synthetic__any_tobacco_product_current_use__past_30_day :=
-    build_any_current_from_flags(.SD, product_current_flag_cols[names(product_current_flag_cols) %in% names(tobacco_product_cols)])
+    academic__any_tobacco_containing_product_current_use__past_30_day
 ]
 
 nyts[
   ,
   synthetic__any_non_tobacco_nicotine_product_current_use__past_30_day :=
-    build_any_current_from_flags(.SD, product_current_flag_cols[names(product_current_flag_cols) %in% names(non_tobacco_nicotine_cols)])
+    build_any_current_from_flags(
+      .SD,
+      c(
+        scientific_non_tobacco_confirmed_nicotine_cols,
+        scientific_content_indeterminate_cols
+      )
+    )
 ]
 
 nyts[
   ,
   synthetic__any_fda_cdc_tobacco_product_current_use__past_30_day :=
-    build_any_current_from_flags(.SD, fda_cdc_tobacco_product_cols)
+    NA_character_
+]
+
+nyts[
+  ,
+  synthetic__fda_cdc_smokeless_tobacco_current_use__past_30_day :=
+    build_category_current_from_flags(
+      .SD,
+      product_current_flag_cols[
+        fda_cdc_category_component_products[["smokeless_tobacco"]]
+      ]
+    )
+]
+nyts[
+  ,
+  synthetic__fda_cdc_other_oral_nicotine_current_use__past_30_day :=
+    build_category_current_from_flags(
+      .SD,
+      product_current_flag_cols[
+        fda_cdc_category_component_products[["other_oral_nicotine"]]
+      ]
+    )
+]
+
+fda_cdc_category_cols <- c(
+  fda_cdc_category_cols,
+  smokeless_tobacco = "synthetic__fda_cdc_smokeless_tobacco_current_use__past_30_day",
+  other_oral_nicotine = "synthetic__fda_cdc_other_oral_nicotine_current_use__past_30_day"
+)
+fda_cdc_category_cols <- fda_cdc_category_cols[!is.na(fda_cdc_category_cols)]
+fda_cdc_category_cols <- fda_cdc_category_cols[
+  c(
+    "e_cigarette",
+    "nicotine_pouch",
+    "cigarette",
+    "cigar",
+    "smokeless_tobacco",
+    "other_oral_nicotine",
+    "heated_tobacco",
+    "hookah",
+    "pipe",
+    "bidis"
+  )
+]
+
+nyts[, synthetic__fda_cdc_product_count__past_30_day := NA_integer_]
+nyts[, synthetic__fda_cdc_products_available__past_30_day := NA_integer_]
+for (year_i in sort(unique(nyts$nyts_survey_year))) {
+  rows <- nyts$nyts_survey_year == year_i
+  available_categories <- fda_cdc_category_cols[vapply(
+    fda_cdc_category_cols,
+    function(col) col %in% names(nyts) && any(!is.na(nyts[[col]][rows])),
+    logical(1L)
+  )]
+
+  if (length(available_categories) == 0L) {
+    next
+  }
+
+  category_mat <- nyts[
+    rows,
+    lapply(.SD, function(x) as.integer(x == "yes")),
+    .SDcols = unname(available_categories)
+  ]
+  product_count <- rowSums(category_mat)
+
+  nyts[rows, synthetic__fda_cdc_product_count__past_30_day := product_count]
+  nyts[
+    rows,
+    synthetic__fda_cdc_products_available__past_30_day :=
+      length(available_categories)
+  ]
+  nyts[
+    rows,
+    synthetic__any_fda_cdc_tobacco_product_current_use__past_30_day :=
+      yes_no(as.integer(product_count >= 1L))
+  ]
+}
+nyts[
+  ,
+  synthetic__fda_cdc_multiple_product_current_use__past_30_day :=
+    fifelse(
+      is.na(synthetic__fda_cdc_product_count__past_30_day),
+      NA_character_,
+      yes_no(as.integer(synthetic__fda_cdc_product_count__past_30_day >= 2L))
+    )
 ]
 
 nyts[, academic__other_oral_nicotine_current_use__past_30_day := NA_character_]
@@ -530,9 +839,11 @@ csv_written <- tryCatch(
 fwrite(year_summary, file.path(metadata_dir, "nyts_final_year_summary.csv"))
 fwrite(column_dictionary, file.path(metadata_dir, "nyts_final_column_dictionary.csv"))
 fwrite(availability_long, file.path(metadata_dir, "nyts_final_column_year_availability.csv"))
+fwrite(scientific_product_taxonomy, file.path(output_dir, "nyts_scientific_product_taxonomy.csv"))
 
 message("Wrote final RDS: ", output_rds)
 message("Wrote final CSV: ", csv_written)
+message("Wrote scientific product taxonomy: ", file.path(output_dir, "nyts_scientific_product_taxonomy.csv"))
 message("Rows: ", nrow(nyts))
 message("Columns: ", ncol(nyts))
 message("Years: ", paste(range(nyts$nyts_survey_year), collapse = "-"))

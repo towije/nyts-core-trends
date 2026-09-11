@@ -1,0 +1,13 @@
+product_id,product_label,tobacco_content,nicotine_content,delivery_route,combustion_status,scientific_product_family,fda_cdc_surveillance_category,scientific_note
+cigarette,Cigarettes,tobacco_containing,tobacco_nicotine_expected,inhaled,combusted,combusted_tobacco,cigarette,Tobacco-containing combusted inhaled product.
+cigar,Cigars,tobacco_containing,tobacco_nicotine_expected,inhaled,combusted,combusted_tobacco,cigar,Tobacco-containing combusted inhaled product.
+smokeless,Smokeless tobacco,tobacco_containing,tobacco_nicotine_expected,oral,noncombusted,oral_tobacco,smokeless_tobacco,Tobacco-containing noncombusted oral product.
+snus,Snus,tobacco_containing,tobacco_nicotine_expected,oral,noncombusted,oral_tobacco,smokeless_tobacco,"Tobacco-containing noncombusted oral product, retained separately but grouped with smokeless tobacco in FDA/CDC surveillance counts."
+dissolvable,Dissolvable tobacco products,tobacco_containing,tobacco_nicotine_expected,oral,noncombusted,oral_tobacco,other_oral_nicotine,Tobacco-containing noncombusted oral product; grouped with other oral nicotine products only for FDA/CDC surveillance replication.
+heated_tobacco,Heated tobacco products,tobacco_containing,tobacco_nicotine_expected,inhaled_aerosol,heated_noncombusted,heated_tobacco,heated_tobacco,Tobacco-containing heated aerosol product; not classified as combusted in the scientific taxonomy.
+hookah,Hookah or waterpipe tobacco,tobacco_containing,tobacco_nicotine_expected,inhaled,combusted,combusted_tobacco,hookah,Tobacco-containing combusted inhaled product as worded in NYTS.
+pipe,Pipe tobacco,tobacco_containing,tobacco_nicotine_expected,inhaled,combusted,combusted_tobacco,pipe,Tobacco-containing combusted inhaled product as worded in NYTS.
+bidis,Bidis,tobacco_containing,tobacco_nicotine_expected,inhaled,combusted,combusted_tobacco,bidis,Tobacco-containing combusted inhaled product.
+nicotine_pouch,Nicotine pouches,non_tobacco,questionnaire_confirmed_nicotine,oral,noncombusted,non_tobacco_oral_nicotine,nicotine_pouch,Non-tobacco oral nicotine product by questionnaire wording.
+e_cigarette,E-cigarettes,non_tobacco,not_confirmed_by_product_current_use_item,inhaled_aerosol,electronic_aerosol_noncombusted,non_tobacco_electronic_aerosol,e_cigarette,Non-tobacco electronic aerosol product; current-use item does not by itself confirm nicotine-containing e-liquid.
+oral_nicotine,Other oral nicotine products,indeterminate_or_mixed,questionnaire_nicotine_wording_but_content_heterogeneous,oral,noncombusted_content_indeterminate,oral_nicotine_indeterminate,other_oral_nicotine,"Questionnaire-defined oral nicotine construct; content/examples can be heterogeneous, so tobacco content is treated as indeterminate."

@@ -1,0 +1,127 @@
+nyts_survey_year,dimension,subgroup,n_respondents,n_subgroup,n_valid_design,weighted_share_pct,classification_source
+1999,school_level,middle_school,15058,7999,7999,46.0060443810761,data/raw/nyts_1999_raw.rds:QN3 (recovered using source value labels)
+1999,school_level,high_school,15058,6916,6916,53.1037388767173,data/raw/nyts_1999_raw.rds:QN3 (recovered using source value labels)
+1999,school_level,unclassified,15058,143,143,0.890216742206423,data/raw/nyts_1999_raw.rds:QN3 (recovered using source value labels)
+1999,sex,female,15058,7471,7471,49.471316040382,data/raw/nyts_1999_raw.rds:QN2 (recovered using source value labels)
+1999,sex,male,15058,7490,7490,49.9726831958445,data/raw/nyts_1999_raw.rds:QN2 (recovered using source value labels)
+1999,sex,unclassified,15058,97,97,0.556000763773214,data/raw/nyts_1999_raw.rds:QN2 (recovered using source value labels)
+2000,school_level,middle_school,35828,16353,16353,46.0169492116904,data/raw/nyts_2000_raw.rds:qn3 (recovered using source value labels)
+2000,school_level,high_school,35828,19350,19350,53.6707350573222,data/raw/nyts_2000_raw.rds:qn3 (recovered using source value labels)
+2000,school_level,unclassified,35828,125,125,0.312315730987369,data/raw/nyts_2000_raw.rds:qn3 (recovered using source value labels)
+2000,sex,female,35828,17683,17683,49.626884643357,data/raw/nyts_2000_raw.rds:qn2 (recovered using source value labels)
+2000,sex,male,35828,18122,18122,50.3012814566077,data/raw/nyts_2000_raw.rds:qn2 (recovered using source value labels)
+2000,sex,unclassified,35828,23,23,0.0718339000353787,data/raw/nyts_2000_raw.rds:qn2 (recovered using source value labels)
+2002,school_level,middle_school,26149,12552,12552,45.9287337096647,data/raw/nyts_2002_raw.rds:q3 (recovered using source value labels)
+2002,school_level,high_school,26149,13460,13460,53.6397264513875,data/raw/nyts_2002_raw.rds:q3 (recovered using source value labels)
+2002,school_level,unclassified,26149,137,137,0.431539838947802,data/raw/nyts_2002_raw.rds:q3 (recovered using source value labels)
+2002,sex,female,26149,12991,12991,49.6180299115658,data/raw/nyts_2002_raw.rds:q2 (recovered using source value labels)
+2002,sex,male,26149,13090,13090,50.1317082073988,data/raw/nyts_2002_raw.rds:q2 (recovered using source value labels)
+2002,sex,unclassified,26149,68,68,0.250261881035452,data/raw/nyts_2002_raw.rds:q2 (recovered using source value labels)
+2004,school_level,middle_school,27933,14034,14034,45.6244125670978,data/raw/nyts_2004_raw.rds:QN3 (recovered using source value labels)
+2004,school_level,high_school,27933,13738,13738,53.9227816569125,data/raw/nyts_2004_raw.rds:QN3 (recovered using source value labels)
+2004,school_level,unclassified,27933,161,161,0.452805775990835,data/raw/nyts_2004_raw.rds:QN3 (recovered using source value labels)
+2004,sex,female,27933,13958,13958,50.0514798043571,data/raw/nyts_2004_raw.rds:QN2 (recovered using source value labels)
+2004,sex,male,27933,13769,13769,49.3057000159461,data/raw/nyts_2004_raw.rds:QN2 (recovered using source value labels)
+2004,sex,unclassified,27933,206,206,0.64282017969857,data/raw/nyts_2004_raw.rds:QN2 (recovered using source value labels)
+2006,school_level,middle_school,27038,12401,12401,45.4606513616886,data/raw/nyts_2006_raw.rds:qn3 (recovered using source value labels)
+2006,school_level,high_school,27038,14489,14489,54.0520244070108,data/raw/nyts_2006_raw.rds:qn3 (recovered using source value labels)
+2006,school_level,unclassified,27038,148,148,0.487324231294815,data/raw/nyts_2006_raw.rds:qn3 (recovered using source value labels)
+2006,sex,female,27038,13661,13661,50.6934134008018,data/raw/nyts_2006_raw.rds:qn2 (recovered using source value labels)
+2006,sex,male,27038,13138,13138,48.5095756939734,data/raw/nyts_2006_raw.rds:qn2 (recovered using source value labels)
+2006,sex,unclassified,27038,239,239,0.797010905219069,data/raw/nyts_2006_raw.rds:qn2 (recovered using source value labels)
+2009,school_level,middle_school,22679,10245,10245,43.4671797763678,data/raw/nyts_2009_raw.rds:qn3 (recovered using source value labels)
+2009,school_level,high_school,22679,12346,12346,56.2037977617915,data/raw/nyts_2009_raw.rds:qn3 (recovered using source value labels)
+2009,school_level,unclassified,22679,88,88,0.329022461843031,data/raw/nyts_2009_raw.rds:qn3 (recovered using source value labels)
+2009,sex,female,22679,11349,11349,48.7027600658299,data/raw/nyts_2009_raw.rds:qn2 (recovered using source value labels)
+2009,sex,male,22679,11266,11266,51.0671717858123,data/raw/nyts_2009_raw.rds:qn2 (recovered using source value labels)
+2009,sex,unclassified,22679,64,64,0.230068148359731,data/raw/nyts_2009_raw.rds:qn2 (recovered using source value labels)
+2011,school_level,middle_school,18866,8880,8880,42.5849681121392,data/raw/nyts_2011_raw.rds:qn3 (recovered using source value labels)
+2011,school_level,high_school,18866,9720,9720,55.7455186430258,data/raw/nyts_2011_raw.rds:qn3 (recovered using source value labels)
+2011,school_level,unclassified,18866,266,266,1.6695132448361,data/raw/nyts_2011_raw.rds:qn3 (recovered using source value labels)
+2011,sex,female,18866,9315,9315,48.263843375174,data/raw/nyts_2011_raw.rds:qn2 (recovered using source value labels)
+2011,sex,male,18866,9284,9284,50.1957926211052,data/raw/nyts_2011_raw.rds:qn2 (recovered using source value labels)
+2011,sex,unclassified,18866,267,267,1.54036400372175,data/raw/nyts_2011_raw.rds:qn2 (recovered using source value labels)
+2012,school_level,middle_school,24658,11667,11667,43.7227465171162,data/raw/nyts_2012_raw.rds:qn3 (recovered using source value labels)
+2012,school_level,high_school,24658,12899,12899,55.9691981028475,data/raw/nyts_2012_raw.rds:qn3 (recovered using source value labels)
+2012,school_level,unclassified,24658,92,92,0.308055380035952,data/raw/nyts_2012_raw.rds:qn3 (recovered using source value labels)
+2012,sex,female,24658,12275,12275,48.8942610016677,data/raw/nyts_2012_raw.rds:qn2 (recovered using source value labels)
+2012,sex,male,24658,12369,12369,51.0479901886959,data/raw/nyts_2012_raw.rds:qn2 (recovered using source value labels)
+2012,sex,unclassified,24658,14,14,0.0577488096355708,data/raw/nyts_2012_raw.rds:qn2 (recovered using source value labels)
+2013,school_level,middle_school,18406,8111,8111,43.6117011589267,data/raw/nyts_2013_raw.rds:qn3 (recovered using source value labels)
+2013,school_level,high_school,18406,10190,10190,55.9119260648772,data/raw/nyts_2013_raw.rds:qn3 (recovered using source value labels)
+2013,school_level,unclassified,18406,105,105,0.476372776196971,data/raw/nyts_2013_raw.rds:qn3 (recovered using source value labels)
+2013,sex,female,18406,9177,9177,48.7222453063857,data/raw/nyts_2013_raw.rds:qn2 (recovered using source value labels)
+2013,sex,male,18406,9216,9216,51.2155181753163,data/raw/nyts_2013_raw.rds:qn2 (recovered using source value labels)
+2013,sex,unclassified,18406,13,13,0.0622365182990222,data/raw/nyts_2013_raw.rds:qn2 (recovered using source value labels)
+2014,school_level,middle_school,22007,10419,10419,43.6069988886502,data/raw/nyts_2014_raw.rds:qn3 (recovered using source value labels)
+2014,school_level,high_school,22007,11399,11399,55.6678967707435,data/raw/nyts_2014_raw.rds:qn3 (recovered using source value labels)
+2014,school_level,unclassified,22007,189,189,0.725104340606134,data/raw/nyts_2014_raw.rds:qn3 (recovered using source value labels)
+2014,sex,female,22007,10645,10645,49.3715195358439,data/raw/nyts_2014_raw.rds:qn2 (recovered using source value labels)
+2014,sex,male,22007,11150,11150,49.8543351445437,data/raw/nyts_2014_raw.rds:qn2 (recovered using source value labels)
+2014,sex,unclassified,22007,212,212,0.774145319611959,data/raw/nyts_2014_raw.rds:qn2 (recovered using source value labels)
+2015,school_level,middle_school,17711,8170,8170,43.8892605555287,final harmonized file:respondent__grade_school_level
+2015,school_level,high_school,17711,9433,9433,55.5812876739779,final harmonized file:respondent__grade_school_level
+2015,school_level,unclassified,17711,108,108,0.529451770492966,final harmonized file:respondent__grade_school_level
+2015,sex,female,17711,8622,8622,48.4557862255921,final harmonized file:respondent__sex
+2015,sex,male,17711,8958,8958,50.7957512778429,final harmonized file:respondent__sex
+2015,sex,unclassified,17711,131,131,0.748462496564424,final harmonized file:respondent__sex
+2016,school_level,middle_school,20675,9658,9658,43.9140543020891,final harmonized file:respondent__grade_school_level
+2016,school_level,high_school,20675,10897,10897,55.4549496520434,final harmonized file:respondent__grade_school_level
+2016,school_level,unclassified,20675,120,120,0.630996045869081,final harmonized file:respondent__grade_school_level
+2016,sex,female,20675,10082,10082,48.9825479370856,final harmonized file:respondent__sex
+2016,sex,male,20675,10438,10438,50.2379710240757,final harmonized file:respondent__sex
+2016,sex,unclassified,20675,155,155,0.779481038840032,final harmonized file:respondent__sex
+2017,school_level,middle_school,17872,7562,7562,43.8093291060331,final harmonized file:respondent__grade_school_level
+2017,school_level,high_school,17872,10186,10186,55.6370907368543,final harmonized file:respondent__grade_school_level
+2017,school_level,unclassified,17872,124,124,0.553580157113873,final harmonized file:respondent__grade_school_level
+2017,sex,female,17872,8815,8815,48.2340078002335,final harmonized file:respondent__sex
+2017,sex,male,17872,8881,8881,50.8422825029428,final harmonized file:respondent__sex
+2017,sex,unclassified,17872,176,176,0.923709696825365,final harmonized file:respondent__sex
+2018,school_level,middle_school,20189,9055,9055,43.8533503568889,final harmonized file:respondent__grade_school_level
+2018,school_level,high_school,20189,10991,10991,55.4908814946213,final harmonized file:respondent__grade_school_level
+2018,school_level,unclassified,20189,143,143,0.655768148488354,final harmonized file:respondent__grade_school_level
+2018,sex,female,20189,9920,9920,49.0413529452196,final harmonized file:respondent__sex
+2018,sex,male,20189,10069,10069,50.042495363653,final harmonized file:respondent__sex
+2018,sex,unclassified,20189,200,200,0.916151691126189,final harmonized file:respondent__sex
+2019,school_level,middle_school,19018,8837,8837,43.9081414220424,data/raw/nyts_2019_raw.rds:Q3 (recovered using source value labels)
+2019,school_level,high_school,19018,10097,10097,55.6990228380673,data/raw/nyts_2019_raw.rds:Q3 (recovered using source value labels)
+2019,school_level,unclassified,19018,84,84,0.39283573989272,data/raw/nyts_2019_raw.rds:Q3 (recovered using source value labels)
+2019,sex,female,19018,9099,9099,47.695976825782,data/raw/nyts_2019_raw.rds:Q2 (recovered using source value labels)
+2019,sex,male,19018,9803,9803,51.7598224845042,data/raw/nyts_2019_raw.rds:Q2 (recovered using source value labels)
+2019,sex,unclassified,19018,116,116,0.544200689715883,data/raw/nyts_2019_raw.rds:Q2 (recovered using source value labels)
+2020,school_level,middle_school,14531,7042,7042,43.622486675418,final harmonized file:respondent__grade_school_level
+2020,school_level,high_school,14531,7453,7453,56.1386105700812,final harmonized file:respondent__grade_school_level
+2020,school_level,unclassified,14531,36,36,0.238902754499855,final harmonized file:respondent__grade_school_level
+2020,sex,female,14531,7339,7339,49.2335262686091,final harmonized file:respondent__sex
+2020,sex,male,14531,7153,7153,50.4932297118335,final harmonized file:respondent__sex
+2020,sex,unclassified,14531,39,39,0.27324401955702,final harmonized file:respondent__sex
+2021,school_level,middle_school,20413,9763,9763,43.4312653303567,final harmonized file:respondent__grade_school_level
+2021,school_level,high_school,20413,10515,10515,56.0121231472931,final harmonized file:respondent__grade_school_level
+2021,school_level,unclassified,20413,135,135,0.556611522350392,final harmonized file:respondent__grade_school_level
+2021,sex,female,20413,9919,9919,47.4119710629213,final harmonized file:respondent__sex
+2021,sex,male,20413,10368,10368,52.0327214940444,final harmonized file:respondent__sex
+2021,sex,unclassified,20413,126,126,0.555307443034424,final harmonized file:respondent__sex
+2022,school_level,middle_school,28291,12041,12041,43.531042336211,final harmonized file:respondent__grade_school_level
+2022,school_level,high_school,28291,16118,16118,55.92991936906,final harmonized file:respondent__grade_school_level
+2022,school_level,unclassified,28291,132,132,0.53903829473044,final harmonized file:respondent__grade_school_level
+2022,sex,female,28291,13692,13692,48.5212188704226,final harmonized file:respondent__sex
+2022,sex,male,28291,14375,14375,50.6763915341058,final harmonized file:respondent__sex
+2022,sex,unclassified,28291,224,224,0.80238959547356,final harmonized file:respondent__sex
+2023,school_level,middle_school,22069,11067,11067,43.5173176762527,final harmonized file:respondent__grade_school_level
+2023,school_level,high_school,22069,10879,10879,56.1267519025487,final harmonized file:respondent__grade_school_level
+2023,school_level,unclassified,22069,123,123,0.355930421198674,final harmonized file:respondent__grade_school_level
+2023,sex,female,22069,10784,10784,48.9425769608104,final harmonized file:respondent__sex
+2023,sex,male,22069,11133,11133,50.4518285188324,final harmonized file:respondent__sex
+2023,sex,unclassified,22069,152,152,0.605594520356532,final harmonized file:respondent__sex
+2024,school_level,middle_school,29861,14554,14554,42.7494054632298,final harmonized file:respondent__grade_school_level
+2024,school_level,high_school,29861,15124,15124,56.6060240149907,final harmonized file:respondent__grade_school_level
+2024,school_level,unclassified,29861,183,183,0.644570521779635,final harmonized file:respondent__grade_school_level
+2024,sex,female,29861,14606,14606,48.2843311523808,final harmonized file:respondent__sex
+2024,sex,male,29861,15068,15068,51.0693023122093,final harmonized file:respondent__sex
+2024,sex,unclassified,29861,187,187,0.646366535410066,final harmonized file:respondent__sex
+2025,school_level,middle_school,23630,10781,10781,42.390758477814,final harmonized file:respondent__grade_school_level
+2025,school_level,high_school,23630,12776,12776,57.2805020699172,final harmonized file:respondent__grade_school_level
+2025,school_level,unclassified,23630,73,73,0.328739452270941,final harmonized file:respondent__grade_school_level
+2025,sex,female,23630,11639,11639,48.541937227985,final harmonized file:respondent__sex
+2025,sex,male,23630,11932,11932,51.1576550394017,final harmonized file:respondent__sex
+2025,sex,unclassified,23630,59,59,0.300407732615049,final harmonized file:respondent__sex

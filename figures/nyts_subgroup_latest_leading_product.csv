@@ -1,0 +1,6 @@
+dimension,subgroup,leading_reportable_product,leading_mean_days,n_available_products,n_reportable_products
+overall,all,e_cigarette,0.74102869223051,11,11
+school_level,middle_school,e_cigarette,0.300744469574982,11,11
+school_level,high_school,e_cigarette,1.04908989628683,11,11
+sex,female,e_cigarette,0.742979247341502,11,11
+sex,male,e_cigarette,0.734974292149502,11,11

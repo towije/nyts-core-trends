@@ -1,169 +1,169 @@
-nyts_survey_year,definition,category,prevalence_pct,n_respondents,n_valid_count
-1999,Official FDA/CDC product count,0,75.6865134497416,15058,15058
-1999,Mutually cautious product-family count,0,75.6865134497416,15058,15058
-1999,Official FDA/CDC product count,1,13.2207043903211,15058,15058
-1999,Mutually cautious product-family count,1,13.2207043903211,15058,15058
-1999,Official FDA/CDC product count,2,7.27349587790881,15058,15058
-1999,Mutually cautious product-family count,2,7.27349587790881,15058,15058
-1999,Official FDA/CDC product count,3+,3.81928628202868,15058,15058
-1999,Mutually cautious product-family count,3+,3.81928628202868,15058,15058
-2000,Official FDA/CDC product count,0,74.5239773067112,35828,35828
-2000,Mutually cautious product-family count,0,74.5239773067112,35828,35828
-2000,Official FDA/CDC product count,1,14.6796023054873,35828,35828
-2000,Mutually cautious product-family count,1,14.6796023054873,35828,35828
-2000,Official FDA/CDC product count,2,6.54218491477369,35828,35828
-2000,Mutually cautious product-family count,2,6.54218491477369,35828,35828
-2000,Official FDA/CDC product count,3+,4.2542354730279,35828,35828
-2000,Mutually cautious product-family count,3+,4.2542354730279,35828,35828
-2002,Official FDA/CDC product count,0,78.708206986811,26149,26149
-2002,Mutually cautious product-family count,0,78.708206986811,26149,26149
-2002,Official FDA/CDC product count,1,12.5195282691305,26149,26149
-2002,Mutually cautious product-family count,1,12.5195282691305,26149,26149
-2002,Official FDA/CDC product count,2,5.00041535251628,26149,26149
-2002,Mutually cautious product-family count,2,5.00041535251628,26149,26149
-2002,Official FDA/CDC product count,3+,3.77184939154223,26149,26149
-2002,Mutually cautious product-family count,3+,3.77184939154223,26149,26149
-2004,Official FDA/CDC product count,0,79.7644457193374,27933,27933
-2004,Mutually cautious product-family count,0,79.7644457193374,27933,27933
-2004,Official FDA/CDC product count,1,11.6255573181806,27933,27933
-2004,Mutually cautious product-family count,1,11.6255573181806,27933,27933
-2004,Official FDA/CDC product count,2,5.14621204987909,27933,27933
-2004,Mutually cautious product-family count,2,5.14621204987909,27933,27933
-2004,Official FDA/CDC product count,3+,3.46378491260561,27933,27933
-2004,Mutually cautious product-family count,3+,3.46378491260561,27933,27933
-2006,Official FDA/CDC product count,0,81.8244430870008,27038,27038
-2006,Mutually cautious product-family count,0,81.8244430870008,27038,27038
-2006,Official FDA/CDC product count,1,10.4565550567185,27038,27038
-2006,Mutually cautious product-family count,1,10.4565550567185,27038,27038
-2006,Official FDA/CDC product count,2,4.42419084767709,27038,27038
-2006,Mutually cautious product-family count,2,4.42419084767709,27038,27038
-2006,Official FDA/CDC product count,3+,3.29481100860106,27038,27038
-2006,Mutually cautious product-family count,3+,3.29481100860106,27038,27038
-2009,Official FDA/CDC product count,0,83.0893133755077,22679,22679
-2009,Mutually cautious product-family count,0,83.0893133755077,22679,22679
-2009,Official FDA/CDC product count,1,9.33227892975026,22679,22679
-2009,Mutually cautious product-family count,1,9.33227892975026,22679,22679
-2009,Official FDA/CDC product count,2,4.48174416319825,22679,22679
-2009,Mutually cautious product-family count,2,4.48174416319825,22679,22679
-2009,Official FDA/CDC product count,3+,3.09666353154478,22679,22679
-2009,Mutually cautious product-family count,3+,3.09666353154478,22679,22679
-2011,Official FDA/CDC product count,0,83.830133098782,18866,18866
-2011,Mutually cautious product-family count,0,83.830133098782,18866,18866
-2011,Official FDA/CDC product count,1,8.7760968253128,18866,18866
-2011,Mutually cautious product-family count,1,8.7760968253128,18866,18866
-2011,Official FDA/CDC product count,2,4.22305878395778,18866,18866
-2011,Mutually cautious product-family count,2,4.22305878395778,18866,18866
-2011,Official FDA/CDC product count,3+,3.17071129194734,18866,18866
-2011,Mutually cautious product-family count,3+,3.17071129194734,18866,18866
-2012,Official FDA/CDC product count,0,85.1158400744536,24658,24658
-2012,Mutually cautious product-family count,0,85.1158400744536,24658,24658
-2012,Official FDA/CDC product count,1,8.05049394941862,24658,24658
-2012,Mutually cautious product-family count,1,8.05049394941862,24658,24658
-2012,Official FDA/CDC product count,2,4.24638000621447,24658,24658
-2012,Mutually cautious product-family count,2,4.24638000621447,24658,24658
-2012,Official FDA/CDC product count,3+,2.58728596991414,24658,24658
-2012,Mutually cautious product-family count,3+,2.58728596991414,24658,24658
-2013,Official FDA/CDC product count,0,85.8624586907048,18406,18406
-2013,Mutually cautious product-family count,0,85.8624586907048,18406,18406
-2013,Official FDA/CDC product count,1,7.91408533009394,18406,18406
-2013,Mutually cautious product-family count,1,7.91408533009394,18406,18406
-2013,Official FDA/CDC product count,2,4.03775379772724,18406,18406
-2013,Mutually cautious product-family count,2,4.03775379772724,18406,18406
-2013,Official FDA/CDC product count,3+,2.18570218147476,18406,18406
-2013,Mutually cautious product-family count,3+,2.18570218147476,18406,18406
-2014,Official FDA/CDC product count,0,85.0056681733251,22007,22007
-2014,Mutually cautious product-family count,0,85.0056681733251,22007,22007
-2014,Official FDA/CDC product count,1,8.90257248884633,22007,22007
-2014,Mutually cautious product-family count,1,8.90257248884633,22007,22007
-2014,Official FDA/CDC product count,2,3.47981233395003,22007,22007
-2014,Mutually cautious product-family count,2,3.47981233395003,22007,22007
-2014,Official FDA/CDC product count,3+,2.61194700387731,22007,22007
-2014,Mutually cautious product-family count,3+,2.61194700387731,22007,22007
-2015,Official FDA/CDC product count,0,84.04621217858,17711,16944
-2015,Mutually cautious product-family count,0,84.04621217858,17711,16944
-2015,Official FDA/CDC product count,1,9.53862292941039,17711,16944
-2015,Mutually cautious product-family count,1,9.53862292941039,17711,16944
-2015,Official FDA/CDC product count,2,3.72217465966418,17711,16944
-2015,Mutually cautious product-family count,2,3.72217465966418,17711,16944
-2015,Official FDA/CDC product count,3+,2.69299023234537,17711,16944
-2015,Mutually cautious product-family count,3+,2.69299023234537,17711,16944
-2016,Official FDA/CDC product count,0,86.270985420361,20675,19852
-2016,Mutually cautious product-family count,0,86.270985420361,20675,19852
-2016,Official FDA/CDC product count,1,7.63386408705617,20675,19852
-2016,Mutually cautious product-family count,1,7.63386408705617,20675,19852
-2016,Official FDA/CDC product count,2,3.03267630118694,20675,19852
-2016,Mutually cautious product-family count,2,3.03267630118694,20675,19852
-2016,Official FDA/CDC product count,3+,3.06247419139606,20675,19852
-2016,Mutually cautious product-family count,3+,3.06247419139606,20675,19852
-2017,Official FDA/CDC product count,0,86.9907924214214,17872,17328
-2017,Mutually cautious product-family count,0,86.9907924214214,17872,17328
-2017,Official FDA/CDC product count,1,7.30915969754843,17872,17328
-2017,Mutually cautious product-family count,1,7.30915969754843,17872,17328
-2017,Official FDA/CDC product count,2,2.92998633222166,17872,17328
-2017,Mutually cautious product-family count,2,2.92998633222166,17872,17328
-2017,Official FDA/CDC product count,3+,2.77006154880923,17872,17328
-2017,Mutually cautious product-family count,3+,2.77006154880923,17872,17328
-2018,Official FDA/CDC product count,0,82.1853147329463,20189,19459
-2018,Mutually cautious product-family count,0,82.1853147329463,20189,19459
-2018,Official FDA/CDC product count,1,11.0297598804209,20189,19459
-2018,Mutually cautious product-family count,1,11.0297598804209,20189,19459
-2018,Official FDA/CDC product count,2,3.82154047171415,20189,19459
-2018,Mutually cautious product-family count,2,3.82154047171415,20189,19459
-2018,Official FDA/CDC product count,3+,2.96338491491794,20189,19459
-2018,Mutually cautious product-family count,3+,2.96338491491794,20189,19459
-2019,Official FDA/CDC product count,0,77.0229273086862,19018,19018
-2019,Mutually cautious product-family count,0,77.0229273086862,19018,19018
-2019,Official FDA/CDC product count,1,14.9685606828952,19018,19018
-2019,Mutually cautious product-family count,1,14.9685606828952,19018,19018
-2019,Official FDA/CDC product count,2,4.66455428366541,19018,19018
-2019,Mutually cautious product-family count,2,4.66455428366541,19018,19018
-2019,Official FDA/CDC product count,3+,3.34395772475338,19018,19018
-2019,Mutually cautious product-family count,3+,3.34395772475338,19018,19018
-2020,Official FDA/CDC product count,0,83.903182993381,14531,14531
-2020,Mutually cautious product-family count,0,83.903182993381,14531,14531
-2020,Official FDA/CDC product count,1,10.384378110645,14531,14531
-2020,Mutually cautious product-family count,1,10.384378110645,14531,14531
-2020,Official FDA/CDC product count,2,3.38942599589999,14531,14531
-2020,Mutually cautious product-family count,2,3.38942599589999,14531,14531
-2020,Official FDA/CDC product count,3+,2.32301290007358,14531,14531
-2020,Mutually cautious product-family count,3+,2.32301290007358,14531,14531
-2021,Official FDA/CDC product count,0,90.7474875763191,20413,20413
-2021,Mutually cautious product-family count,0,90.7474875763191,20413,20413
-2021,Official FDA/CDC product count,1,6.53423538975207,20413,20413
-2021,Mutually cautious product-family count,1,6.61411816608884,20413,20413
-2021,Official FDA/CDC product count,2,1.69876145595859,20413,20413
-2021,Mutually cautious product-family count,2,1.72477784974464,20413,20413
-2021,Official FDA/CDC product count,3+,1.01951557796951,20413,20413
-2021,Mutually cautious product-family count,3+,0.913616407846688,20413,20413
-2022,Official FDA/CDC product count,0,88.7496726295086,28291,28291
-2022,Mutually cautious product-family count,0,88.7496726295086,28291,28291
-2022,Official FDA/CDC product count,1,7.71498244984489,28291,28291
-2022,Mutually cautious product-family count,1,7.76025002581326,28291,28291
-2022,Official FDA/CDC product count,2,1.99561301917181,28291,28291
-2022,Mutually cautious product-family count,2,2.14746641370832,28291,28291
-2022,Official FDA/CDC product count,3+,1.53973190147545,28291,28291
-2022,Mutually cautious product-family count,3+,1.34261093097057,28291,28291
-2023,Official FDA/CDC product count,0,90.0590505308402,22069,22069
-2023,Mutually cautious product-family count,0,90.0590505308402,22069,22069
-2023,Official FDA/CDC product count,1,6.60727247826306,22069,22069
-2023,Mutually cautious product-family count,1,6.69652884928749,22069,22069
-2023,Official FDA/CDC product count,2,1.56809999729914,22069,22069
-2023,Mutually cautious product-family count,2,1.82024171238765,22069,22069
-2023,Official FDA/CDC product count,3+,1.76557699359793,22069,22069
-2023,Mutually cautious product-family count,3+,1.424178907485,22069,22069
-2024,Official FDA/CDC product count,0,91.9571906682796,29861,29861
-2024,Mutually cautious product-family count,0,91.9571906682796,29861,29861
-2024,Official FDA/CDC product count,1,5.03018453852534,29861,29861
-2024,Mutually cautious product-family count,1,5.24324547806561,29861,29861
-2024,Official FDA/CDC product count,2,1.43422845098449,29861,29861
-2024,Mutually cautious product-family count,2,1.55672910473711,29861,29861
-2024,Official FDA/CDC product count,3+,1.57839634221092,29861,29861
-2024,Mutually cautious product-family count,3+,1.24283474891803,29861,29861
-2025,Official FDA/CDC product count,0,92.8106131965163,23630,23630
-2025,Mutually cautious product-family count,0,92.8106131965163,23630,23630
-2025,Official FDA/CDC product count,1,4.50684518439705,23630,23630
-2025,Mutually cautious product-family count,1,4.68405918465821,23630,23630
-2025,Official FDA/CDC product count,2,1.27529562372619,23630,23630
-2025,Mutually cautious product-family count,2,1.32020246848998,23630,23630
-2025,Official FDA/CDC product count,3+,1.40724599536086,23630,23630
-2025,Mutually cautious product-family count,3+,1.18512515033591,23630,23630
+nyts_survey_year,definition,category,prevalence_pct,n_respondents,n_valid_count,methodological_era
+1999,Official FDA/CDC product count,0,75.6865134497407,15058,15058,1999-2018 paper-and-pencil era
+1999,Mutually cautious product-family count,0,75.6865134497407,15058,15058,1999-2018 paper-and-pencil era
+1999,Official FDA/CDC product count,1,13.2207043903211,15058,15058,1999-2018 paper-and-pencil era
+1999,Mutually cautious product-family count,1,13.2207043903211,15058,15058,1999-2018 paper-and-pencil era
+1999,Official FDA/CDC product count,2,7.27349587790881,15058,15058,1999-2018 paper-and-pencil era
+1999,Mutually cautious product-family count,2,7.27349587790881,15058,15058,1999-2018 paper-and-pencil era
+1999,Official FDA/CDC product count,3+,3.81928628202867,15058,15058,1999-2018 paper-and-pencil era
+1999,Mutually cautious product-family count,3+,3.81928628202867,15058,15058,1999-2018 paper-and-pencil era
+2000,Official FDA/CDC product count,0,74.5239773067134,35828,35828,1999-2018 paper-and-pencil era
+2000,Mutually cautious product-family count,0,74.5239773067134,35828,35828,1999-2018 paper-and-pencil era
+2000,Official FDA/CDC product count,1,14.6796023054874,35828,35828,1999-2018 paper-and-pencil era
+2000,Mutually cautious product-family count,1,14.6796023054874,35828,35828,1999-2018 paper-and-pencil era
+2000,Official FDA/CDC product count,2,6.54218491477369,35828,35828,1999-2018 paper-and-pencil era
+2000,Mutually cautious product-family count,2,6.54218491477369,35828,35828,1999-2018 paper-and-pencil era
+2000,Official FDA/CDC product count,3+,4.25423547302791,35828,35828,1999-2018 paper-and-pencil era
+2000,Mutually cautious product-family count,3+,4.25423547302791,35828,35828,1999-2018 paper-and-pencil era
+2002,Official FDA/CDC product count,0,78.7082069868127,26149,26149,1999-2018 paper-and-pencil era
+2002,Mutually cautious product-family count,0,78.7082069868127,26149,26149,1999-2018 paper-and-pencil era
+2002,Official FDA/CDC product count,1,12.5195282691305,26149,26149,1999-2018 paper-and-pencil era
+2002,Mutually cautious product-family count,1,12.5195282691305,26149,26149,1999-2018 paper-and-pencil era
+2002,Official FDA/CDC product count,2,5.00041535251627,26149,26149,1999-2018 paper-and-pencil era
+2002,Mutually cautious product-family count,2,5.00041535251627,26149,26149,1999-2018 paper-and-pencil era
+2002,Official FDA/CDC product count,3+,3.77184939154223,26149,26149,1999-2018 paper-and-pencil era
+2002,Mutually cautious product-family count,3+,3.77184939154223,26149,26149,1999-2018 paper-and-pencil era
+2004,Official FDA/CDC product count,0,79.7644457193379,27933,27933,1999-2018 paper-and-pencil era
+2004,Mutually cautious product-family count,0,79.7644457193379,27933,27933,1999-2018 paper-and-pencil era
+2004,Official FDA/CDC product count,1,11.6255573181806,27933,27933,1999-2018 paper-and-pencil era
+2004,Mutually cautious product-family count,1,11.6255573181806,27933,27933,1999-2018 paper-and-pencil era
+2004,Official FDA/CDC product count,2,5.14621204987907,27933,27933,1999-2018 paper-and-pencil era
+2004,Mutually cautious product-family count,2,5.14621204987907,27933,27933,1999-2018 paper-and-pencil era
+2004,Official FDA/CDC product count,3+,3.4637849126056,27933,27933,1999-2018 paper-and-pencil era
+2004,Mutually cautious product-family count,3+,3.4637849126056,27933,27933,1999-2018 paper-and-pencil era
+2006,Official FDA/CDC product count,0,81.8244430869975,27038,27038,1999-2018 paper-and-pencil era
+2006,Mutually cautious product-family count,0,81.8244430869975,27038,27038,1999-2018 paper-and-pencil era
+2006,Official FDA/CDC product count,1,10.4565550567185,27038,27038,1999-2018 paper-and-pencil era
+2006,Mutually cautious product-family count,1,10.4565550567185,27038,27038,1999-2018 paper-and-pencil era
+2006,Official FDA/CDC product count,2,4.42419084767709,27038,27038,1999-2018 paper-and-pencil era
+2006,Mutually cautious product-family count,2,4.42419084767709,27038,27038,1999-2018 paper-and-pencil era
+2006,Official FDA/CDC product count,3+,3.29481100860107,27038,27038,1999-2018 paper-and-pencil era
+2006,Mutually cautious product-family count,3+,3.29481100860107,27038,27038,1999-2018 paper-and-pencil era
+2009,Official FDA/CDC product count,0,83.08931337551,22679,22679,1999-2018 paper-and-pencil era
+2009,Mutually cautious product-family count,0,83.08931337551,22679,22679,1999-2018 paper-and-pencil era
+2009,Official FDA/CDC product count,1,9.33227892975028,22679,22679,1999-2018 paper-and-pencil era
+2009,Mutually cautious product-family count,1,9.33227892975028,22679,22679,1999-2018 paper-and-pencil era
+2009,Official FDA/CDC product count,2,4.48174416319824,22679,22679,1999-2018 paper-and-pencil era
+2009,Mutually cautious product-family count,2,4.48174416319824,22679,22679,1999-2018 paper-and-pencil era
+2009,Official FDA/CDC product count,3+,3.09666353154478,22679,22679,1999-2018 paper-and-pencil era
+2009,Mutually cautious product-family count,3+,3.09666353154478,22679,22679,1999-2018 paper-and-pencil era
+2011,Official FDA/CDC product count,0,83.8301330987822,18866,18866,1999-2018 paper-and-pencil era
+2011,Mutually cautious product-family count,0,83.8301330987822,18866,18866,1999-2018 paper-and-pencil era
+2011,Official FDA/CDC product count,1,8.77609682531281,18866,18866,1999-2018 paper-and-pencil era
+2011,Mutually cautious product-family count,1,8.77609682531281,18866,18866,1999-2018 paper-and-pencil era
+2011,Official FDA/CDC product count,2,4.22305878395779,18866,18866,1999-2018 paper-and-pencil era
+2011,Mutually cautious product-family count,2,4.22305878395779,18866,18866,1999-2018 paper-and-pencil era
+2011,Official FDA/CDC product count,3+,3.17071129194734,18866,18866,1999-2018 paper-and-pencil era
+2011,Mutually cautious product-family count,3+,3.17071129194734,18866,18866,1999-2018 paper-and-pencil era
+2012,Official FDA/CDC product count,0,85.1158400744517,24658,24658,1999-2018 paper-and-pencil era
+2012,Mutually cautious product-family count,0,85.1158400744517,24658,24658,1999-2018 paper-and-pencil era
+2012,Official FDA/CDC product count,1,8.05049394941864,24658,24658,1999-2018 paper-and-pencil era
+2012,Mutually cautious product-family count,1,8.05049394941864,24658,24658,1999-2018 paper-and-pencil era
+2012,Official FDA/CDC product count,2,4.24638000621446,24658,24658,1999-2018 paper-and-pencil era
+2012,Mutually cautious product-family count,2,4.24638000621446,24658,24658,1999-2018 paper-and-pencil era
+2012,Official FDA/CDC product count,3+,2.58728596991415,24658,24658,1999-2018 paper-and-pencil era
+2012,Mutually cautious product-family count,3+,2.58728596991415,24658,24658,1999-2018 paper-and-pencil era
+2013,Official FDA/CDC product count,0,85.862458690705,18406,18406,1999-2018 paper-and-pencil era
+2013,Mutually cautious product-family count,0,85.862458690705,18406,18406,1999-2018 paper-and-pencil era
+2013,Official FDA/CDC product count,1,7.91408533009391,18406,18406,1999-2018 paper-and-pencil era
+2013,Mutually cautious product-family count,1,7.91408533009391,18406,18406,1999-2018 paper-and-pencil era
+2013,Official FDA/CDC product count,2,4.03775379772724,18406,18406,1999-2018 paper-and-pencil era
+2013,Mutually cautious product-family count,2,4.03775379772724,18406,18406,1999-2018 paper-and-pencil era
+2013,Official FDA/CDC product count,3+,2.18570218147476,18406,18406,1999-2018 paper-and-pencil era
+2013,Mutually cautious product-family count,3+,2.18570218147476,18406,18406,1999-2018 paper-and-pencil era
+2014,Official FDA/CDC product count,0,85.0056681733268,22007,22007,1999-2018 paper-and-pencil era
+2014,Mutually cautious product-family count,0,85.0056681733268,22007,22007,1999-2018 paper-and-pencil era
+2014,Official FDA/CDC product count,1,8.90257248884635,22007,22007,1999-2018 paper-and-pencil era
+2014,Mutually cautious product-family count,1,8.90257248884635,22007,22007,1999-2018 paper-and-pencil era
+2014,Official FDA/CDC product count,2,3.47981233395004,22007,22007,1999-2018 paper-and-pencil era
+2014,Mutually cautious product-family count,2,3.47981233395004,22007,22007,1999-2018 paper-and-pencil era
+2014,Official FDA/CDC product count,3+,2.61194700387732,22007,22007,1999-2018 paper-and-pencil era
+2014,Mutually cautious product-family count,3+,2.61194700387732,22007,22007,1999-2018 paper-and-pencil era
+2015,Official FDA/CDC product count,0,84.04621217858,17711,16944,1999-2018 paper-and-pencil era
+2015,Mutually cautious product-family count,0,84.04621217858,17711,16944,1999-2018 paper-and-pencil era
+2015,Official FDA/CDC product count,1,9.53862292941036,17711,16944,1999-2018 paper-and-pencil era
+2015,Mutually cautious product-family count,1,9.53862292941036,17711,16944,1999-2018 paper-and-pencil era
+2015,Official FDA/CDC product count,2,3.72217465966417,17711,16944,1999-2018 paper-and-pencil era
+2015,Mutually cautious product-family count,2,3.72217465966417,17711,16944,1999-2018 paper-and-pencil era
+2015,Official FDA/CDC product count,3+,2.69299023234537,17711,16944,1999-2018 paper-and-pencil era
+2015,Mutually cautious product-family count,3+,2.69299023234537,17711,16944,1999-2018 paper-and-pencil era
+2016,Official FDA/CDC product count,0,86.2709854203628,20675,19852,1999-2018 paper-and-pencil era
+2016,Mutually cautious product-family count,0,86.2709854203628,20675,19852,1999-2018 paper-and-pencil era
+2016,Official FDA/CDC product count,1,7.63386408705618,20675,19852,1999-2018 paper-and-pencil era
+2016,Mutually cautious product-family count,1,7.63386408705618,20675,19852,1999-2018 paper-and-pencil era
+2016,Official FDA/CDC product count,2,3.03267630118693,20675,19852,1999-2018 paper-and-pencil era
+2016,Mutually cautious product-family count,2,3.03267630118693,20675,19852,1999-2018 paper-and-pencil era
+2016,Official FDA/CDC product count,3+,3.06247419139606,20675,19852,1999-2018 paper-and-pencil era
+2016,Mutually cautious product-family count,3+,3.06247419139606,20675,19852,1999-2018 paper-and-pencil era
+2017,Official FDA/CDC product count,0,86.9907924214217,17872,17328,1999-2018 paper-and-pencil era
+2017,Mutually cautious product-family count,0,86.9907924214217,17872,17328,1999-2018 paper-and-pencil era
+2017,Official FDA/CDC product count,1,7.30915969754843,17872,17328,1999-2018 paper-and-pencil era
+2017,Mutually cautious product-family count,1,7.30915969754843,17872,17328,1999-2018 paper-and-pencil era
+2017,Official FDA/CDC product count,2,2.92998633222166,17872,17328,1999-2018 paper-and-pencil era
+2017,Mutually cautious product-family count,2,2.92998633222166,17872,17328,1999-2018 paper-and-pencil era
+2017,Official FDA/CDC product count,3+,2.77006154880923,17872,17328,1999-2018 paper-and-pencil era
+2017,Mutually cautious product-family count,3+,2.77006154880923,17872,17328,1999-2018 paper-and-pencil era
+2018,Official FDA/CDC product count,0,82.1853147329449,20189,19459,1999-2018 paper-and-pencil era
+2018,Mutually cautious product-family count,0,82.1853147329449,20189,19459,1999-2018 paper-and-pencil era
+2018,Official FDA/CDC product count,1,11.0297598804209,20189,19459,1999-2018 paper-and-pencil era
+2018,Mutually cautious product-family count,1,11.0297598804209,20189,19459,1999-2018 paper-and-pencil era
+2018,Official FDA/CDC product count,2,3.82154047171414,20189,19459,1999-2018 paper-and-pencil era
+2018,Mutually cautious product-family count,2,3.82154047171414,20189,19459,1999-2018 paper-and-pencil era
+2018,Official FDA/CDC product count,3+,2.96338491491794,20189,19459,1999-2018 paper-and-pencil era
+2018,Mutually cautious product-family count,3+,2.96338491491794,20189,19459,1999-2018 paper-and-pencil era
+2019,Official FDA/CDC product count,0,77.0229273086873,19018,19018,2019-2020 electronic in-school era
+2019,Mutually cautious product-family count,0,77.0229273086873,19018,19018,2019-2020 electronic in-school era
+2019,Official FDA/CDC product count,1,14.9685606828951,19018,19018,2019-2020 electronic in-school era
+2019,Mutually cautious product-family count,1,14.9685606828951,19018,19018,2019-2020 electronic in-school era
+2019,Official FDA/CDC product count,2,4.66455428366541,19018,19018,2019-2020 electronic in-school era
+2019,Mutually cautious product-family count,2,4.66455428366541,19018,19018,2019-2020 electronic in-school era
+2019,Official FDA/CDC product count,3+,3.34395772475339,19018,19018,2019-2020 electronic in-school era
+2019,Mutually cautious product-family count,3+,3.34395772475339,19018,19018,2019-2020 electronic in-school era
+2020,Official FDA/CDC product count,0,83.9031829933815,14531,14531,2019-2020 electronic in-school era
+2020,Mutually cautious product-family count,0,83.9031829933815,14531,14531,2019-2020 electronic in-school era
+2020,Official FDA/CDC product count,1,10.384378110645,14531,14531,2019-2020 electronic in-school era
+2020,Mutually cautious product-family count,1,10.384378110645,14531,14531,2019-2020 electronic in-school era
+2020,Official FDA/CDC product count,2,3.38942599589999,14531,14531,2019-2020 electronic in-school era
+2020,Mutually cautious product-family count,2,3.38942599589999,14531,14531,2019-2020 electronic in-school era
+2020,Official FDA/CDC product count,3+,2.32301290007358,14531,14531,2019-2020 electronic in-school era
+2020,Mutually cautious product-family count,3+,2.32301290007358,14531,14531,2019-2020 electronic in-school era
+2021,Official FDA/CDC product count,0,90.7474875763209,20413,20413,2021 COVID-era online administration
+2021,Mutually cautious product-family count,0,90.7474875763209,20413,20413,2021 COVID-era online administration
+2021,Official FDA/CDC product count,1,6.55021012796291,20413,20413,2021 COVID-era online administration
+2021,Mutually cautious product-family count,1,6.61411816608884,20413,20413,2021 COVID-era online administration
+2021,Official FDA/CDC product count,2,1.70757927133515,20413,20413,2021 COVID-era online administration
+2021,Mutually cautious product-family count,2,1.72477784974464,20413,20413,2021 COVID-era online administration
+2021,Official FDA/CDC product count,3+,0.994723024382108,20413,20413,2021 COVID-era online administration
+2021,Mutually cautious product-family count,3+,0.913616407846688,20413,20413,2021 COVID-era online administration
+2022,Official FDA/CDC product count,0,88.7496726295077,28291,28291,2022-2025 post-COVID-era electronic era
+2022,Mutually cautious product-family count,0,88.7496726295077,28291,28291,2022-2025 post-COVID-era electronic era
+2022,Official FDA/CDC product count,1,7.72485845082542,28291,28291,2022-2025 post-COVID-era electronic era
+2022,Mutually cautious product-family count,1,7.76025002581326,28291,28291,2022-2025 post-COVID-era electronic era
+2022,Official FDA/CDC product count,2,2.00607738262579,28291,28291,2022-2025 post-COVID-era electronic era
+2022,Mutually cautious product-family count,2,2.14746641370832,28291,28291,2022-2025 post-COVID-era electronic era
+2022,Official FDA/CDC product count,3+,1.51939153704094,28291,28291,2022-2025 post-COVID-era electronic era
+2022,Mutually cautious product-family count,3+,1.34261093097057,28291,28291,2022-2025 post-COVID-era electronic era
+2023,Official FDA/CDC product count,0,90.0590505308411,22069,22069,2022-2025 post-COVID-era electronic era
+2023,Mutually cautious product-family count,0,90.0590505308411,22069,22069,2022-2025 post-COVID-era electronic era
+2023,Official FDA/CDC product count,1,6.60727247826305,22069,22069,2022-2025 post-COVID-era electronic era
+2023,Mutually cautious product-family count,1,6.69652884928748,22069,22069,2022-2025 post-COVID-era electronic era
+2023,Official FDA/CDC product count,2,1.60298909204844,22069,22069,2022-2025 post-COVID-era electronic era
+2023,Mutually cautious product-family count,2,1.82024171238765,22069,22069,2022-2025 post-COVID-era electronic era
+2023,Official FDA/CDC product count,3+,1.73068789884863,22069,22069,2022-2025 post-COVID-era electronic era
+2023,Mutually cautious product-family count,3+,1.424178907485,22069,22069,2022-2025 post-COVID-era electronic era
+2024,Official FDA/CDC product count,0,91.9571906682776,29861,29861,2022-2025 post-COVID-era electronic era
+2024,Mutually cautious product-family count,0,91.9571906682776,29861,29861,2022-2025 post-COVID-era electronic era
+2024,Official FDA/CDC product count,1,5.03766038986831,29861,29861,2022-2025 post-COVID-era electronic era
+2024,Mutually cautious product-family count,1,5.24324547806562,29861,29861,2022-2025 post-COVID-era electronic era
+2024,Official FDA/CDC product count,2,1.44792905382629,29861,29861,2022-2025 post-COVID-era electronic era
+2024,Mutually cautious product-family count,2,1.55672910473711,29861,29861,2022-2025 post-COVID-era electronic era
+2024,Official FDA/CDC product count,3+,1.55721988802617,29861,29861,2022-2025 post-COVID-era electronic era
+2024,Mutually cautious product-family count,3+,1.24283474891803,29861,29861,2022-2025 post-COVID-era electronic era
+2025,Official FDA/CDC product count,0,92.8106131965166,23630,23630,2022-2025 post-COVID-era electronic era
+2025,Mutually cautious product-family count,0,92.8106131965166,23630,23630,2022-2025 post-COVID-era electronic era
+2025,Official FDA/CDC product count,1,4.51326977974108,23630,23630,2022-2025 post-COVID-era electronic era
+2025,Mutually cautious product-family count,1,4.68405918465822,23630,23630,2022-2025 post-COVID-era electronic era
+2025,Official FDA/CDC product count,2,1.31600490266854,23630,23630,2022-2025 post-COVID-era electronic era
+2025,Mutually cautious product-family count,2,1.32020246848998,23630,23630,2022-2025 post-COVID-era electronic era
+2025,Official FDA/CDC product count,3+,1.36011212107449,23630,23630,2022-2025 post-COVID-era electronic era
+2025,Mutually cautious product-family count,3+,1.18512515033591,23630,23630,2022-2025 post-COVID-era electronic era
