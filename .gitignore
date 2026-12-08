@@ -9,17 +9,10 @@
 !*.r
 
 # Keep documentation and generated figures/tables.
-!doc/
-!doc/**
-!figures/
-!figures/**
+!manuscript/1999-2025_Harmonized_NYTS_Analysis.docx
+!manuscript/1999-2025_Harmonized_NYTS_Analysis_tables_and_figures.docx
+!manuscript/figures/
+!manuscript/figures/**
 
 # Keep selected outputs from data/.
-!data/
-data/*
-!data/final/
-data/final/*
-!data/final/*.rds
-!data/intermediate/
-data/intermediate/*
-!data/intermediate/nyts_*_harmonized_variable_log.csv
+!data/final/*.csv
