@@ -1,18 +1,20 @@
-# Ignore everything by default.
+# Domyślnie ignoruj wszystko.
 *
 
-# Keep repository configuration.
-!.gitignore
-!README.md
+# Pozwól gitowi wchodzić do katalogów. Pliki w nich nadal są ignorowane,
+# chyba że odblokowują je reguły poniżej.
+!*/
 
-# Keep R pipeline scripts in the repository root.
-!*.r
+# Główny katalog: konfiguracja, skrypty R i dokumenty Markdown.
+!/.gitignore
+!/*.R
+!/*.r
+!/*.md
 
-# Keep documentation and generated figures/tables.
-!manuscript/1999-2025_Harmonized_NYTS_Analysis.docx
-!manuscript/1999-2025_Harmonized_NYTS_Analysis_tables_and_figures.docx
-!manuscript/figures/
-!manuscript/figures/**
+# Manuscript: dwa dokumenty Word i cały katalog z rycinami.
+!/manuscript/1999-2025_Harmonized_NYTS_Analysis.docx
+!/manuscript/1999-2025_Harmonized_NYTS_Analysis_tables_and_figures.docx
+!/manuscript/figures/**
 
-# Keep selected outputs from data/.
-!data/final/*.csv
+# Dane: pliki RDS z data/final (CSV przekracza limit GitHuba 100 MB).
+!/data/final/*.rds
